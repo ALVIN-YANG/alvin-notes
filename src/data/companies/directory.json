@@ -2513,12 +2513,6 @@
           "url": "https://www.cac.gov.cn/cms/pub/interact/downloadfile.jsp?filepath=NUtqEIwGiCjGm2Bhl20cvGmT22KDqGR7FvHLiywcKRhvz0vHSSJ6sATU6DtmcGo1jaT2QSSyYLABPnQL~026zVAfqphfFn00jUfFRLdBE5I=&fText=%E7%94%9F%E6%88%90%E5%BC%8F%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD%E6%9C%8D%E5%8A%A1%E5%B7%B2%E5%A4%87%E6%A1%88%E5%92%8C%E5%B7%B2%E7%99%BB%E8%AE%B0%E4%BF%A1%E6%81%AF%EF%BC%882026%E5%B9%B48%E6%9C%88%EF%BC%89",
           "asOf": "2026-10-15",
           "sourceId": "cac-13"
-        },
-        {
-          "title": "生成式人工智能服务已备案和已登记信息（2026年8月）",
-          "url": "https://www.cac.gov.cn/2024-04/02/c_1713729983803145.htm",
-          "asOf": "2026-07-29",
-          "sourceId": "cac"
         }
       ]
     },
@@ -2679,6 +2673,12 @@
           "url": "https://www.zjwx.gov.cn/col/col1694583/art/2026/art_5508ef95c63c4ca696e6e3ef5f93fe23.html",
           "asOf": "2026-10-15",
           "sourceId": "zjwx-sep23"
+        },
+        {
+          "title": "生成式人工智能服务已备案和已登记信息（2026年10月）",
+          "url": "https://www.cac.gov.cn/2024-04/02/c_1713729983803145.htm",
+          "asOf": "2026-09-08",
+          "sourceId": "cac"
         }
       ]
     },
@@ -3181,6 +3181,12 @@
           "url": "https://zjjcmspublicnew.oss-cn-hangzhou-zwynet-d01-a.internet.cloud.zj.gov.cn/cms_files/jcms1/web1585/site/attach/0/ba57bb1a2fab4598b1a2e24abe218081.pdf",
           "asOf": "2026-10-15",
           "sourceId": "zj-service-2024"
+        },
+        {
+          "title": "生成式人工智能服务已备案和已登记信息（2026年10月）",
+          "url": "https://www.cac.gov.cn/2024-04/02/c_1713729983803145.htm",
+          "asOf": "2026-10-26",
+          "sourceId": "cac"
         }
       ]
     },
@@ -3295,6 +3301,12 @@
           "url": "https://www.zjwx.gov.cn/col/col1694583/art/2026/art_5508ef95c63c4ca696e6e3ef5f93fe23.html",
           "asOf": "2026-10-15",
           "sourceId": "zjwx-sep23"
+        },
+        {
+          "title": "生成式人工智能服务已备案和已登记信息（2026年10月）",
+          "url": "https://www.cac.gov.cn/2024-04/02/c_1713729983803145.htm",
+          "asOf": "2026-09-22",
+          "sourceId": "cac"
         }
       ]
     },
@@ -5541,12 +5553,6 @@
           "url": "https://www.cac.gov.cn/cms/pub/interact/downloadfile.jsp?filepath=NUtqEIwGiCjGm2Bhl20cvGmT22KDqGR7FvHLiywcKRhvz0vHSSJ6sATU6DtmcGo1jaT2QSSyYLABPnQL~026zVAfqphfFn00jUfFRLdBE5I=&fText=%E7%94%9F%E6%88%90%E5%BC%8F%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD%E6%9C%8D%E5%8A%A1%E5%B7%B2%E5%A4%87%E6%A1%88%E5%92%8C%E5%B7%B2%E7%99%BB%E8%AE%B0%E4%BF%A1%E6%81%AF%EF%BC%882026%E5%B9%B48%E6%9C%88%EF%BC%89",
           "asOf": "2026-10-15",
           "sourceId": "cac-13"
-        },
-        {
-          "title": "生成式人工智能服务已备案和已登记信息（2026年8月）",
-          "url": "https://www.cac.gov.cn/2024-04/02/c_1713729983803145.htm",
-          "asOf": "2026-08-24",
-          "sourceId": "cac"
         }
       ]
     },
@@ -5581,12 +5587,6 @@
           "url": "https://www.cac.gov.cn/cms/pub/interact/downloadfile.jsp?filepath=NUtqEIwGiCjGm2Bhl20cvGmT22KDqGR7FvHLiywcKRhvz0vHSSJ6sATU6DtmcGo1jaT2QSSyYLABPnQL~026zVAfqphfFn00jUfFRLdBE5I=&fText=%E7%94%9F%E6%88%90%E5%BC%8F%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD%E6%9C%8D%E5%8A%A1%E5%B7%B2%E5%A4%87%E6%A1%88%E5%92%8C%E5%B7%B2%E7%99%BB%E8%AE%B0%E4%BF%A1%E6%81%AF%EF%BC%882026%E5%B9%B48%E6%9C%88%EF%BC%89",
           "asOf": "2026-10-15",
           "sourceId": "cac-13"
-        },
-        {
-          "title": "生成式人工智能服务已备案和已登记信息（2026年8月）",
-          "url": "https://www.cac.gov.cn/2024-04/02/c_1713729983803145.htm",
-          "asOf": "2026-08-18",
-          "sourceId": "cac"
         }
       ]
     },
@@ -5729,12 +5729,6 @@
           "url": "https://fireflyfusion.cn/terms-of-service",
           "asOf": "2026-10-15",
           "sourceId": "official"
-        },
-        {
-          "title": "生成式人工智能服务已备案和已登记信息（2026年8月）",
-          "url": "https://www.cac.gov.cn/2024-04/02/c_1713729983803145.htm",
-          "asOf": "2026-07-07",
-          "sourceId": "cac"
         }
       ]
     },
@@ -5991,6 +5985,12 @@
           "url": "https://www.zjwx.gov.cn/col/col1694583/art/2026/art_5508ef95c63c4ca696e6e3ef5f93fe23.html",
           "asOf": "2026-10-15",
           "sourceId": "zjwx-sep23"
+        },
+        {
+          "title": "生成式人工智能服务已备案和已登记信息（2026年10月）",
+          "url": "https://www.cac.gov.cn/2024-04/02/c_1713729983803145.htm",
+          "asOf": "2026-09-22",
+          "sourceId": "cac"
         }
       ]
     },
@@ -7300,14 +7300,14 @@
       "activity": {
         "kind": "active",
         "label": "YC 标记 Active",
-        "asOf": "2026-11-01"
+        "asOf": "2026-12-02"
       },
-      "syncedAt": "2026-11-01",
+      "syncedAt": "2026-12-02",
       "sources": [
         {
           "title": "YC 公司档案",
           "url": "https://www.ycombinator.com/companies/checkr",
-          "asOf": "2026-11-01",
+          "asOf": "2026-12-02",
           "sourceId": "yc"
         }
       ],
@@ -7326,14 +7326,14 @@
       "activity": {
         "kind": "active",
         "label": "YC 标记 Active",
-        "asOf": "2026-11-01"
+        "asOf": "2026-12-02"
       },
-      "syncedAt": "2026-11-01",
+      "syncedAt": "2026-12-02",
       "sources": [
         {
           "title": "YC 公司档案",
           "url": "https://www.ycombinator.com/companies/scale-ai",
-          "asOf": "2026-11-01",
+          "asOf": "2026-12-02",
           "sourceId": "yc"
         }
       ],
@@ -7352,14 +7352,14 @@
       "activity": {
         "kind": "active",
         "label": "YC 标记 Active",
-        "asOf": "2026-11-01"
+        "asOf": "2026-12-02"
       },
-      "syncedAt": "2026-11-01",
+      "syncedAt": "2026-12-02",
       "sources": [
         {
           "title": "YC 公司档案",
           "url": "https://www.ycombinator.com/companies/leena-ai",
-          "asOf": "2026-11-01",
+          "asOf": "2026-12-02",
           "sourceId": "yc"
         }
       ],
@@ -7378,14 +7378,14 @@
       "activity": {
         "kind": "active",
         "label": "YC 标记 Active",
-        "asOf": "2026-11-01"
+        "asOf": "2026-12-02"
       },
-      "syncedAt": "2026-11-01",
+      "syncedAt": "2026-12-02",
       "sources": [
         {
           "title": "YC 公司档案",
           "url": "https://www.ycombinator.com/companies/sendbird",
-          "asOf": "2026-11-01",
+          "asOf": "2026-12-02",
           "sourceId": "yc"
         }
       ],
@@ -7404,14 +7404,14 @@
       "activity": {
         "kind": "active",
         "label": "YC 标记 Active",
-        "asOf": "2026-11-01"
+        "asOf": "2026-12-02"
       },
-      "syncedAt": "2026-11-01",
+      "syncedAt": "2026-12-02",
       "sources": [
         {
           "title": "YC 公司档案",
           "url": "https://www.ycombinator.com/companies/miso",
-          "asOf": "2026-11-01",
+          "asOf": "2026-12-02",
           "sourceId": "yc"
         }
       ],
@@ -7430,14 +7430,14 @@
       "activity": {
         "kind": "active",
         "label": "YC 标记 Active",
-        "asOf": "2026-11-01"
+        "asOf": "2026-12-02"
       },
-      "syncedAt": "2026-11-01",
+      "syncedAt": "2026-12-02",
       "sources": [
         {
           "title": "YC 公司档案",
           "url": "https://www.ycombinator.com/companies/people-ai",
-          "asOf": "2026-11-01",
+          "asOf": "2026-12-02",
           "sourceId": "yc"
         }
       ],
@@ -7456,14 +7456,14 @@
       "activity": {
         "kind": "active",
         "label": "YC 标记 Active",
-        "asOf": "2026-11-01"
+        "asOf": "2026-12-02"
       },
-      "syncedAt": "2026-11-01",
+      "syncedAt": "2026-12-02",
       "sources": [
         {
           "title": "YC 公司档案",
           "url": "https://www.ycombinator.com/companies/may-mobility",
-          "asOf": "2026-11-01",
+          "asOf": "2026-12-02",
           "sourceId": "yc"
         }
       ],
@@ -7482,14 +7482,14 @@
       "activity": {
         "kind": "active",
         "label": "YC 标记 Active",
-        "asOf": "2026-11-01"
+        "asOf": "2026-12-02"
       },
-      "syncedAt": "2026-11-01",
+      "syncedAt": "2026-12-02",
       "sources": [
         {
           "title": "YC 公司档案",
           "url": "https://www.ycombinator.com/companies/corgi-insurance",
-          "asOf": "2026-11-01",
+          "asOf": "2026-12-02",
           "sourceId": "yc"
         }
       ],
@@ -7508,14 +7508,14 @@
       "activity": {
         "kind": "active",
         "label": "YC 标记 Active",
-        "asOf": "2026-11-01"
+        "asOf": "2026-12-02"
       },
-      "syncedAt": "2026-11-01",
+      "syncedAt": "2026-12-02",
       "sources": [
         {
           "title": "YC 公司档案",
           "url": "https://www.ycombinator.com/companies/qventus",
-          "asOf": "2026-11-01",
+          "asOf": "2026-12-02",
           "sourceId": "yc"
         }
       ],
@@ -7534,14 +7534,14 @@
       "activity": {
         "kind": "active",
         "label": "YC 标记 Active",
-        "asOf": "2026-11-01"
+        "asOf": "2026-12-02"
       },
-      "syncedAt": "2026-11-01",
+      "syncedAt": "2026-12-02",
       "sources": [
         {
           "title": "YC 公司档案",
           "url": "https://www.ycombinator.com/companies/gecko-robotics",
-          "asOf": "2026-11-01",
+          "asOf": "2026-12-02",
           "sourceId": "yc"
         }
       ],
@@ -7560,14 +7560,14 @@
       "activity": {
         "kind": "active",
         "label": "YC 标记 Active",
-        "asOf": "2026-11-01"
+        "asOf": "2026-12-02"
       },
-      "syncedAt": "2026-11-01",
+      "syncedAt": "2026-12-02",
       "sources": [
         {
           "title": "YC 公司档案",
           "url": "https://www.ycombinator.com/companies/fieldguide",
-          "asOf": "2026-11-01",
+          "asOf": "2026-12-02",
           "sourceId": "yc"
         }
       ],
@@ -7586,14 +7586,14 @@
       "activity": {
         "kind": "active",
         "label": "YC 标记 Active",
-        "asOf": "2026-11-01"
+        "asOf": "2026-12-02"
       },
-      "syncedAt": "2026-11-01",
+      "syncedAt": "2026-12-02",
       "sources": [
         {
           "title": "YC 公司档案",
           "url": "https://www.ycombinator.com/companies/mashgin",
-          "asOf": "2026-11-01",
+          "asOf": "2026-12-02",
           "sourceId": "yc"
         }
       ],
@@ -7612,14 +7612,14 @@
       "activity": {
         "kind": "active",
         "label": "YC 标记 Active",
-        "asOf": "2026-11-01"
+        "asOf": "2026-12-02"
       },
-      "syncedAt": "2026-11-01",
+      "syncedAt": "2026-12-02",
       "sources": [
         {
           "title": "YC 公司档案",
           "url": "https://www.ycombinator.com/companies/ambient-ai",
-          "asOf": "2026-11-01",
+          "asOf": "2026-12-02",
           "sourceId": "yc"
         }
       ],
@@ -7638,14 +7638,14 @@
       "activity": {
         "kind": "active",
         "label": "YC 标记 Active",
-        "asOf": "2026-11-01"
+        "asOf": "2026-12-02"
       },
-      "syncedAt": "2026-11-01",
+      "syncedAt": "2026-12-02",
       "sources": [
         {
           "title": "YC 公司档案",
           "url": "https://www.ycombinator.com/companies/taktile",
-          "asOf": "2026-11-01",
+          "asOf": "2026-12-02",
           "sourceId": "yc"
         }
       ],
@@ -7664,14 +7664,14 @@
       "activity": {
         "kind": "active",
         "label": "YC 标记 Active",
-        "asOf": "2026-11-01"
+        "asOf": "2026-12-02"
       },
-      "syncedAt": "2026-11-01",
+      "syncedAt": "2026-12-02",
       "sources": [
         {
           "title": "YC 公司档案",
           "url": "https://www.ycombinator.com/companies/within",
-          "asOf": "2026-11-01",
+          "asOf": "2026-12-02",
           "sourceId": "yc"
         }
       ],
@@ -7690,14 +7690,14 @@
       "activity": {
         "kind": "active",
         "label": "YC 标记 Active",
-        "asOf": "2026-11-01"
+        "asOf": "2026-12-02"
       },
-      "syncedAt": "2026-11-01",
+      "syncedAt": "2026-12-02",
       "sources": [
         {
           "title": "YC 公司档案",
           "url": "https://www.ycombinator.com/companies/pylon-2",
-          "asOf": "2026-11-01",
+          "asOf": "2026-12-02",
           "sourceId": "yc"
         }
       ],
@@ -7716,14 +7716,14 @@
       "activity": {
         "kind": "active",
         "label": "YC 标记 Active",
-        "asOf": "2026-11-01"
+        "asOf": "2026-12-02"
       },
-      "syncedAt": "2026-11-01",
+      "syncedAt": "2026-12-02",
       "sources": [
         {
           "title": "YC 公司档案",
           "url": "https://www.ycombinator.com/companies/community-phone-company",
-          "asOf": "2026-11-01",
+          "asOf": "2026-12-02",
           "sourceId": "yc"
         }
       ],
@@ -7742,14 +7742,14 @@
       "activity": {
         "kind": "active",
         "label": "YC 标记 Active",
-        "asOf": "2026-11-01"
+        "asOf": "2026-12-02"
       },
-      "syncedAt": "2026-11-01",
+      "syncedAt": "2026-12-02",
       "sources": [
         {
           "title": "YC 公司档案",
           "url": "https://www.ycombinator.com/companies/eden-2",
-          "asOf": "2026-11-01",
+          "asOf": "2026-12-02",
           "sourceId": "yc"
         }
       ],
@@ -7768,14 +7768,14 @@
       "activity": {
         "kind": "active",
         "label": "YC 标记 Active",
-        "asOf": "2026-11-01"
+        "asOf": "2026-12-02"
       },
-      "syncedAt": "2026-11-01",
+      "syncedAt": "2026-12-02",
       "sources": [
         {
           "title": "YC 公司档案",
           "url": "https://www.ycombinator.com/companies/broccoli-ai",
-          "asOf": "2026-11-01",
+          "asOf": "2026-12-02",
           "sourceId": "yc"
         }
       ],
@@ -7794,14 +7794,14 @@
       "activity": {
         "kind": "active",
         "label": "YC 标记 Active",
-        "asOf": "2026-11-01"
+        "asOf": "2026-12-02"
       },
-      "syncedAt": "2026-11-01",
+      "syncedAt": "2026-12-02",
       "sources": [
         {
           "title": "YC 公司档案",
           "url": "https://www.ycombinator.com/companies/promise",
-          "asOf": "2026-11-01",
+          "asOf": "2026-12-02",
           "sourceId": "yc"
         }
       ],
@@ -7820,14 +7820,14 @@
       "activity": {
         "kind": "active",
         "label": "YC 标记 Active",
-        "asOf": "2026-11-01"
+        "asOf": "2026-12-02"
       },
-      "syncedAt": "2026-11-01",
+      "syncedAt": "2026-12-02",
       "sources": [
         {
           "title": "YC 公司档案",
           "url": "https://www.ycombinator.com/companies/weekend-fmr-volley",
-          "asOf": "2026-11-01",
+          "asOf": "2026-12-02",
           "sourceId": "yc"
         }
       ],
@@ -7846,14 +7846,14 @@
       "activity": {
         "kind": "active",
         "label": "YC 标记 Active",
-        "asOf": "2026-11-01"
+        "asOf": "2026-12-02"
       },
-      "syncedAt": "2026-11-01",
+      "syncedAt": "2026-12-02",
       "sources": [
         {
           "title": "YC 公司档案",
           "url": "https://www.ycombinator.com/companies/onechronos",
-          "asOf": "2026-11-01",
+          "asOf": "2026-12-02",
           "sourceId": "yc"
         }
       ],
@@ -7872,14 +7872,14 @@
       "activity": {
         "kind": "active",
         "label": "YC 标记 Active",
-        "asOf": "2026-11-01"
+        "asOf": "2026-12-02"
       },
-      "syncedAt": "2026-11-01",
+      "syncedAt": "2026-12-02",
       "sources": [
         {
           "title": "YC 公司档案",
           "url": "https://www.ycombinator.com/companies/tavus",
-          "asOf": "2026-11-01",
+          "asOf": "2026-12-02",
           "sourceId": "yc"
         }
       ],
@@ -7898,14 +7898,14 @@
       "activity": {
         "kind": "active",
         "label": "YC 标记 Active",
-        "asOf": "2026-11-01"
+        "asOf": "2026-12-02"
       },
-      "syncedAt": "2026-11-01",
+      "syncedAt": "2026-12-02",
       "sources": [
         {
           "title": "YC 公司档案",
           "url": "https://www.ycombinator.com/companies/pump-co",
-          "asOf": "2026-11-01",
+          "asOf": "2026-12-02",
           "sourceId": "yc"
         }
       ],
@@ -7924,14 +7924,14 @@
       "activity": {
         "kind": "active",
         "label": "YC 标记 Active",
-        "asOf": "2026-11-01"
+        "asOf": "2026-12-02"
       },
-      "syncedAt": "2026-11-01",
+      "syncedAt": "2026-12-02",
       "sources": [
         {
           "title": "YC 公司档案",
           "url": "https://www.ycombinator.com/companies/veryfi-inc",
-          "asOf": "2026-11-01",
+          "asOf": "2026-12-02",
           "sourceId": "yc"
         }
       ],
@@ -7950,14 +7950,14 @@
       "activity": {
         "kind": "active",
         "label": "YC 标记 Active",
-        "asOf": "2026-11-01"
+        "asOf": "2026-12-02"
       },
-      "syncedAt": "2026-11-01",
+      "syncedAt": "2026-12-02",
       "sources": [
         {
           "title": "YC 公司档案",
           "url": "https://www.ycombinator.com/companies/vergesense",
-          "asOf": "2026-11-01",
+          "asOf": "2026-12-02",
           "sourceId": "yc"
         }
       ],
@@ -7976,14 +7976,14 @@
       "activity": {
         "kind": "active",
         "label": "YC 标记 Active",
-        "asOf": "2026-11-01"
+        "asOf": "2026-12-02"
       },
-      "syncedAt": "2026-11-01",
+      "syncedAt": "2026-12-02",
       "sources": [
         {
           "title": "YC 公司档案",
           "url": "https://www.ycombinator.com/companies/assemblyai",
-          "asOf": "2026-11-01",
+          "asOf": "2026-12-02",
           "sourceId": "yc"
         }
       ],
@@ -8002,14 +8002,14 @@
       "activity": {
         "kind": "active",
         "label": "YC 标记 Active",
-        "asOf": "2026-11-01"
+        "asOf": "2026-12-02"
       },
-      "syncedAt": "2026-11-01",
+      "syncedAt": "2026-12-02",
       "sources": [
         {
           "title": "YC 公司档案",
           "url": "https://www.ycombinator.com/companies/motion",
-          "asOf": "2026-11-01",
+          "asOf": "2026-12-02",
           "sourceId": "yc"
         }
       ],
@@ -8028,14 +8028,14 @@
       "activity": {
         "kind": "active",
         "label": "YC 标记 Active",
-        "asOf": "2026-11-01"
+        "asOf": "2026-12-02"
       },
-      "syncedAt": "2026-11-01",
+      "syncedAt": "2026-12-02",
       "sources": [
         {
           "title": "YC 公司档案",
           "url": "https://www.ycombinator.com/companies/be-go",
-          "asOf": "2026-11-01",
+          "asOf": "2026-12-02",
           "sourceId": "yc"
         }
       ],
@@ -8054,14 +8054,14 @@
       "activity": {
         "kind": "active",
         "label": "YC 标记 Active",
-        "asOf": "2026-11-01"
+        "asOf": "2026-12-02"
       },
-      "syncedAt": "2026-11-01",
+      "syncedAt": "2026-12-02",
       "sources": [
         {
           "title": "YC 公司档案",
           "url": "https://www.ycombinator.com/companies/langdock",
-          "asOf": "2026-11-01",
+          "asOf": "2026-12-02",
           "sourceId": "yc"
         }
       ],
@@ -8080,14 +8080,14 @@
       "activity": {
         "kind": "active",
         "label": "YC 标记 Active",
-        "asOf": "2026-11-01"
+        "asOf": "2026-12-02"
       },
-      "syncedAt": "2026-11-01",
+      "syncedAt": "2026-12-02",
       "sources": [
         {
           "title": "YC 公司档案",
           "url": "https://www.ycombinator.com/companies/atomic-industries",
-          "asOf": "2026-11-01",
+          "asOf": "2026-12-02",
           "sourceId": "yc"
         }
       ],
@@ -8106,14 +8106,14 @@
       "activity": {
         "kind": "active",
         "label": "YC 标记 Active",
-        "asOf": "2026-11-01"
+        "asOf": "2026-12-02"
       },
-      "syncedAt": "2026-11-01",
+      "syncedAt": "2026-12-02",
       "sources": [
         {
           "title": "YC 公司档案",
           "url": "https://www.ycombinator.com/companies/popl",
-          "asOf": "2026-11-01",
+          "asOf": "2026-12-02",
           "sourceId": "yc"
         }
       ],
@@ -8132,14 +8132,14 @@
       "activity": {
         "kind": "active",
         "label": "YC 标记 Active",
-        "asOf": "2026-11-01"
+        "asOf": "2026-12-02"
       },
-      "syncedAt": "2026-11-01",
+      "syncedAt": "2026-12-02",
       "sources": [
         {
           "title": "YC 公司档案",
           "url": "https://www.ycombinator.com/companies/cambio-2",
-          "asOf": "2026-11-01",
+          "asOf": "2026-12-02",
           "sourceId": "yc"
         }
       ],
@@ -8158,14 +8158,14 @@
       "activity": {
         "kind": "active",
         "label": "YC 标记 Active",
-        "asOf": "2026-11-01"
+        "asOf": "2026-12-02"
       },
-      "syncedAt": "2026-11-01",
+      "syncedAt": "2026-12-02",
       "sources": [
         {
           "title": "YC 公司档案",
           "url": "https://www.ycombinator.com/companies/flagright",
-          "asOf": "2026-11-01",
+          "asOf": "2026-12-02",
           "sourceId": "yc"
         }
       ],
@@ -8184,14 +8184,14 @@
       "activity": {
         "kind": "active",
         "label": "YC 标记 Active",
-        "asOf": "2026-11-01"
+        "asOf": "2026-12-02"
       },
-      "syncedAt": "2026-11-01",
+      "syncedAt": "2026-12-02",
       "sources": [
         {
           "title": "YC 公司档案",
           "url": "https://www.ycombinator.com/companies/govdash",
-          "asOf": "2026-11-01",
+          "asOf": "2026-12-02",
           "sourceId": "yc"
         }
       ],
