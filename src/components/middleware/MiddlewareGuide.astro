@@ -1,0 +1,134 @@
+---
+import Messaging from './Messaging.astro';
+import Scheduling from './Scheduling.astro';
+import Traffic from './Traffic.astro';
+import DataAccess from './DataAccess.astro';
+import DataCompute from './DataCompute.astro';
+import StorageSearch from './StorageSearch.astro';
+import Identity from './Identity.astro';
+import Observability from './Observability.astro';
+---
+
+<div class="middleware-guide not-content">
+  <nav class="middleware-nav" aria-label="中间件分类目录">
+    <a href="#消息与设备通信">消息与设备通信</a>
+    <a href="#任务调度与工作流">任务调度与工作流</a>
+    <a href="#流量入口与服务治理">流量入口与服务治理</a>
+    <a href="#缓存与数据库访问">缓存与数据库访问</a>
+    <a href="#数据集成与计算">数据集成与计算</a>
+    <a href="#数据存储与检索">数据存储与检索</a>
+    <a href="#身份与密钥">身份与密钥</a>
+    <a href="#可观测性">可观测性</a>
+  </nav>
+  <div class="middleware-tools">
+    <label for="middleware-search">搜索组件、分类或场景</label>
+    <input id="middleware-search" type="search" placeholder="例如：向量、延迟消息、SQLite" autocomplete="off" />
+    <button id="middleware-clear" type="button" hidden>清除</button>
+    <span id="middleware-count" class="middleware-count" aria-live="polite">113 个组件</span>
+  </div>
+  <p id="middleware-empty" class="middleware-empty" hidden>没有匹配项。试试组件名、功能或更短的关键词。</p>
+  <Messaging />
+  <Scheduling />
+  <Traffic />
+  <DataAccess />
+  <DataCompute />
+  <StorageSearch />
+  <Identity />
+  <Observability />
+</div>
+
+<script>
+  const guide = document.querySelector<HTMLElement>('.middleware-guide');
+  if (guide) {
+    const search = guide.querySelector<HTMLInputElement>('#middleware-search')!;
+    const clear = guide.querySelector<HTMLButtonElement>('#middleware-clear')!;
+    const count = guide.querySelector<HTMLElement>('#middleware-count')!;
+    const empty = guide.querySelector<HTMLElement>('#middleware-empty')!;
+    const entries = Array.from(guide.querySelectorAll<HTMLTableRowElement>('tr.middleware-entry'));
+    const sections = Array.from(guide.querySelectorAll<HTMLDetailsElement>('.middleware-section'));
+    const groups = Array.from(guide.querySelectorAll<HTMLTableSectionElement>('.middleware-type-group'));
+    const normalize = (value: string) => value.toLocaleLowerCase().replace(/\s+/g, '');
+    entries.forEach(entry => entry.dataset.normalized = normalize(entry.dataset.search || ''));
+    sections.forEach(section => section.dataset.initialOpen = section.open ? 'true' : 'false');
+
+    function updateTypeCells() {
+      for (const group of groups) {
+        const visibleEntries = Array.from(group.querySelectorAll<HTMLTableRowElement>('tr.middleware-entry')).filter(entry => !entry.hidden);
+        if (visibleEntries.length === 0) continue;
+        const typeCell = group.querySelector<HTMLTableCellElement>('th.middleware-type');
+        if (!typeCell) continue;
+        visibleEntries[0].insertBefore(typeCell, visibleEntries[0].firstChild);
+        const visibleResources = Array.from(group.querySelectorAll<HTMLTableRowElement>('tr.middleware-resource-row')).filter(row => !row.hidden);
+        typeCell.rowSpan = visibleEntries.length + visibleResources.length;
+      }
+    }
+
+    function setDeployment(id: string, open: boolean) {
+      const row = document.getElementById(id) as HTMLTableRowElement | null;
+      if (!row || !guide.contains(row)) return;
+      row.dataset.open = open ? 'true' : 'false';
+      row.hidden = !open;
+      const button = guide.querySelector<HTMLButtonElement>(`[aria-controls="${id}"]`);
+      button?.setAttribute('aria-expanded', String(open));
+      updateTypeCells();
+    }
+
+    function filterEntries() {
+      const query = normalize(search.value.trim());
+      let visible = 0;
+      for (const entry of entries) {
+        const match = !query || entry.dataset.normalized!.includes(query);
+        entry.hidden = !match;
+        const resource = document.getElementById('res-' + entry.id.slice(6)) as HTMLTableRowElement | null;
+        if (resource) resource.hidden = !match || resource.dataset.open !== 'true';
+        if (match) visible++;
+      }
+      for (const group of groups) {
+        group.hidden = !Array.from(group.querySelectorAll<HTMLTableRowElement>('tr.middleware-entry')).some(entry => !entry.hidden);
+      }
+      for (const section of sections) {
+        const match = Array.from(section.querySelectorAll<HTMLTableRowElement>('tr.middleware-entry')).some(entry => !entry.hidden);
+        section.hidden = !match;
+        section.open = query ? match : section.dataset.initialOpen === 'true';
+      }
+      count.textContent = query ? `${visible} 个结果` : `${entries.length} 个组件`;
+      clear.hidden = !query;
+      empty.hidden = visible !== 0;
+      updateTypeCells();
+    }
+
+    function reveal(hash: string) {
+      if (!hash) return;
+      let id: string;
+      try { id = decodeURIComponent(hash.slice(1)); } catch { return; }
+      const element = document.getElementById(id);
+      if (!element || !guide.contains(element)) return;
+      if (search.value) { search.value = ''; filterEntries(); }
+      if (id.startsWith('res-')) setDeployment(id, true);
+      for (let parent = element.parentElement; parent; parent = parent.parentElement) {
+        if (parent.tagName === 'DETAILS') (parent as HTMLDetailsElement).open = true;
+      }
+      requestAnimationFrame(() => {
+        element.scrollIntoView({ block: 'start' });
+        if (element.classList.contains('middleware-entry')) element.focus({ preventScroll: true });
+      });
+    }
+
+    search.addEventListener('input', filterEntries);
+    clear.addEventListener('click', () => { search.value = ''; filterEntries(); search.focus(); });
+    guide.addEventListener('click', event => {
+      const target = event.target as HTMLElement;
+      const toggle = target.closest<HTMLButtonElement>('.middleware-deploy-toggle');
+      if (toggle) {
+        const id = toggle.getAttribute('aria-controls')!;
+        setDeployment(id, toggle.getAttribute('aria-expanded') !== 'true');
+        return;
+      }
+      const anchor = target.closest<HTMLAnchorElement>('a[href^="#"]');
+      if (anchor && !event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey) reveal(anchor.hash);
+    });
+    window.addEventListener('hashchange', () => reveal(location.hash));
+    updateTypeCells();
+    if (location.hash) reveal(location.hash);
+  }
+</script>

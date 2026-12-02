@@ -1,0 +1,24 @@
+---
+title: "常见开源中间件分类速查"
+description: "按场景比较 113 个开源组件的定位、限制与部署要点。"
+date: 2026-12-02
+lastUpdated: 2026-12-02
+verifiedAgainst: "各组件官方文档，2026-12-02"
+tableOfContents: false
+sidebar:
+  label: 中间件选型总览
+---
+
+import MiddlewareGuide from '../../../components/middleware/MiddlewareGuide.astro';
+
+中间件选型没有脱离场景的统一第一名。数据量、延迟、可靠性、现有技术栈和运维能力都会改变答案；在小团队中，少维护一个组件可能比极限吞吐更重要。
+
+这张总表收录 8 大领域、113 个组件。先看“适合场景”和“主要限制”，再展开对应行的部署与容量。组件名链接到官方文档，许可证和部署能力按所列版本整理。
+
+<MiddlewareGuide />
+
+<details class="middleware-sources">
+<summary>参考来源与公开应用案例</summary>
+<p>资料复核于 2026 年 12 月 2 日：<a href="https://kafka.apache.org/powered-by/">Kafka 用户案例</a> · <a href="https://www.cncf.io/reports/">CNCF 调查</a> · <a href="https://survey.stackoverflow.co/2025/technology/">Stack Overflow 开发者调查</a></p>
+<p><a href="https://www.linkedin.com/blog/engineering/open-source/pinot-joins-apache-incubator">Pinot 在 LinkedIn 的应用</a> · <a href="https://druid.apache.org/druid-powered/">Druid 用户案例</a> · <a href="https://trino.io/users.html">Trino 用户</a> · <a href="https://www.uber.com/us/en/blog/optimizing-hdfs-with-datanode-local-cache/">HDFS 在 Uber 的部署</a> · <a href="https://pulsar.apache.org/case-studies/">Pulsar 案例</a> · <a href="https://victoriametrics.com/case-studies/">VictoriaMetrics 案例</a></p>
+</details>

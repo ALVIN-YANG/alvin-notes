@@ -1,0 +1,1448 @@
+<details class="middleware-section" id="数据集成与计算">
+<summary>
+<h2>
+      数据集成与计算
+     </h2>
+<span class="middleware-section-meta">
+      21 个组件
+     </span>
+</summary>
+<p aria-hidden="true" class="middleware-pan-hint">
+     左右滑动查看完整表格，组件列会保持可见。
+    </p>
+<div aria-label="数据集成与计算选型表" class="middleware-tableframe" role="region" tabindex="0">
+<table class="middleware-catalog">
+<colgroup>
+<col/>
+<col/>
+<col/>
+<col/>
+</colgroup>
+<thead>
+<tr>
+<th scope="col">
+         类型
+        </th>
+<th scope="col">
+         组件与定位
+        </th>
+<th scope="col">
+         适合场景
+        </th>
+<th scope="col">
+         主要限制
+        </th>
+</tr>
+</thead>
+<tbody class="middleware-type-group">
+<tr class="middleware-entry" data-search="变更数据捕获（CDC） Debezium 连接器，常运行于 Kafka Connect，也可独立部署 用连接器从源数据库日志产生行级变更事件。 要把多种数据库日志变更实时送到下游。 断点恢复依赖源库仍保留相应事务日志。停机过久后，可能要重新取快照。" id="entry-debezium" tabindex="-1">
+<th class="middleware-type" rowspan="6" scope="rowgroup">
+         变更数据捕获（CDC）
+        </th>
+<td class="middleware-component">
+<div class="middleware-component-name">
+<a href="https://debezium.io/documentation/reference/stable/architecture.html">
+           Debezium
+          </a>
+<small class="middleware-license">
+<a aria-label="Debezium 许可证" href="https://github.com/debezium/debezium/blob/main/LICENSE.txt">
+            Apache-2.0
+           </a>
+</small>
+</div>
+<p class="middleware-runtime">
+          连接器，常运行于 Kafka Connect，也可独立部署
+         </p>
+<p class="middleware-feature">
+          用连接器从源数据库日志产生行级变更事件。
+         </p>
+<button aria-controls="res-debezium" aria-expanded="false" class="middleware-deploy-toggle" type="button">
+          部署与容量
+         </button>
+</td>
+<td class="middleware-scenario">
+         要把多种数据库日志变更实时送到下游。
+        </td>
+<td class="middleware-limit">
+         断点恢复依赖源库仍保留相应事务日志。
+        </td>
+</tr>
+<tr class="middleware-resource-row" data-open="false" hidden="True" id="res-debezium">
+<td colspan="4">
+<div class="middleware-deployment-grid">
+<div class="middleware-resource-block">
+<h5>
+            单机 / 单实例
+           </h5>
+<p>
+            可在单 Kafka Connect worker 或应用内运行。按快照批次、最大事务和事件队列估堆。源库要保留日志，目标 Kafka 的磁盘另计。 例如源库每小时生成 5 GB 日志、需容忍停机 12 小时，源端至少保留 60 GB 日志，另加追赶余量。
+           </p>
+</div>
+<div class="middleware-resource-block">
+<h5>
+            集群 / 多实例
+           </h5>
+<p>
+            分布式 workers 共享连接器配置。并行度受连接器和源端日志流约束。worker 容量要能接管任务，数据库日志保留要覆盖最长停机时间。
+           </p>
+</div>
+<div class="middleware-resource-block middleware-note">
+<h5>
+            限制补充
+           </h5>
+<p>
+            停机过久后，可能要重新取快照。
+           </p>
+</div>
+<div class="middleware-resource-sources">
+           资料：
+           <a href="https://debezium.io/documentation/reference/stable/architecture.html">
+            官方资料
+           </a>
+</div>
+</div>
+</td>
+</tr>
+<tr class="middleware-entry" data-search="变更数据捕获（CDC） Canal 独立同步服务＋订阅客户端 解析 MySQL binlog，向订阅端输出数据变更。 MySQL binlog 变更要用于缓存或搜索更新。 依赖可解析的 MySQL binlog。清理日志前要考虑最慢订阅端，否则断点可能失效。" id="entry-canal" tabindex="-1">
+
+<td class="middleware-component">
+<div class="middleware-component-name">
+<a href="https://github.com/alibaba/canal">
+           Canal
+          </a>
+<small class="middleware-license">
+<a aria-label="Canal 许可证" href="https://github.com/alibaba/canal/blob/master/LICENSE.txt">
+            Apache-2.0
+           </a>
+</small>
+</div>
+<p class="middleware-runtime">
+          独立同步服务＋订阅客户端
+         </p>
+<p class="middleware-feature">
+          解析 MySQL binlog，向订阅端输出数据变更。
+         </p>
+<button aria-controls="res-canal" aria-expanded="false" class="middleware-deploy-toggle" type="button">
+          部署与容量
+         </button>
+</td>
+<td class="middleware-scenario">
+         MySQL binlog 变更要用于缓存或搜索更新。
+        </td>
+<td class="middleware-limit">
+         依赖可解析的 MySQL binlog。
+        </td>
+</tr>
+<tr class="middleware-resource-row" data-open="false" hidden="True" id="res-canal">
+<td colspan="4">
+<div class="middleware-deployment-grid">
+<div class="middleware-resource-block">
+<h5>
+            单机 / 单实例
+           </h5>
+<p>
+            单 Server 连接 MySQL binlog。内存用于事件缓冲，按平均事件大小 × 缓冲条数估。磁盘取决于所选存储模式和源库 binlog 保留期。
+           </p>
+</div>
+<div class="middleware-resource-block">
+<h5>
+            集群 / 多实例
+           </h5>
+<p>
+            各实例按源分派到 Canal Server，备用节点要能接管全部解析速率。若源 binlog 每小时生成 4 GB、需要容忍停机 6 小时，源端至少保留 24 GB 日志，另加追赶余量。
+           </p>
+</div>
+<div class="middleware-resource-block middleware-note">
+<h5>
+            限制补充
+           </h5>
+<p>
+            清理日志前要考虑最慢订阅端，否则断点可能失效。
+           </p>
+</div>
+<div class="middleware-resource-sources">
+           资料：
+           <a href="https://github.com/alibaba/canal/wiki/AdminGuide">
+            官方资料
+           </a>
+</div>
+</div>
+</td>
+</tr>
+<tr class="middleware-entry" data-search="变更数据捕获（CDC） Flink CDC Flink 作业或独立同步管道 在 Flink 中衔接全量快照与增量变更，可声明源表到目标表的同步管道。 要在 Flink 中组合全量快照和增量同步。 全量快照和增量追赶都会消耗源库资源。大表迁移要给源库读取和日志保留留出余量。" id="entry-flink-cdc" tabindex="-1">
+
+<td class="middleware-component">
+<div class="middleware-component-name">
+<a href="https://nightlies.apache.org/flink/flink-cdc-docs-stable/docs/get-started/introduction/">
+           Flink CDC
+          </a>
+<small class="middleware-license">
+<a aria-label="Flink CDC 许可证" href="https://github.com/apache/flink-cdc/blob/master/LICENSE">
+            Apache-2.0
+           </a>
+</small>
+</div>
+<p class="middleware-runtime">
+          Flink 作业或独立同步管道
+         </p>
+<p class="middleware-feature">
+          在 Flink 中衔接全量快照与增量变更，可声明源表到目标表的同步管道。
+         </p>
+<button aria-controls="res-flink-cdc" aria-expanded="false" class="middleware-deploy-toggle" type="button">
+          部署与容量
+         </button>
+</td>
+<td class="middleware-scenario">
+         要在 Flink 中组合全量快照和增量同步。
+        </td>
+<td class="middleware-limit">
+         全量快照和增量追赶都会消耗源库资源。
+        </td>
+</tr>
+<tr class="middleware-resource-row" data-open="false" hidden="True" id="res-flink-cdc">
+<td colspan="4">
+<div class="middleware-deployment-grid">
+<div class="middleware-resource-block">
+<h5>
+            单机 / 单实例
+           </h5>
+<p>
+            单机验证可合并 JobManager 与 TaskManager。全量快照按读取并行度、批次大小预留 TaskManager 内存，并测源库允许的读取 IOPS。
+           </p>
+</div>
+<div class="middleware-resource-block">
+<h5>
+            集群 / 多实例
+           </h5>
+<p>
+            按快照分片、并发读写任务配置 TaskManager，另配检查点。若源端变更日志每秒增长 30 MB、写端中断 20 分钟，需具备重放约 36 GB 变更的日志保留能力。
+           </p>
+</div>
+<div class="middleware-resource-block middleware-note">
+<h5>
+            限制补充
+           </h5>
+<p>
+            大表迁移要给源库读取和日志保留留出余量。
+           </p>
+</div>
+<div class="middleware-resource-sources">
+           资料：
+           <a href="https://nightlies.apache.org/flink/flink-cdc-docs-stable/docs/deployment/standalone/">
+            官方资料
+           </a>
+</div>
+</div>
+</td>
+</tr>
+</tbody>
+<tbody class="middleware-type-group">
+<tr class="middleware-entry" data-search="数据连接与同步 Kafka Connect 独立 worker 服务，可分布式运行 运行源和目标连接器，跟踪进出 Kafka 的任务与位点。 要用现成连接器让 Kafka 对接外部系统。 交付语义取决于具体连接器和下游。重启或重试后，目标端可能重复写入同一条记录。" id="entry-kafka-connect" tabindex="-1">
+<th class="middleware-type" rowspan="4" scope="rowgroup">
+         数据连接与同步
+        </th>
+<td class="middleware-component">
+<div class="middleware-component-name">
+<a href="https://kafka.apache.org/41/kafka-connect/overview/">
+           Kafka Connect
+          </a>
+<small class="middleware-license">
+<a aria-label="Kafka Connect 许可证" href="https://github.com/apache/kafka/blob/trunk/LICENSE">
+            Apache-2.0
+           </a>
+</small>
+</div>
+<p class="middleware-runtime">
+          独立 worker 服务，可分布式运行
+         </p>
+<p class="middleware-feature">
+          运行源和目标连接器，跟踪进出 Kafka 的任务与位点。
+         </p>
+<button aria-controls="res-kafka-connect" aria-expanded="false" class="middleware-deploy-toggle" type="button">
+          部署与容量
+         </button>
+</td>
+<td class="middleware-scenario">
+         要用现成连接器让 Kafka 对接外部系统。
+        </td>
+<td class="middleware-limit">
+         交付语义取决于具体连接器和下游。
+        </td>
+</tr>
+<tr class="middleware-resource-row" data-open="false" hidden="True" id="res-kafka-connect">
+<td colspan="4">
+<div class="middleware-deployment-grid">
+<div class="middleware-resource-block">
+<h5>
+            单机 / 单实例
+           </h5>
+<p>
+            单 JVM 运行 worker。若 4 个连接器 task 各自实测占用 256 MiB，任务就要约 1 GiB，再加 worker 基线、转换和缓冲。外部 Kafka 的磁盘另算。
+           </p>
+</div>
+<div class="middleware-resource-block">
+<h5>
+            集群 / 多实例
+           </h5>
+<p>
+            distributed 模式部署多个 worker。按所有活跃 task 的峰值之和及迁移余量配内存/CPU，配置、位点、状态主题在 Kafka 中单独设副本与容量。
+           </p>
+</div>
+<div class="middleware-resource-block middleware-note">
+<h5>
+            限制补充
+           </h5>
+<p>
+            重启或重试后，目标端可能重复写入同一条记录。
+           </p>
+</div>
+<div class="middleware-resource-sources">
+           资料：
+           <a href="https://kafka.apache.org/41/kafka-connect/user-guide/">
+            官方资料
+           </a>
+</div>
+</div>
+</td>
+</tr>
+<tr class="middleware-entry" data-search="数据连接与同步 Apache SeaTunnel 独立同步引擎或集群作业 用源端、转换和目标端连接器配置同步任务，支持批量和流式执行。 要统一维护多源批量和流式同步任务。 一致性取决于源端能否按位点重放、目标端能否事务提交或幂等写入，需要成对核对连接器。" id="entry-apache-seatunnel" tabindex="-1">
+
+<td class="middleware-component">
+<div class="middleware-component-name">
+<a href="https://github.com/apache/seatunnel">
+           Apache SeaTunnel
+          </a>
+<small class="middleware-license">
+<a aria-label="Apache SeaTunnel 许可证" href="https://github.com/apache/seatunnel/blob/dev/LICENSE">
+            Apache-2.0
+           </a>
+</small>
+</div>
+<p class="middleware-runtime">
+          独立同步引擎或集群作业
+         </p>
+<p class="middleware-feature">
+          用源端、转换和目标端连接器配置同步任务，支持批量和流式执行。
+         </p>
+<button aria-controls="res-apache-seatunnel" aria-expanded="false" class="middleware-deploy-toggle" type="button">
+          部署与容量
+         </button>
+</td>
+<td class="middleware-scenario">
+         要统一维护多源批量和流式同步任务。
+        </td>
+<td class="middleware-limit">
+         一致性取决于源端能否按位点重放、目标端能否事务提交或幂等写入，需要成对核对连接器。
+        </td>
+</tr>
+<tr class="middleware-resource-row" data-open="false" hidden="True" id="res-apache-seatunnel">
+<td colspan="4">
+<div class="middleware-deployment-grid">
+<div class="middleware-resource-block">
+<h5>
+            单机 / 单实例
+           </h5>
+<p>
+            单机引擎按源/目标连接器并行度、批缓存和格式转换估 JVM 资源。算例：8 条同时填满的 32 MiB 缓冲就占 256 MiB，另加 JVM、转换过程与临时文件。
+           </p>
+</div>
+<div class="middleware-resource-block">
+<h5>
+            集群 / 多实例
+           </h5>
+<p>
+            分布式执行时按管道并行度分配 worker，分片之间传输量决定网卡负载。管理节点和检查点存储另外预算，容错时剩余 worker 要能接管任务。
+           </p>
+</div>
+<div class="middleware-resource-sources">
+           资料：
+           <a href="https://github.com/apache/seatunnel">
+            官方资料
+           </a>
+</div>
+</div>
+</td>
+</tr>
+</tbody>
+<tbody class="middleware-type-group">
+<tr class="middleware-entry" data-search="流计算 Flink 计算集群 支持有状态算子、事件时间窗口和检查点恢复。 需要事件时间、有状态计算和故障恢复。 检查点能恢复算子状态。外部写入要实现端到端恰好一次，还取决于源和目标连接器。" id="entry-flink" tabindex="-1">
+<th class="middleware-type" rowspan="6" scope="rowgroup">
+         流计算
+        </th>
+<td class="middleware-component">
+<div class="middleware-component-name">
+<a href="https://flink.apache.org/what-is-flink/flink-architecture/">
+           Flink
+          </a>
+<small class="middleware-license">
+<a aria-label="Flink 许可证" href="https://github.com/apache/flink/blob/master/LICENSE">
+            Apache-2.0
+           </a>
+</small>
+</div>
+<p class="middleware-runtime">
+          计算集群
+         </p>
+<p class="middleware-feature">
+          支持有状态算子、事件时间窗口和检查点恢复。
+         </p>
+<button aria-controls="res-flink" aria-expanded="false" class="middleware-deploy-toggle" type="button">
+          部署与容量
+         </button>
+</td>
+<td class="middleware-scenario">
+         需要事件时间、有状态计算和故障恢复。
+        </td>
+<td class="middleware-limit">
+         检查点能恢复算子状态。
+         <a aria-label="Flink 限制的官方说明" class="middleware-cite" href="https://nightlies.apache.org/flink/flink-docs-stable/docs/learn-flink/fault_tolerance/">
+          ↗
+         </a>
+</td>
+</tr>
+<tr class="middleware-resource-row" data-open="false" hidden="True" id="res-flink">
+<td colspan="4">
+<div class="middleware-deployment-grid">
+<div class="middleware-resource-block">
+<h5>
+            单机 / 单实例
+           </h5>
+<p>
+            本地验证可在同机运行 JobManager、TaskManager。堆、托管内存、网络缓冲和 JVM 开销共同构成进程内存，槽位共用 TaskManager 资源。
+           </p>
+</div>
+<div class="middleware-resource-block">
+<h5>
+            集群 / 多实例
+           </h5>
+<p>
+            算例：作业需要 24 个同时使用的槽位，每台 TaskManager 提供 4 槽，则需 6 个这样的进程。按每进程堆、托管内存、网络缓冲与 JVM 开销配机器，持久检查点另算。
+           </p>
+</div>
+<div class="middleware-resource-block middleware-note">
+<h5>
+            限制补充
+           </h5>
+<p>
+            外部写入要实现端到端恰好一次，还取决于源和目标连接器。
+           </p>
+</div>
+<div class="middleware-resource-sources">
+           资料：
+           <a href="https://nightlies.apache.org/flink/flink-docs-stable/docs/deployment/memory/mem_setup/">
+            官方资料
+           </a>
+</div>
+</div>
+</td>
+</tr>
+<tr class="middleware-entry" data-search="流计算 Spark Structured Streaming 运行在 Spark 上的流作业 用 Spark 的结构化查询接口持续处理增量数据。 已有 Spark SQL，要持续处理增量数据。 水位线决定迟到容忍范围和状态保留成本。过晚到达的数据可能无法再修正已输出的窗口。" id="entry-spark-structured-streaming" tabindex="-1">
+
+<td class="middleware-component">
+<div class="middleware-component-name">
+<a href="https://spark.apache.org/docs/latest/streaming/index.html">
+           Spark Structured Streaming
+          </a>
+<small class="middleware-license">
+<a aria-label="Spark Structured Streaming 许可证" href="https://github.com/apache/spark/blob/master/LICENSE">
+            Apache-2.0
+           </a>
+</small>
+</div>
+<p class="middleware-runtime">
+          运行在 Spark 上的流作业
+         </p>
+<p class="middleware-feature">
+          用 Spark 的结构化查询接口持续处理增量数据。
+         </p>
+<button aria-controls="res-spark-structured-streaming" aria-expanded="false" class="middleware-deploy-toggle" type="button">
+          部署与容量
+         </button>
+</td>
+<td class="middleware-scenario">
+         已有 Spark SQL，要持续处理增量数据。
+        </td>
+<td class="middleware-limit">
+         水位线决定迟到容忍范围和状态保留成本。
+        </td>
+</tr>
+<tr class="middleware-resource-row" data-open="false" hidden="True" id="res-spark-structured-streaming">
+<td colspan="4">
+<div class="middleware-deployment-grid">
+<div class="middleware-resource-block">
+<h5>
+            单机 / 单实例
+           </h5>
+<p>
+            本地模式按每批输入及状态量配 CPU、RAM 和溢写盘。单批耗时若持续大于触发间隔，积压会增长，需用代表性高峰实测。
+           </p>
+</div>
+<div class="middleware-resource-block">
+<h5>
+            集群 / 多实例
+           </h5>
+<p>
+            分别配 driver 与 executors。若实测每个活跃键的状态占 2 KiB，100 万键约 1.91 GiB 净状态。另加状态后端、并行实例和检查点版本的磁盘与 I/O。
+           </p>
+</div>
+<div class="middleware-resource-block middleware-note">
+<h5>
+            限制补充
+           </h5>
+<p>
+            过晚到达的数据可能无法再修正已输出的窗口。
+           </p>
+</div>
+<div class="middleware-resource-sources">
+           资料：
+           <a href="https://spark.apache.org/docs/latest/streaming/index.html">
+            官方资料
+           </a>
+</div>
+</div>
+</td>
+</tr>
+<tr class="middleware-entry" data-search="流计算 Kafka Streams 嵌入 JVM，依赖 Kafka 集群 以 Java 库嵌入应用，在 Kafka 主题之间进行过滤、连接和有状态聚合。 JVM 应用只需处理 Kafka 内的流数据。 分组和连接可能触发重分区。应用扩缩容时，有状态任务迁移或恢复会暂时增加处理延迟。" id="entry-kafka-streams" tabindex="-1">
+
+<td class="middleware-component">
+<div class="middleware-component-name">
+<a href="https://kafka.apache.org/41/streams/">
+           Kafka Streams
+          </a>
+<small class="middleware-license">
+<a aria-label="Kafka Streams 许可证" href="https://github.com/apache/kafka/blob/trunk/LICENSE">
+            Apache-2.0
+           </a>
+</small>
+</div>
+<p class="middleware-runtime">
+          嵌入 JVM，依赖 Kafka 集群
+         </p>
+<p class="middleware-feature">
+          以 Java 库嵌入应用，在 Kafka 主题之间进行过滤、连接和有状态聚合。
+         </p>
+<button aria-controls="res-kafka-streams" aria-expanded="false" class="middleware-deploy-toggle" type="button">
+          部署与容量
+         </button>
+</td>
+<td class="middleware-scenario">
+         JVM 应用只需处理 Kafka 内的流数据。
+        </td>
+<td class="middleware-limit">
+         分组和连接可能触发重分区。
+        </td>
+</tr>
+<tr class="middleware-resource-row" data-open="false" hidden="True" id="res-kafka-streams">
+<td colspan="4">
+<div class="middleware-deployment-grid">
+<div class="middleware-resource-block">
+<h5>
+            单机 / 单实例
+           </h5>
+<p>
+            Java 库随进程运行。按流线程数配核，RocksDB 状态需本地盘、块缓存及堆外内存。无状态过滤的预算较小。
+           </p>
+</div>
+<div class="middleware-resource-block">
+<h5>
+            集群 / 多实例
+           </h5>
+<p>
+            例：4 个分区各有 5 GB 本地状态，启用 1 份 standby 后，活动与备份任务合计约 40 GB 状态盘。再配恢复带宽与 Kafka 变更日志盘，进程数不等于可用分区数。
+           </p>
+</div>
+<div class="middleware-resource-block middleware-note">
+<h5>
+            限制补充
+           </h5>
+<p>
+            应用扩缩容时，有状态任务迁移或恢复会暂时增加处理延迟。
+           </p>
+</div>
+<div class="middleware-resource-sources">
+           资料：
+           <a href="https://kafka.apache.org/41/streams/developer-guide/memory-mgmt/">
+            官方资料
+           </a>
+</div>
+</div>
+</td>
+</tr>
+</tbody>
+<tbody class="middleware-type-group">
+<tr class="middleware-entry" data-search="分布式批处理 Apache Spark 分布式计算引擎 把文件扫描、连接、聚合分布到多台机器执行，支持 SQL 和 DataFrame 接口。 单机装不下的大规模离线连接和聚合。 大表连接会触发跨节点数据交换。热点键可能让少数任务占满内存，拖慢整个批次。" id="entry-apache-spark" tabindex="-1">
+<th class="middleware-type" rowspan="4" scope="rowgroup">
+         分布式批处理
+        </th>
+<td class="middleware-component">
+<div class="middleware-component-name">
+<a href="https://spark.apache.org/">
+           Apache Spark
+          </a>
+<small class="middleware-license">
+<a aria-label="Apache Spark 许可证" href="https://github.com/apache/spark/blob/master/LICENSE">
+            Apache-2.0
+           </a>
+</small>
+</div>
+<p class="middleware-runtime">
+          分布式计算引擎
+         </p>
+<p class="middleware-feature">
+          把文件扫描、连接、聚合分布到多台机器执行，支持 SQL 和 DataFrame 接口。
+         </p>
+<button aria-controls="res-apache-spark" aria-expanded="false" class="middleware-deploy-toggle" type="button">
+          部署与容量
+         </button>
+</td>
+<td class="middleware-scenario">
+         单机装不下的大规模离线连接和聚合。
+        </td>
+<td class="middleware-limit">
+         大表连接会触发跨节点数据交换。
+        </td>
+</tr>
+<tr class="middleware-resource-row" data-open="false" hidden="True" id="res-apache-spark">
+<td colspan="4">
+<div class="middleware-deployment-grid">
+<div class="middleware-resource-block">
+<h5>
+            单机 / 单实例
+           </h5>
+<p>
+            Spark 4.3 的硬件指南建议留至少 25% 主机内存给系统与缓存。算例：32 GiB 主机最多先按 24 GiB 分给 Spark，再按同时运行的任务拆分。大连接和排序需要本地 shuffle/溢写盘，driver 与操作系统均需留量。
+           </p>
+</div>
+<div class="middleware-resource-block">
+<h5>
+            集群 / 多实例
+           </h5>
+<p>
+            分别给 driver 和 executors 配 CPU、堆与堆外开销。按最慢分区及最大 shuffle 量测单节点磁盘和网络，不能按平均输入量均摊热点。
+           </p>
+</div>
+<div class="middleware-resource-block middleware-note">
+<h5>
+            限制补充
+           </h5>
+<p>
+            热点键可能让少数任务占满内存，拖慢整个批次。
+           </p>
+</div>
+<div class="middleware-resource-sources">
+           资料：
+           <a href="https://spark.apache.org/docs/latest/hardware-provisioning.html">
+            官方资料
+           </a>
+</div>
+</div>
+</td>
+</tr>
+<tr class="middleware-entry" data-search="分布式批处理 Apache Hive SQL 服务＋元数据服务＋计算与存储后端 以 SQL 查询和转换分布式存储中的数据，用元数据服务管理表和分区。 存量 Hadoop 数仓需要 SQL 批处理。 小文件和过细的分区会增加元数据与调度开销，频繁执行短查询时尤其明显。" id="entry-apache-hive" tabindex="-1">
+
+<td class="middleware-component">
+<div class="middleware-component-name">
+<a href="https://hive.apache.org/">
+           Apache Hive
+          </a>
+<small class="middleware-license">
+<a aria-label="Apache Hive 许可证" href="https://github.com/apache/hive/blob/master/LICENSE">
+            Apache-2.0
+           </a>
+</small>
+</div>
+<p class="middleware-runtime">
+          SQL 服务＋元数据服务＋计算与存储后端
+         </p>
+<p class="middleware-feature">
+          以 SQL 查询和转换分布式存储中的数据，用元数据服务管理表和分区。
+         </p>
+<button aria-controls="res-apache-hive" aria-expanded="false" class="middleware-deploy-toggle" type="button">
+          部署与容量
+         </button>
+</td>
+<td class="middleware-scenario">
+         存量 Hadoop 数仓需要 SQL 批处理。
+        </td>
+<td class="middleware-limit">
+         小文件和过细的分区会增加元数据与调度开销，频繁执行短查询时尤其明显。
+        </td>
+</tr>
+<tr class="middleware-resource-row" data-open="false" hidden="True" id="res-apache-hive">
+<td colspan="4">
+<div class="middleware-deployment-grid">
+<div class="middleware-resource-block">
+<h5>
+            单机 / 单实例
+           </h5>
+<p>
+            开发可同机放 HiveServer2 和 Metastore。JVM、元数据库是服务常驻开销。真正扫描和连接数据的 CPU、内存及临时盘还来自所选执行引擎。
+           </p>
+</div>
+<div class="middleware-resource-block">
+<h5>
+            集群 / 多实例
+           </h5>
+<p>
+            分别规划 SQL 入口、Metastore 数据库和执行集群。SQL 并发决定同时运行的执行任务，文件和分区数量决定元数据访问压力。
+           </p>
+</div>
+<div class="middleware-resource-sources">
+           资料：
+           <a href="https://hive.apache.org/">
+            官方资料
+           </a>
+</div>
+</div>
+</td>
+</tr>
+</tbody>
+<tbody class="middleware-type-group">
+<tr class="middleware-entry" data-search="分析型数据库 ClickHouse 独立分析库，可组集群 采用列式存储，支持对大量明细快速过滤和聚合。 大量明细持续写入，需要交互式聚合。 高频小批写入会生成大量数据片段，后台合并跟不上时会拖慢甚至限制写入。" id="entry-clickhouse" tabindex="-1">
+<th class="middleware-type" rowspan="12" scope="rowgroup">
+         分析型数据库
+        </th>
+<td class="middleware-component">
+<div class="middleware-component-name">
+<a href="https://clickhouse.com/docs/intro">
+           ClickHouse
+          </a>
+<small class="middleware-license">
+<a aria-label="ClickHouse 许可证" href="https://github.com/ClickHouse/ClickHouse/blob/master/LICENSE">
+            Apache-2.0
+           </a>
+</small>
+</div>
+<p class="middleware-runtime">
+          独立分析库，可组集群
+         </p>
+<p class="middleware-feature">
+          采用列式存储，支持对大量明细快速过滤和聚合。
+         </p>
+<button aria-controls="res-clickhouse" aria-expanded="false" class="middleware-deploy-toggle" type="button">
+          部署与容量
+         </button>
+</td>
+<td class="middleware-scenario">
+         大量明细持续写入，需要交互式聚合。
+        </td>
+<td class="middleware-limit">
+         高频小批写入会增加合并压力。
+         <a aria-label="ClickHouse 限制的官方说明" class="middleware-cite" href="https://clickhouse.com/docs/best-practices/selecting-an-insert-strategy">
+          ↗
+         </a>
+</td>
+</tr>
+<tr class="middleware-resource-row" data-open="false" hidden="True" id="res-clickhouse">
+<td colspan="4">
+<div class="middleware-deployment-grid">
+<div class="middleware-resource-block">
+<h5>
+            单机 / 单实例
+           </h5>
+<p>
+            官方对小数据量建议至少 8 GB RAM。通用型机器可按每核约 4 GB 估起点。聚合、JOIN 和后台合并共享内存及磁盘 I/O。
+           </p>
+</div>
+<div class="middleware-resource-block">
+<h5>
+            集群 / 多实例
+           </h5>
+<p>
+            按分片与副本数计算总盘，额外留 merge 和重建空间。分析/数仓型参考约每核 8 GB，按最大并发重查。使用复制表还需规划 Keeper 服务。
+           </p>
+</div>
+<div class="middleware-resource-block middleware-note">
+<h5>
+            限制补充
+           </h5>
+<p>
+            高频小批写入会生成大量数据片段，后台合并跟不上时会拖慢甚至限制写入。
+           </p>
+</div>
+<div class="middleware-resource-sources">
+           资料：
+           <a href="https://clickhouse.com/docs/guides/sizing-and-hardware-recommendations">
+            官方资料
+           </a>
+</div>
+</div>
+</td>
+</tr>
+<tr class="middleware-entry" data-search="分析型数据库 Apache Doris 分布式分析库 支持交互式分析，Unique Key 表可按主键更新记录。 实时报表还需要按主键更新记录。 Unique Key 表的键决定了覆盖更新的粒度。若主键不足以区分业务记录，后写数据会覆盖前一条。" id="entry-apache-doris" tabindex="-1">
+
+<td class="middleware-component">
+<div class="middleware-component-name">
+<a href="https://doris.apache.org/docs/table-design/data-model/unique/">
+           Apache Doris
+          </a>
+<small class="middleware-license">
+<a aria-label="Apache Doris 许可证" href="https://github.com/apache/doris/blob/master/LICENSE.txt">
+            Apache-2.0
+           </a>
+</small>
+</div>
+<p class="middleware-runtime">
+          分布式分析库
+         </p>
+<p class="middleware-feature">
+          支持交互式分析，Unique Key 表可按主键更新记录。
+         </p>
+<button aria-controls="res-apache-doris" aria-expanded="false" class="middleware-deploy-toggle" type="button">
+          部署与容量
+         </button>
+</td>
+<td class="middleware-scenario">
+         实时报表还需要按主键更新记录。
+        </td>
+<td class="middleware-limit">
+         Unique Key 表的键决定了覆盖更新的粒度。
+        </td>
+</tr>
+<tr class="middleware-resource-row" data-open="false" hidden="True" id="res-apache-doris">
+<td colspan="4">
+<div class="middleware-deployment-grid">
+<div class="middleware-resource-block">
+<h5>
+            单机 / 单实例
+           </h5>
+<p>
+            官方测试表列 1 个 FE（8 核、8 GB、10 GB 盘起）和 1 个 BE（8 核、16 GB、50 GB 盘起）。若同机试跑，应合计两个角色资源并留系统余量。
+           </p>
+</div>
+<div class="middleware-resource-block">
+<h5>
+            集群 / 多实例
+           </h5>
+<p>
+            官方生产表按每节点列 FE、BE 均为 16 核、64 GB RAM、100 GB 盘起，BE 至少 3 个。需 FE 高可用时另配投票 FE。数据盘再按实际副本与合并空间扩容。
+           </p>
+</div>
+<div class="middleware-resource-block middleware-note">
+<h5>
+            限制补充
+           </h5>
+<p>
+            若主键不足以区分业务记录，后写数据会覆盖前一条。
+           </p>
+</div>
+<div class="middleware-resource-sources">
+           资料：
+           <a href="https://doris.apache.org/docs/install/preparation/env-checking/">
+            官方资料
+           </a>
+</div>
+</div>
+</td>
+</tr>
+<tr class="middleware-entry" data-search="分析型数据库 StarRocks 分布式分析库 支持多表关联。查询满足条件时，可自动复用异步物化视图的预计算结果。 多表关联分析需要物化视图加速。 异步物化视图按策略刷新。查询能否复用它取决于改写条件与数据新鲜度，需核对执行计划。" id="entry-starrocks" tabindex="-1">
+
+<td class="middleware-component">
+<div class="middleware-component-name">
+<a href="https://docs.starrocks.io/docs/using_starrocks/async_mv/use_cases/query_rewrite_with_materialized_views/">
+           StarRocks
+          </a>
+<small class="middleware-license">
+<a aria-label="StarRocks 许可证" href="https://github.com/StarRocks/starrocks/blob/main/LICENSE.txt">
+            Apache-2.0
+           </a>
+</small>
+</div>
+<p class="middleware-runtime">
+          分布式分析库
+         </p>
+<p class="middleware-feature">
+          支持多表关联。查询满足条件时，可自动复用异步物化视图的预计算结果。
+         </p>
+<button aria-controls="res-starrocks" aria-expanded="false" class="middleware-deploy-toggle" type="button">
+          部署与容量
+         </button>
+</td>
+<td class="middleware-scenario">
+         多表关联分析需要物化视图加速。
+        </td>
+<td class="middleware-limit">
+         异步物化视图按策略刷新。
+         <a aria-label="StarRocks 限制的官方说明" class="middleware-cite" href="https://docs.starrocks.io/docs/using_starrocks/async_mv/use_cases/query_rewrite_with_materialized_views/">
+          ↗
+         </a>
+</td>
+</tr>
+<tr class="middleware-resource-row" data-open="false" hidden="True" id="res-starrocks">
+<td colspan="4">
+<div class="middleware-deployment-grid">
+<div class="middleware-resource-block">
+<h5>
+            单机 / 单实例
+           </h5>
+<p>
+            4.1 存算分离快速体验示例给整套 Docker 分配 4 GB 内存、20 GB 空闲磁盘。仅覆盖教程样本和单机演示。
+           </p>
+</div>
+<div class="middleware-resource-block">
+<h5>
+            集群 / 多实例
+           </h5>
+<p>
+            4.1 官方生产建议：每个前端 FE 8 核、16 GB，每个执行节点 BE/CN 16 核、64 GB。至少 3 个参与选举的 FE。存算一体另建议至少 3 个 BE。数据盘或对象存储按部署模式单算。
+           </p>
+</div>
+<div class="middleware-resource-block middleware-note">
+<h5>
+            限制补充
+           </h5>
+<p>
+            查询能否复用它取决于改写条件与数据新鲜度，需核对执行计划。
+           </p>
+</div>
+<div class="middleware-resource-sources">
+           资料：
+           <a href="https://docs.starrocks.io/docs/deployment/preparation/plan_cluster/">
+            官方资料
+           </a>
+           ·
+           <a href="https://docs.starrocks.io/docs/quick_start/shared-data/">
+            本地示例
+           </a>
+</div>
+</div>
+</td>
+</tr>
+<tr class="middleware-entry" data-search="分析型数据库 DuckDB 嵌入进程或本地 CLI 嵌入单进程，可直接用 SQL 查询本地或远端 Parquet。 在本地直接分析 Parquet、CSV 等文件。 本地数据库文件适合单一写入进程。多个独立服务争写同一文件，需要额外协调。" id="entry-duckdb" tabindex="-1">
+
+<td class="middleware-component">
+<div class="middleware-component-name">
+<a href="https://duckdb.org/docs/stable/data/parquet/overview">
+           DuckDB
+          </a>
+<small class="middleware-license">
+<a aria-label="DuckDB 许可证" href="https://github.com/duckdb/duckdb/blob/main/LICENSE">
+            MIT
+           </a>
+</small>
+</div>
+<p class="middleware-runtime">
+          嵌入进程或本地 CLI
+         </p>
+<p class="middleware-feature">
+          嵌入单进程，可直接用 SQL 查询本地或远端 Parquet。
+         </p>
+<button aria-controls="res-duckdb" aria-expanded="false" class="middleware-deploy-toggle" type="button">
+          部署与容量
+         </button>
+</td>
+<td class="middleware-scenario">
+         在本地直接分析 Parquet、CSV 等文件。
+        </td>
+<td class="middleware-limit">
+         本地文件不适合多个服务同时写入。
+        </td>
+</tr>
+<tr class="middleware-resource-row" data-open="false" hidden="True" id="res-duckdb">
+<td colspan="4">
+<div class="middleware-deployment-grid">
+<div class="middleware-resource-block">
+<h5>
+            单机 / 单实例
+           </h5>
+<p>
+            嵌入应用或 CLI。官方性能指南建议每执行线程 1–4 GB 内存，例如 4 线程按 4–16 GB 估起点。排序、连接可能另需临时 SSD 空间。
+           </p>
+</div>
+<div class="middleware-resource-block">
+<h5>
+            集群 / 多实例
+           </h5>
+<p>
+            本地文件模式没有自带的多主数据库集群。若并行启动 8 个独立批作业，每个限 4 GB，执行池预算约 32 GB 加系统开销，各自安排临时盘和写入边界。
+           </p>
+</div>
+<div class="middleware-resource-block middleware-note">
+<h5>
+            限制补充
+           </h5>
+<p>
+            本地数据库文件适合单一写入进程。多个独立服务争写同一文件，需要额外协调。
+           </p>
+</div>
+<div class="middleware-resource-sources">
+           资料：
+           <a href="https://duckdb.org/docs/1.4/guides/performance/environment">
+            官方资料
+           </a>
+</div>
+</div>
+</td>
+</tr>
+<tr class="middleware-entry" data-search="分析型数据库 Apache Druid 分布式分析服务 按时间切分数据段，支持流式摄入，以及按维度筛选、聚合事件。 点击流持续写入，需要低延迟切片聚合。 摄入时若做了预聚合，原始事件细节会被合并，之后无法从该数据源还原逐条明细。" id="entry-apache-druid" tabindex="-1">
+
+<td class="middleware-component">
+<div class="middleware-component-name">
+<a href="https://druid.apache.org/docs/latest/design/">
+           Apache Druid
+          </a>
+<small class="middleware-license">
+<a aria-label="Apache Druid 许可证" href="https://github.com/apache/druid/blob/master/LICENSE">
+            Apache-2.0
+           </a>
+</small>
+</div>
+<p class="middleware-runtime">
+          分布式分析服务
+         </p>
+<p class="middleware-feature">
+          按时间切分数据段，支持流式摄入，以及按维度筛选、聚合事件。
+         </p>
+<button aria-controls="res-apache-druid" aria-expanded="false" class="middleware-deploy-toggle" type="button">
+          部署与容量
+         </button>
+</td>
+<td class="middleware-scenario">
+         点击流持续写入，需要低延迟切片聚合。
+        </td>
+<td class="middleware-limit">
+         摄入时若做了预聚合，原始事件细节会被合并，之后无法从该数据源还原逐条明细。
+         <a aria-label="Apache Druid 限制的官方说明" class="middleware-cite" href="https://druid.apache.org/docs/latest/ingestion/rollup/">
+          ↗
+         </a>
+</td>
+</tr>
+<tr class="middleware-resource-row" data-open="false" hidden="True" id="res-apache-druid">
+<td colspan="4">
+<div class="middleware-deployment-grid">
+<div class="middleware-resource-block">
+<h5>
+            单机 / 单实例
+           </h5>
+<p>
+            单机试跑需合计协调、摄入、Historical 和查询进程的堆与直接内存。先用一批实际 segment 测其落盘、页缓存和查询缓冲。
+           </p>
+</div>
+<div class="middleware-resource-block">
+<h5>
+            集群 / 多实例
+           </h5>
+<p>
+            Historical 节点的官方堆起点约 0.5 GiB × 核数，直接内存另算。Broker 侧按并发查询、摄入侧按任务槽配额，深存储和元数据库另外配置。
+           </p>
+</div>
+<div class="middleware-resource-sources">
+           资料：
+           <a href="https://druid.apache.org/docs/latest/operations/basic-cluster-tuning/">
+            官方资料
+           </a>
+</div>
+</div>
+</td>
+</tr>
+<tr class="middleware-entry" data-search="分析型数据库 Apache Pinot 分布式分析服务 可同时摄入实时流和历史批次，为面向用户的筛选与聚合查询建立索引。 面向用户的高并发实时指标查询。 索引随数据段维护。为很多维度建索引会增加摄入和存储成本，应按实际筛选条件设计。" id="entry-apache-pinot" tabindex="-1">
+
+<td class="middleware-component">
+<div class="middleware-component-name">
+<a href="https://pinot.apache.org/use-cases/">
+           Apache Pinot
+          </a>
+<small class="middleware-license">
+<a aria-label="Apache Pinot 许可证" href="https://github.com/apache/pinot/blob/master/LICENSE">
+            Apache-2.0
+           </a>
+</small>
+</div>
+<p class="middleware-runtime">
+          分布式分析服务
+         </p>
+<p class="middleware-feature">
+          可同时摄入实时流和历史批次，为面向用户的筛选与聚合查询建立索引。
+         </p>
+<button aria-controls="res-apache-pinot" aria-expanded="false" class="middleware-deploy-toggle" type="button">
+          部署与容量
+         </button>
+</td>
+<td class="middleware-scenario">
+         面向用户的高并发实时指标查询。
+        </td>
+<td class="middleware-limit">
+         索引随数据段维护。
+        </td>
+</tr>
+<tr class="middleware-resource-row" data-open="false" hidden="True" id="res-apache-pinot">
+<td colspan="4">
+<div class="middleware-deployment-grid">
+<div class="middleware-resource-block">
+<h5>
+            单机 / 单实例
+           </h5>
+<p>
+            官方本地多组件 Docker 示例建议给 Docker 8 CPU、16 GB RAM、4 GB swap 和 60 GB 磁盘镜像，用于评估或 CI。
+           </p>
+</div>
+<div class="middleware-resource-block">
+<h5>
+            集群 / 多实例
+           </h5>
+<p>
+            分别配 Controller、Broker、Server 与 ZooKeeper。Server 盘≈段大小×副本数并留重建余量，实时消费段另需堆外内存。Broker 按并发聚合和结果大小配 RAM。
+           </p>
+</div>
+<div class="middleware-resource-block middleware-note">
+<h5>
+            限制补充
+           </h5>
+<p>
+            为很多维度建索引会增加摄入和存储成本，应按实际筛选条件设计。
+           </p>
+</div>
+<div class="middleware-resource-sources">
+           资料：
+           <a href="https://docs.pinot.apache.org/operate-pinot/production-guides/running-pinot-in-production">
+            官方资料
+           </a>
+           ·
+           <a href="https://docs.pinot.apache.org/start-here/install/docker">
+            本地 Docker 示例
+           </a>
+</div>
+</div>
+</td>
+</tr>
+</tbody>
+<tbody class="middleware-type-group">
+<tr class="middleware-entry" data-search="跨源 SQL 查询 Trino 分布式查询服务 通过连接器把不同数据源映射为目录，一条 SQL 可以跨目录查询。 要用一条 SQL 跨多个数据源查询。 过滤或聚合能否下推取决于连接器。跨源大表连接可能把大量数据读入查询集群。" id="entry-trino" tabindex="-1">
+<th class="middleware-type" rowspan="2" scope="rowgroup">
+         跨源 SQL 查询
+        </th>
+<td class="middleware-component">
+<div class="middleware-component-name">
+<a href="https://trino.io/docs/current/overview/concepts.html">
+           Trino
+          </a>
+<small class="middleware-license">
+<a aria-label="Trino 许可证" href="https://github.com/trinodb/trino/blob/master/LICENSE">
+            Apache-2.0
+           </a>
+</small>
+</div>
+<p class="middleware-runtime">
+          分布式查询服务
+         </p>
+<p class="middleware-feature">
+          通过连接器把不同数据源映射为目录，一条 SQL 可以跨目录查询。
+         </p>
+<button aria-controls="res-trino" aria-expanded="false" class="middleware-deploy-toggle" type="button">
+          部署与容量
+         </button>
+</td>
+<td class="middleware-scenario">
+         要用一条 SQL 跨多个数据源查询。
+        </td>
+<td class="middleware-limit">
+         过滤或聚合能否下推取决于连接器。
+        </td>
+</tr>
+<tr class="middleware-resource-row" data-open="false" hidden="True" id="res-trino">
+<td colspan="4">
+<div class="middleware-deployment-grid">
+<div class="middleware-resource-block">
+<h5>
+            单机 / 单实例
+           </h5>
+<p>
+            可让 coordinator 在测试环境兼任 worker。单机 RAM 需覆盖并发查询、哈希表和交换缓冲，本地大型查询应设内存及溢写上限。
+           </p>
+</div>
+<div class="middleware-resource-block">
+<h5>
+            集群 / 多实例
+           </h5>
+<p>
+            coordinator 与 workers 分离。Trino 484 文档建议堆约占节点内存 70%–85%，示例为 64 GB 主机配置 54 GB 堆。另为大 JOIN、交换与溢写配置网络和本地盘。
+           </p>
+</div>
+<div class="middleware-resource-block middleware-note">
+<h5>
+            限制补充
+           </h5>
+<p>
+            跨源大表连接可能把大量数据读入查询集群。
+           </p>
+</div>
+<div class="middleware-resource-sources">
+           资料：
+           <a href="https://trino.io/docs/current/installation/deployment.html">
+            官方资料
+           </a>
+</div>
+</div>
+</td>
+</tr>
+</tbody>
+<tbody class="middleware-type-group">
+<tr class="middleware-entry" data-search="数仓 SQL 转换 dbt Core 命令行工具，使用目标数据库计算 将 SQL 组织成有依赖关系的模型，在数据平台内执行，支持测试和版本管理。 数据已入仓，要管理 SQL 模型、测试和依赖。 增量模型只重算筛选范围内的数据。迟到记录和历史更正需要显式安排回补。" id="entry-dbt-core" tabindex="-1">
+<th class="middleware-type" rowspan="2" scope="rowgroup">
+         数仓 SQL 转换
+        </th>
+<td class="middleware-component">
+<div class="middleware-component-name">
+<a href="https://docs.getdbt.com/docs/build/models">
+           dbt Core
+          </a>
+<small class="middleware-license">
+<a aria-label="dbt Core 许可证" href="https://github.com/dbt-labs/dbt/blob/main/LICENSE">
+            Apache-2.0
+           </a>
+</small>
+</div>
+<p class="middleware-runtime">
+          命令行工具，使用目标数据库计算
+         </p>
+<p class="middleware-feature">
+          将 SQL 组织成有依赖关系的模型，在数据平台内执行，支持测试和版本管理。
+         </p>
+<button aria-controls="res-dbt-core" aria-expanded="false" class="middleware-deploy-toggle" type="button">
+          部署与容量
+         </button>
+</td>
+<td class="middleware-scenario">
+         数据已入仓，要管理 SQL 模型、测试和依赖。
+        </td>
+<td class="middleware-limit">
+         增量模型只重算筛选范围内的数据。
+         <a aria-label="dbt 限制的官方说明" class="middleware-cite" href="https://docs.getdbt.com/docs/build/incremental-models">
+          ↗
+         </a>
+</td>
+</tr>
+<tr class="middleware-resource-row" data-open="false" hidden="True" id="res-dbt-core">
+<td colspan="4">
+<div class="middleware-deployment-grid">
+<div class="middleware-resource-block">
+<h5>
+            单机 / 单实例
+           </h5>
+<p>
+            CLI 在开发机或 CI runner 解析项目并编译 SQL，本机内存随模型数量增长。threads 决定可并发提交数，查询 CPU 和数据盘属于目标数据库。
+           </p>
+</div>
+<div class="middleware-resource-block">
+<h5>
+            集群 / 多实例
+           </h5>
+<p>
+            无独立 dbt Core 服务集群。多 runner 同时跑时合计线程与连接，例如 3 个作业各设 4 线程，目标仓库需评估约 12 个并发模型任务。
+           </p>
+</div>
+<div class="middleware-resource-block middleware-note">
+<h5>
+            限制补充
+           </h5>
+<p>
+            迟到记录和历史更正需要显式安排回补。
+           </p>
+</div>
+<div class="middleware-resource-sources">
+           资料：
+           <a href="https://docs.getdbt.com/docs/running-a-dbt-project/using-threads">
+            官方资料
+           </a>
+</div>
+</div>
+</td>
+</tr>
+</tbody>
+<tbody class="middleware-type-group">
+<tr class="middleware-entry" data-search="数据湖表格式 Iceberg 表格式＋目录与存储，由计算引擎读写 用快照管理表，支持字段与分区规则演进。 多引擎共享湖表，需要快照和分区演进。 快照和小文件需要维护。保留历史与清理孤立文件要设定一致的保留策略。" id="entry-iceberg" tabindex="-1">
+<th class="middleware-type" rowspan="6" scope="rowgroup">
+         数据湖表格式
+        </th>
+<td class="middleware-component">
+<div class="middleware-component-name">
+<a href="https://iceberg.apache.org/docs/latest/evolution/">
+           Iceberg
+          </a>
+<small class="middleware-license">
+<a aria-label="Iceberg 许可证" href="https://github.com/apache/iceberg/blob/main/LICENSE">
+            Apache-2.0
+           </a>
+</small>
+</div>
+<p class="middleware-runtime">
+          表格式＋目录与存储，由计算引擎读写
+         </p>
+<p class="middleware-feature">
+          用快照管理表，支持字段与分区规则演进。
+         </p>
+<button aria-controls="res-iceberg" aria-expanded="false" class="middleware-deploy-toggle" type="button">
+          部署与容量
+         </button>
+</td>
+<td class="middleware-scenario">
+         多引擎共享湖表，需要快照和分区演进。
+        </td>
+<td class="middleware-limit">
+         快照和小文件需要维护。
+        </td>
+</tr>
+<tr class="middleware-resource-row" data-open="false" hidden="True" id="res-iceberg">
+<td colspan="4">
+<div class="middleware-deployment-grid">
+<div class="middleware-resource-block">
+<h5>
+            单机 / 单实例
+           </h5>
+<p>
+            表格式，无独立计算节点。本地引擎需配查询 CPU/RAM，文件存储需容纳数据文件、manifest 和快照。另按实际方案配置 catalog。
+           </p>
+</div>
+<div class="middleware-resource-block">
+<h5>
+            集群 / 多实例
+           </h5>
+<p>
+            随 Spark、Flink 或 Trino 扩容，存储按活跃文件＋被旧快照引用的文件估算。元数据服务要承受并发提交，清理和重写作业另占计算与暂存空间。
+           </p>
+</div>
+<div class="middleware-resource-block middleware-note">
+<h5>
+            限制补充
+           </h5>
+<p>
+            保留历史与清理孤立文件要设定一致的保留策略。
+           </p>
+</div>
+<div class="middleware-resource-sources">
+           资料：
+           <a href="https://iceberg.apache.org/docs/latest/maintenance/">
+            官方资料
+           </a>
+</div>
+</div>
+</td>
+</tr>
+<tr class="middleware-entry" data-search="数据湖表格式 Delta Lake 表格式＋事务日志，由计算引擎读写 以事务日志记录湖表的写入、更新与版本。 Spark 湖表需要 ACID、更新和版本回溯。 清理旧数据文件后，对应版本的时间旅行可能失效。清理窗口要覆盖回溯和慢读任务。" id="entry-delta-lake" tabindex="-1">
+
+<td class="middleware-component">
+<div class="middleware-component-name">
+<a href="https://docs.delta.io/">
+           Delta Lake
+          </a>
+<small class="middleware-license">
+<a aria-label="Delta Lake 许可证" href="https://github.com/delta-io/delta/blob/master/LICENSE.txt">
+            Apache-2.0
+           </a>
+</small>
+</div>
+<p class="middleware-runtime">
+          表格式＋事务日志，由计算引擎读写
+         </p>
+<p class="middleware-feature">
+          以事务日志记录湖表的写入、更新与版本。
+         </p>
+<button aria-controls="res-delta-lake" aria-expanded="false" class="middleware-deploy-toggle" type="button">
+          部署与容量
+         </button>
+</td>
+<td class="middleware-scenario">
+         Spark 湖表需要 ACID、更新和版本回溯。
+        </td>
+<td class="middleware-limit">
+         清理旧数据文件后，对应版本的时间旅行可能失效。
+        </td>
+</tr>
+<tr class="middleware-resource-row" data-open="false" hidden="True" id="res-delta-lake">
+<td colspan="4">
+<div class="middleware-deployment-grid">
+<div class="middleware-resource-block">
+<h5>
+            单机 / 单实例
+           </h5>
+<p>
+            表格式与事务日志依附存储和执行引擎。单机验证给引擎留内存，并为数据文件、日志及更新期间的新旧文件配置磁盘。
+           </p>
+</div>
+<div class="middleware-resource-block">
+<h5>
+            集群 / 多实例
+           </h5>
+<p>
+            无独立 Delta 服务集群。按各计算作业并发与所用存储模式预算。压缩小文件和保留历史版本会同时占用额外计算、读写带宽与空间。
+           </p>
+</div>
+<div class="middleware-resource-block middleware-note">
+<h5>
+            限制补充
+           </h5>
+<p>
+            清理窗口要覆盖回溯和慢读任务。
+           </p>
+</div>
+<div class="middleware-resource-sources">
+           资料：
+           <a href="https://docs.delta.io/best-practices/">
+            官方资料
+           </a>
+</div>
+</div>
+</td>
+</tr>
+<tr class="middleware-entry" data-search="数据湖表格式 Apache Hudi 表格式＋表服务，由计算引擎读写 支持按记录键更新、删除及增量读取，提供写时复制和读时合并两种表类型。 湖表需要频繁更新、删除和增量读取。 读时合并模式会把一部分成本留给查询和后台压缩，压缩落后时读延迟会上升。" id="entry-apache-hudi" tabindex="-1">
+
+<td class="middleware-component">
+<div class="middleware-component-name">
+<a href="https://hudi.apache.org/docs/overview/">
+           Apache Hudi
+          </a>
+<small class="middleware-license">
+<a aria-label="Apache Hudi 许可证" href="https://github.com/apache/hudi/blob/master/LICENSE">
+            Apache-2.0
+           </a>
+</small>
+</div>
+<p class="middleware-runtime">
+          表格式＋表服务，由计算引擎读写
+         </p>
+<p class="middleware-feature">
+          支持按记录键更新、删除及增量读取，提供写时复制和读时合并两种表类型。
+         </p>
+<button aria-controls="res-apache-hudi" aria-expanded="false" class="middleware-deploy-toggle" type="button">
+          部署与容量
+         </button>
+</td>
+<td class="middleware-scenario">
+         湖表需要频繁更新、删除和增量读取。
+        </td>
+<td class="middleware-limit">
+         读时合并模式会把一部分成本留给查询和后台压缩，压缩落后时读延迟会上升。
+        </td>
+</tr>
+<tr class="middleware-resource-row" data-open="false" hidden="True" id="res-apache-hudi">
+<td colspan="4">
+<div class="middleware-deployment-grid">
+<div class="middleware-resource-block">
+<h5>
+            单机 / 单实例
+           </h5>
+<p>
+            表格式和写入库由计算引擎运行。单机按写入批次、索引和排序估内存。Copy-on-Write 更新会重写文件组，需要临时盘。
+           </p>
+</div>
+<div class="middleware-resource-block">
+<h5>
+            集群 / 多实例
+           </h5>
+<p>
+            按并发写入、聚簇和压缩作业给引擎配资源。Merge-on-Read 需为日志合并留 CPU、读写带宽和暂存空间，底层存储副本单独计算。
+           </p>
+</div>
+<div class="middleware-resource-sources">
+           资料：
+           <a href="https://hudi.apache.org/docs/compaction/">
+            官方资料
+           </a>
+</div>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</details>

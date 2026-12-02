@@ -1,0 +1,848 @@
+<details class="middleware-section" id="任务调度与工作流">
+<summary>
+<h2>
+      任务调度与工作流
+     </h2>
+<span class="middleware-section-meta">
+      12 个组件
+     </span>
+</summary>
+<p aria-hidden="true" class="middleware-pan-hint">
+     左右滑动查看完整表格，组件列会保持可见。
+    </p>
+<div aria-label="任务调度与工作流选型表" class="middleware-tableframe" role="region" tabindex="0">
+<table class="middleware-catalog">
+<colgroup>
+<col/>
+<col/>
+<col/>
+<col/>
+</colgroup>
+<thead>
+<tr>
+<th scope="col">
+         类型
+        </th>
+<th scope="col">
+         组件与定位
+        </th>
+<th scope="col">
+         适合场景
+        </th>
+<th scope="col">
+         主要限制
+        </th>
+</tr>
+</thead>
+<tbody class="middleware-type-group">
+<tr class="middleware-entry" data-search="后台任务框架 Celery 应用库＋独立 worker，依赖 Broker Python 应用把任务提交给消息中间件，由独立 worker 执行和重试。 Python 应用需要异步执行和重试后台任务。 任务确认时机影响故障恢复。开启延迟确认后，worker 中断可能导致任务再执行一次。" id="entry-celery" tabindex="-1">
+<th class="middleware-type" rowspan="8" scope="rowgroup">
+         后台任务框架
+        </th>
+<td class="middleware-component">
+<div class="middleware-component-name">
+<a href="https://docs.celeryq.dev/en/stable/getting-started/introduction.html">
+           Celery
+          </a>
+<small class="middleware-license">
+<a aria-label="Celery 许可证" href="https://github.com/celery/celery/blob/main/LICENSE">
+            BSD-3-Clause
+           </a>
+</small>
+</div>
+<p class="middleware-runtime">
+          应用库＋独立 worker，依赖 Broker
+         </p>
+<p class="middleware-feature">
+          Python 应用把任务提交给消息中间件，由独立 worker 执行和重试。
+         </p>
+<button aria-controls="res-celery" aria-expanded="false" class="middleware-deploy-toggle" type="button">
+          部署与容量
+         </button>
+</td>
+<td class="middleware-scenario">
+         Python 应用需要异步执行和重试后台任务。
+        </td>
+<td class="middleware-limit">
+         任务确认时机影响故障恢复。
+         <a aria-label="Celery 限制的官方说明" class="middleware-cite" href="https://docs.celeryq.dev/en/stable/userguide/tasks.html">
+          ↗
+         </a>
+</td>
+</tr>
+<tr class="middleware-resource-row" data-open="false" hidden="True" id="res-celery">
+<td colspan="4">
+<div class="middleware-deployment-grid">
+<div class="middleware-resource-block">
+<h5>
+            单机 / 单实例
+           </h5>
+<p>
+            应用装客户端，另起 worker 并连接 Broker。prefork 模式按父进程＋并发子进程峰值内存估算。例如 4 个独占 300 MiB 的任务，仅任务就需约 1.2 GiB。
+           </p>
+</div>
+<div class="middleware-resource-block">
+<h5>
+            集群 / 多实例
+           </h5>
+<p>
+            按队列增 worker，目标槽位约为峰值任务数/秒 × 平均处理秒数，再给慢任务留余量。Broker 和结果后端按积压、留存及副本数独立配盘。
+           </p>
+</div>
+<div class="middleware-resource-block middleware-note">
+<h5>
+            限制补充
+           </h5>
+<p>
+            开启延迟确认后，worker 中断可能导致任务再执行一次。
+           </p>
+</div>
+<div class="middleware-resource-sources">
+           资料：
+           <a href="https://docs.celeryq.dev/en/stable/userguide/optimizing.html">
+            官方资料
+           </a>
+</div>
+</div>
+</td>
+</tr>
+<tr class="middleware-entry" data-search="后台任务框架 Sidekiq OSS Ruby 库＋后台进程，依赖 Redis Ruby 后台任务框架，以 Redis 保存队列，多线程执行作业。 Rails/Ruby 应用用 Redis 跑后台作业。 作业可能被执行多次。把整份易变对象放入队列，还可能在重试时处理旧状态。" id="entry-sidekiq" tabindex="-1">
+
+<td class="middleware-component">
+<div class="middleware-component-name">
+<a href="https://sidekiq.org/">
+           Sidekiq OSS
+          </a>
+<small class="middleware-license">
+<a aria-label="Sidekiq 许可证" href="https://github.com/sidekiq/sidekiq/blob/main/LICENSE.txt">
+            LGPL-3.0
+           </a>
+</small>
+</div>
+<p class="middleware-runtime">
+          Ruby 库＋后台进程，依赖 Redis
+         </p>
+<p class="middleware-feature">
+          Ruby 后台任务框架，以 Redis 保存队列，多线程执行作业。
+         </p>
+<button aria-controls="res-sidekiq" aria-expanded="false" class="middleware-deploy-toggle" type="button">
+          部署与容量
+         </button>
+</td>
+<td class="middleware-scenario">
+         Rails/Ruby 应用用 Redis 跑后台作业。
+        </td>
+<td class="middleware-limit">
+         作业可能被执行多次。
+        </td>
+</tr>
+<tr class="middleware-resource-row" data-open="false" hidden="True" id="res-sidekiq">
+<td colspan="4">
+<div class="middleware-deployment-grid">
+<div class="middleware-resource-block">
+<h5>
+            单机 / 单实例
+           </h5>
+<p>
+            Ruby worker 进程连接 Redis。按实测进程常驻内存及线程并发配 RAM，按并发访问数据库的线程配置连接池。Redis 容量另计。
+           </p>
+</div>
+<div class="middleware-resource-block">
+<h5>
+            集群 / 多实例
+           </h5>
+<p>
+            用多个独立进程或主机消费同一 Redis。例如 4 个进程各开 5 个线程，执行层最多同时处理 20 个作业。扩 worker 时同步核对 Redis 内存、吞吐和业务库总连接数。
+           </p>
+</div>
+<div class="middleware-resource-block middleware-note">
+<h5>
+            限制补充
+           </h5>
+<p>
+            把整份易变对象放入队列，还可能在重试时处理旧状态。
+           </p>
+</div>
+<div class="middleware-resource-sources">
+           资料：
+           <a href="https://github.com/sidekiq/sidekiq/wiki/Scaling">
+            官方资料
+           </a>
+</div>
+</div>
+</td>
+</tr>
+<tr class="middleware-entry" data-search="后台任务框架 BullMQ Node.js 库＋worker，依赖 Redis Node.js 作业队列，以 Redis 保存作业，支持延迟执行与重试。 Node.js 需要延迟、重试和并发受控的作业队列。 CPU 密集任务堵塞事件循环会妨碍续锁，作业可能被判定停滞并再次派发。" id="entry-bullmq" tabindex="-1">
+
+<td class="middleware-component">
+<div class="middleware-component-name">
+<a href="https://docs.bullmq.io/">
+           BullMQ
+          </a>
+<small class="middleware-license">
+<a aria-label="BullMQ 许可证" href="https://github.com/taskforcesh/bullmq/blob/master/LICENSE">
+            MIT
+           </a>
+</small>
+</div>
+<p class="middleware-runtime">
+          Node.js 库＋worker，依赖 Redis
+         </p>
+<p class="middleware-feature">
+          Node.js 作业队列，以 Redis 保存作业，支持延迟执行与重试。
+         </p>
+<button aria-controls="res-bullmq" aria-expanded="false" class="middleware-deploy-toggle" type="button">
+          部署与容量
+         </button>
+</td>
+<td class="middleware-scenario">
+         Node.js 需要延迟、重试和并发受控的作业队列。
+        </td>
+<td class="middleware-limit">
+         CPU 密集任务堵塞事件循环会妨碍续锁，作业可能被判定停滞并再次派发。
+         <a aria-label="BullMQ 限制的官方说明" class="middleware-cite" href="https://docs.bullmq.io/guide/jobs/stalled">
+          ↗
+         </a>
+</td>
+</tr>
+<tr class="middleware-resource-row" data-open="false" hidden="True" id="res-bullmq">
+<td colspan="4">
+<div class="middleware-deployment-grid">
+<div class="middleware-resource-block">
+<h5>
+            单机 / 单实例
+           </h5>
+<p>
+            Node.js worker 连接 Redis。I/O 任务按同时等待的作业数估内存。CPU 密集型作业若使用独立进程，还要逐进程预算 CPU、运行时及作业数据。
+           </p>
+</div>
+<div class="middleware-resource-block">
+<h5>
+            集群 / 多实例
+           </h5>
+<p>
+            多个 worker 共用 Redis。算例：每秒到达 12 个任务，每个实耗 0.25 CPU 秒，仅计算就要 3 核持续满载，另加调度余量及 Redis 的队列内存。
+           </p>
+</div>
+<div class="middleware-resource-sources">
+           资料：
+           <a href="https://docs.bullmq.io/guide/parallelism-and-concurrency">
+            官方资料
+           </a>
+</div>
+</div>
+</td>
+</tr>
+<tr class="middleware-entry" data-search="后台任务框架 Hangfire Core .NET 库＋后台执行器，依赖持久存储 把 .NET 后台作业及其执行状态写入持久存储，提供重试和管理界面。 .NET 需要持久化后台作业和管理界面。 作业参数需序列化并写入存储。传大对象会增大开销，传业务 ID 更便于重跑。" id="entry-hangfire" tabindex="-1">
+
+<td class="middleware-component">
+<div class="middleware-component-name">
+<a href="https://www.hangfire.io/">
+           Hangfire Core
+          </a>
+<small class="middleware-license">
+<a aria-label="Hangfire 许可证" href="https://github.com/HangfireIO/Hangfire/blob/main/LICENSE.md">
+            LGPL-3.0-or-later
+           </a>
+</small>
+</div>
+<p class="middleware-runtime">
+          .NET 库＋后台执行器，依赖持久存储
+         </p>
+<p class="middleware-feature">
+          把 .NET 后台作业及其执行状态写入持久存储，提供重试和管理界面。
+         </p>
+<button aria-controls="res-hangfire" aria-expanded="false" class="middleware-deploy-toggle" type="button">
+          部署与容量
+         </button>
+</td>
+<td class="middleware-scenario">
+         .NET 需要持久化后台作业和管理界面。
+        </td>
+<td class="middleware-limit">
+         作业参数需序列化并写入存储。
+        </td>
+</tr>
+<tr class="middleware-resource-row" data-open="false" hidden="True" id="res-hangfire">
+<td colspan="4">
+<div class="middleware-deployment-grid">
+<div class="middleware-resource-block">
+<h5>
+            单机 / 单实例
+           </h5>
+<p>
+            worker 随 .NET 应用或独立运行。若单任务实测额外占用 80 MiB、同机并发 10 个，至少给任务留 800 MiB，再加进程基线。持久存储另计。
+           </p>
+</div>
+<div class="middleware-resource-block">
+<h5>
+            集群 / 多实例
+           </h5>
+<p>
+            多个 Hangfire Server 连同一持久存储。按所有实例的线程数合计业务并发，单独核算存储端的连接数、状态更新 IOPS 和故障接管余量。
+           </p>
+</div>
+<div class="middleware-resource-block middleware-note">
+<h5>
+            限制补充
+           </h5>
+<p>
+            传大对象会增大开销，传业务 ID 更便于重跑。
+           </p>
+</div>
+<div class="middleware-resource-sources">
+           资料：
+           <a href="https://docs.hangfire.io/en/latest/background-processing/configuring-degree-of-parallelism.html">
+            官方资料
+           </a>
+</div>
+</div>
+</td>
+</tr>
+</tbody>
+<tbody class="middleware-type-group">
+<tr class="middleware-entry" data-search="定时调度 Quartz 嵌入 JVM，可配置集群 调度器可嵌入 Java 进程，通过触发器安排作业。 Java 应用内需要灵活的定时触发。 内存作业存储随进程退出而丢失。要保留调度状态并协调集群实例，需配置持久存储。" id="entry-quartz" tabindex="-1">
+<th class="middleware-type" rowspan="6" scope="rowgroup">
+         定时调度
+        </th>
+<td class="middleware-component">
+<div class="middleware-component-name">
+<a href="https://www.quartz-scheduler.org/overview/">
+           Quartz
+          </a>
+<small class="middleware-license">
+<a aria-label="Quartz 许可证" href="https://github.com/quartz-scheduler/quartz/blob/main/LICENSE.txt">
+            Apache-2.0
+           </a>
+</small>
+</div>
+<p class="middleware-runtime">
+          嵌入 JVM，可配置集群
+         </p>
+<p class="middleware-feature">
+          调度器可嵌入 Java 进程，通过触发器安排作业。
+         </p>
+<button aria-controls="res-quartz" aria-expanded="false" class="middleware-deploy-toggle" type="button">
+          部署与容量
+         </button>
+</td>
+<td class="middleware-scenario">
+         Java 应用内需要灵活的定时触发。
+        </td>
+<td class="middleware-limit">
+         内存作业存储随进程退出而丢失。
+        </td>
+</tr>
+<tr class="middleware-resource-row" data-open="false" hidden="True" id="res-quartz">
+<td colspan="4">
+<div class="middleware-deployment-grid">
+<div class="middleware-resource-block">
+<h5>
+            单机 / 单实例
+           </h5>
+<p>
+            调度器嵌入 JVM。CPU 和堆随宿主应用配置，按同时执行的任务数和耗时定线程池。选择 JDBC JobStore 时另计数据库连接和磁盘。
+           </p>
+</div>
+<div class="middleware-resource-block">
+<h5>
+            集群 / 多实例
+           </h5>
+<p>
+            多个实例共享 JDBC JobStore。例：3 个实例各开 10 条执行线程，业务端最多迎来 30 个同时运行的任务。按任务峰值配各节点 RAM，并预算数据库锁与连接。
+           </p>
+</div>
+<div class="middleware-resource-block middleware-note">
+<h5>
+            限制补充
+           </h5>
+<p>
+            要保留调度状态并协调集群实例，需配置持久存储。
+           </p>
+</div>
+<div class="middleware-resource-sources">
+           资料：
+           <a href="https://www.quartz-scheduler.org/documentation/quartz-2.3.0/configuration/ConfigJDBCJobStoreClustering.html">
+            官方资料
+           </a>
+</div>
+</div>
+</td>
+</tr>
+<tr class="middleware-entry" data-search="定时调度 XXL-JOB 调度中心＋应用执行器 调度中心管理多个执行器，可在界面配置触发时间并查看执行日志。 多套 Java 服务要统一调度和查看日志。 人工重跑和失败重试可能覆盖同一业务批次。调度成功也不能证明业务数据只写了一次。" id="entry-xxl-job" tabindex="-1">
+
+<td class="middleware-component">
+<div class="middleware-component-name">
+<a href="https://github.com/xuxueli/xxl-job">
+           XXL-JOB
+          </a>
+<small class="middleware-license">
+<a aria-label="XXL-JOB 许可证" href="https://github.com/xuxueli/xxl-job/blob/master/LICENSE">
+            GPL-3.0
+           </a>
+</small>
+</div>
+<p class="middleware-runtime">
+          调度中心＋应用执行器
+         </p>
+<p class="middleware-feature">
+          调度中心管理多个执行器，可在界面配置触发时间并查看执行日志。
+         </p>
+<button aria-controls="res-xxl-job" aria-expanded="false" class="middleware-deploy-toggle" type="button">
+          部署与容量
+         </button>
+</td>
+<td class="middleware-scenario">
+         多套 Java 服务要统一调度和查看日志。
+        </td>
+<td class="middleware-limit">
+         人工重跑和失败重试可能覆盖同一业务批次。
+        </td>
+</tr>
+<tr class="middleware-resource-row" data-open="false" hidden="True" id="res-xxl-job">
+<td colspan="4">
+<div class="middleware-deployment-grid">
+<div class="middleware-resource-block">
+<h5>
+            单机 / 单实例
+           </h5>
+<p>
+            调度中心和执行器可同机运行，分别计 JVM 内存，再计调度数据库。批处理本身消耗的 CPU、临时盘按执行器上的任务估算。
+           </p>
+</div>
+<div class="middleware-resource-block">
+<h5>
+            集群 / 多实例
+           </h5>
+<p>
+            调度中心多实例共享数据库，执行器按分片配资源。若每天执行 10 万次，每次留 8 KiB 日志，保留 30 天的净日志约 22.9 GiB，另留索引与清理余量。
+           </p>
+</div>
+<div class="middleware-resource-block middleware-note">
+<h5>
+            限制补充
+           </h5>
+<p>
+            调度成功也不能证明业务数据只写了一次。
+           </p>
+</div>
+<div class="middleware-resource-sources">
+           资料：
+           <a href="https://github.com/xuxueli/xxl-job">
+            官方资料
+           </a>
+</div>
+</div>
+</td>
+</tr>
+<tr class="middleware-entry" data-search="定时调度 Kubernetes CronJob Kubernetes 内置控制器 按计划创建 Job，可配置并发策略和错过调度的处理方式。 已有 Kubernetes，要按周期运行容器任务。 定时触发可能漏建或重复创建 Job。逐日结算需记录业务日期并允许补跑。" id="entry-kubernetes-cronjob" tabindex="-1">
+
+<td class="middleware-component">
+<div class="middleware-component-name">
+<a href="https://kubernetes.io/docs/concepts/workloads/controllers/cron-jobs/">
+           Kubernetes CronJob
+          </a>
+<small class="middleware-license">
+<a aria-label="Kubernetes CronJob 许可证" href="https://github.com/kubernetes/kubernetes/blob/master/LICENSE">
+            Apache-2.0
+           </a>
+</small>
+</div>
+<p class="middleware-runtime">
+          Kubernetes 内置控制器
+         </p>
+<p class="middleware-feature">
+          按计划创建 Job，可配置并发策略和错过调度的处理方式。
+         </p>
+<button aria-controls="res-kubernetes-cronjob" aria-expanded="false" class="middleware-deploy-toggle" type="button">
+          部署与容量
+         </button>
+</td>
+<td class="middleware-scenario">
+         已有 Kubernetes，要按周期运行容器任务。
+        </td>
+<td class="middleware-limit">
+         定时触发可能漏建或重复创建 Job。
+        </td>
+</tr>
+<tr class="middleware-resource-row" data-open="false" hidden="True" id="res-kubernetes-cronjob">
+<td colspan="4">
+<div class="middleware-deployment-grid">
+<div class="middleware-resource-block">
+<h5>
+            单机 / 单实例
+           </h5>
+<p>
+            需已有 Kubernetes。CronJob 本身是调度对象。一次执行按其 Job 中每个容器的 CPU、内存、临时盘请求量计入节点。
+           </p>
+</div>
+<div class="middleware-resource-block">
+<h5>
+            集群 / 多实例
+           </h5>
+<p>
+            按同一时刻所有活跃 Pod 的请求量求和。例如 4 个并行 Pod 各请求 1 核、2 GiB，则任务池至少需 4 核、8 GiB 可调度资源，另外预算系统与控制面。
+           </p>
+</div>
+<div class="middleware-resource-block middleware-note">
+<h5>
+            限制补充
+           </h5>
+<p>
+            逐日结算需记录业务日期并允许补跑。
+           </p>
+</div>
+<div class="middleware-resource-sources">
+           资料：
+           <a href="https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/">
+            官方资料
+           </a>
+</div>
+</div>
+</td>
+</tr>
+</tbody>
+<tbody class="middleware-type-group">
+<tr class="middleware-entry" data-search="持久化工作流 Temporal 工作流服务＋应用 worker 用代码描述流程，持久保存执行历史，支持等待外部信号。 跨天流程需要等待、重试，并在重启后继续。 工作流代码必须能确定性重放。更改已运行流程的步骤顺序时，要兼容存量执行历史。" id="entry-temporal" tabindex="-1">
+<th class="middleware-type" rowspan="2" scope="rowgroup">
+         持久化工作流
+        </th>
+<td class="middleware-component">
+<div class="middleware-component-name">
+<a href="https://docs.temporal.io/workflows">
+           Temporal
+          </a>
+<small class="middleware-license">
+<a aria-label="Temporal 许可证" href="https://github.com/temporalio/temporal/blob/main/LICENSE">
+            MIT
+           </a>
+</small>
+</div>
+<p class="middleware-runtime">
+          工作流服务＋应用 worker
+         </p>
+<p class="middleware-feature">
+          用代码描述流程，持久保存执行历史，支持等待外部信号。
+         </p>
+<button aria-controls="res-temporal" aria-expanded="false" class="middleware-deploy-toggle" type="button">
+          部署与容量
+         </button>
+</td>
+<td class="middleware-scenario">
+         跨天流程需要等待、重试，并在重启后继续。
+        </td>
+<td class="middleware-limit">
+         工作流代码必须支持确定性重放和版本兼容。
+         <a aria-label="Temporal 限制的官方说明" class="middleware-cite" href="https://docs.temporal.io/workflow-definition">
+          ↗
+         </a>
+</td>
+</tr>
+<tr class="middleware-resource-row" data-open="false" hidden="True" id="res-temporal">
+<td colspan="4">
+<div class="middleware-deployment-grid">
+<div class="middleware-resource-block">
+<h5>
+            单机 / 单实例
+           </h5>
+<p>
+            开发可用本地服务加一个业务 worker。预算服务进程、存储和每个并发 Activity 的 CPU/RAM。重放长历史会增加 worker 开销。
+           </p>
+</div>
+<div class="middleware-resource-block">
+<h5>
+            集群 / 多实例
+           </h5>
+<p>
+            服务端、持久库和业务 worker 分开配。例：峰值 50 个 Activity/秒、平均耗时 0.4 秒，平均有 20 个在途。按任务实测耗核与内存配置 worker，历史库按事件数和保留期配盘。
+           </p>
+</div>
+<div class="middleware-resource-block middleware-note">
+<h5>
+            限制补充
+           </h5>
+<p>
+            工作流代码必须能确定性重放。更改已运行流程的步骤顺序时，要兼容存量执行历史。
+           </p>
+</div>
+<div class="middleware-resource-sources">
+           资料：
+           <a href="https://docs.temporal.io/develop/worker-performance">
+            官方资料
+           </a>
+           ·
+           <a href="https://github.com/temporalio/temporal">
+            自建服务
+           </a>
+</div>
+</div>
+</td>
+</tr>
+</tbody>
+<tbody class="middleware-type-group">
+<tr class="middleware-entry" data-search="数据任务编排 Airflow 调度服务＋元数据库＋执行器 以任务依赖图组织批处理，按数据时间区间调度和补算。 批处理有依赖关系，需要按业务日期补算。 调度单位是任务实例。为每条线上事件创建一个任务，会显著增加调度和元数据库负担。" id="entry-airflow" tabindex="-1">
+<th class="middleware-type" rowspan="6" scope="rowgroup">
+         数据任务编排
+        </th>
+<td class="middleware-component">
+<div class="middleware-component-name">
+<a href="https://airflow.apache.org/docs/apache-airflow/stable/index.html">
+           Airflow
+          </a>
+<small class="middleware-license">
+<a aria-label="Airflow 许可证" href="https://github.com/apache/airflow/blob/main/LICENSE">
+            Apache-2.0
+           </a>
+</small>
+</div>
+<p class="middleware-runtime">
+          调度服务＋元数据库＋执行器
+         </p>
+<p class="middleware-feature">
+          以任务依赖图组织批处理，按数据时间区间调度和补算。
+         </p>
+<button aria-controls="res-airflow" aria-expanded="false" class="middleware-deploy-toggle" type="button">
+          部署与容量
+         </button>
+</td>
+<td class="middleware-scenario">
+         批处理有依赖关系，需要按业务日期补算。
+        </td>
+<td class="middleware-limit">
+         不适合为每条实时事件创建一个任务。
+        </td>
+</tr>
+<tr class="middleware-resource-row" data-open="false" hidden="True" id="res-airflow">
+<td colspan="4">
+<div class="middleware-deployment-grid">
+<div class="middleware-resource-block">
+<h5>
+            单机 / 单实例
+           </h5>
+<p>
+            3.4.0 官方 Compose 开发示例要求给整套 Docker 环境至少 4 GB，建议 8 GB。执行实际任务还需另留 worker 内存。
+           </p>
+</div>
+<div class="middleware-resource-block">
+<h5>
+            集群 / 多实例
+           </h5>
+<p>
+            单列调度器、API、元数据库和 worker。若 8 个并发作业各申请 1 核、2 GiB，执行层就需 8 核、16 GiB。调度与数据库不在其中。
+           </p>
+</div>
+<div class="middleware-resource-block middleware-note">
+<h5>
+            限制补充
+           </h5>
+<p>
+            调度单位是任务实例。为每条线上事件创建一个任务，会显著增加调度和元数据库负担。
+           </p>
+</div>
+<div class="middleware-resource-sources">
+           资料：
+           <a href="https://airflow.apache.org/docs/apache-airflow/3.4.0/howto/docker-compose/index.html">
+            官方资料
+           </a>
+</div>
+</div>
+</td>
+</tr>
+<tr class="middleware-entry" data-search="数据任务编排 Dagster 编排服务＋作业运行环境 以表、文件等数据资产建模，记录上下游依赖和生成历史。 需要按数据资产管理依赖、血缘和物化。 资产的生成记录只能说明作业写过数据。若要确认数据完整，还需定义数据检查。" id="entry-dagster" tabindex="-1">
+
+<td class="middleware-component">
+<div class="middleware-component-name">
+<a href="https://docs.dagster.io/guides/build/assets/">
+           Dagster
+          </a>
+<small class="middleware-license">
+<a aria-label="Dagster 许可证" href="https://github.com/dagster-io/dagster/blob/master/LICENSE">
+            Apache-2.0
+           </a>
+</small>
+</div>
+<p class="middleware-runtime">
+          编排服务＋作业运行环境
+         </p>
+<p class="middleware-feature">
+          以表、文件等数据资产建模，记录上下游依赖和生成历史。
+         </p>
+<button aria-controls="res-dagster" aria-expanded="false" class="middleware-deploy-toggle" type="button">
+          部署与容量
+         </button>
+</td>
+<td class="middleware-scenario">
+         需要按数据资产管理依赖、血缘和物化。
+        </td>
+<td class="middleware-limit">
+         资产的生成记录只能说明作业写过数据。
+        </td>
+</tr>
+<tr class="middleware-resource-row" data-open="false" hidden="True" id="res-dagster">
+<td colspan="4">
+<div class="middleware-deployment-grid">
+<div class="middleware-resource-block">
+<h5>
+            单机 / 单实例
+           </h5>
+<p>
+            开发可将 Web、daemon 和用户代码同机运行。取“服务常驻内存＋同时启动的运行进程峰值之和”，再为事件日志留盘。
+           </p>
+</div>
+<div class="middleware-resource-block">
+<h5>
+            集群 / 多实例
+           </h5>
+<p>
+            分开部署代码位置、运行作业及元数据库。算例：5 个同时运行的作业各申请 2 核、4 GiB，执行池需要 10 核、20 GiB 可分配资源，平台和数据库另计。
+           </p>
+</div>
+<div class="middleware-resource-block middleware-note">
+<h5>
+            限制补充
+           </h5>
+<p>
+            若要确认数据完整，还需定义数据检查。
+           </p>
+</div>
+<div class="middleware-resource-sources">
+           资料：
+           <a href="https://docs.dagster.io/deployment/oss/oss-deployment-architecture">
+            官方资料
+           </a>
+</div>
+</div>
+</td>
+</tr>
+<tr class="middleware-entry" data-search="数据任务编排 Apache DolphinScheduler 调度服务＋执行节点＋数据库 通过可视化依赖图编排 SQL、Shell 和大数据任务，支持补数。 希望可视化编排 SQL、Shell 和大数据任务。 任务依赖的脚本、引擎和连接凭据须在实际执行节点可用，否则可出现调度成功、作业启动失败。" id="entry-apache-dolphinscheduler" tabindex="-1">
+
+<td class="middleware-component">
+<div class="middleware-component-name">
+<a href="https://github.com/apache/dolphinscheduler">
+           Apache DolphinScheduler
+          </a>
+<small class="middleware-license">
+<a aria-label="Apache DolphinScheduler 许可证" href="https://github.com/apache/dolphinscheduler/blob/dev/LICENSE">
+            Apache-2.0
+           </a>
+</small>
+</div>
+<p class="middleware-runtime">
+          调度服务＋执行节点＋数据库
+         </p>
+<p class="middleware-feature">
+          通过可视化依赖图编排 SQL、Shell 和大数据任务，支持补数。
+         </p>
+<button aria-controls="res-apache-dolphinscheduler" aria-expanded="false" class="middleware-deploy-toggle" type="button">
+          部署与容量
+         </button>
+</td>
+<td class="middleware-scenario">
+         希望可视化编排 SQL、Shell 和大数据任务。
+        </td>
+<td class="middleware-limit">
+         任务依赖的脚本、引擎和连接凭据须在实际执行节点可用，否则可出现调度成功、作业启动失败。
+        </td>
+</tr>
+<tr class="middleware-resource-row" data-open="false" hidden="True" id="res-apache-dolphinscheduler">
+<td colspan="4">
+<div class="middleware-deployment-grid">
+<div class="middleware-resource-block">
+<h5>
+            单机 / 单实例
+           </h5>
+<p>
+            Standalone 将调度角色同机运行。若两条 Shell 任务同时各占用 1 核、2 GiB，需在服务基线之外给它们留 2 核、4 GiB。外部 Spark/Flink 的用量另算。
+           </p>
+</div>
+<div class="middleware-resource-block">
+<h5>
+            集群 / 多实例
+           </h5>
+<p>
+            Master 与 Worker 分开配，数据库和注册中心独立预算。Worker 按最重的并行作业组合估 CPU、RAM、下载文件及临时盘。
+           </p>
+</div>
+<div class="middleware-resource-sources">
+           资料：
+           <a href="https://github.com/apache/dolphinscheduler">
+            官方资料
+           </a>
+</div>
+</div>
+</td>
+</tr>
+</tbody>
+<tbody class="middleware-type-group">
+<tr class="middleware-entry" data-search="容器工作流 Argo Workflows Kubernetes 控制器＋Pod 将步骤或依赖图声明为 Kubernetes 资源，每一步可运行不同的容器。 已在 Kubernetes 上运行容器化 DAG 或并行流水线。 按 Pod 执行步骤会有创建和调度开销。大量只运行几十毫秒的小步骤宜合并。" id="entry-argo-workflows" tabindex="-1">
+<th class="middleware-type" rowspan="2" scope="rowgroup">
+         容器工作流
+        </th>
+<td class="middleware-component">
+<div class="middleware-component-name">
+<a href="https://argo-workflows.readthedocs.io/en/latest/">
+           Argo Workflows
+          </a>
+<small class="middleware-license">
+<a aria-label="Argo Workflows 许可证" href="https://github.com/argoproj/argo-workflows/blob/main/LICENSE">
+            Apache-2.0
+           </a>
+</small>
+</div>
+<p class="middleware-runtime">
+          Kubernetes 控制器＋Pod
+         </p>
+<p class="middleware-feature">
+          将步骤或依赖图声明为 Kubernetes 资源，每一步可运行不同的容器。
+         </p>
+<button aria-controls="res-argo-workflows" aria-expanded="false" class="middleware-deploy-toggle" type="button">
+          部署与容量
+         </button>
+</td>
+<td class="middleware-scenario">
+         已在 Kubernetes 上运行容器化 DAG 或并行流水线。
+        </td>
+<td class="middleware-limit">
+         按 Pod 执行步骤会有创建和调度开销。
+        </td>
+</tr>
+<tr class="middleware-resource-row" data-open="false" hidden="True" id="res-argo-workflows">
+<td colspan="4">
+<div class="middleware-deployment-grid">
+<div class="middleware-resource-block">
+<h5>
+            单机 / 单实例
+           </h5>
+<p>
+            需 Kubernetes。控制器和每个步骤 Pod 分别申请 CPU/RAM，文件中间产物还要临时卷或制品存储。
+           </p>
+</div>
+<div class="middleware-resource-block">
+<h5>
+            集群 / 多实例
+           </h5>
+<p>
+            全群按各工作流同时活跃的步骤求和。示例：10 个步骤各请求 0.5 核、1 GiB，执行池需 5 核、10 GiB。控制器、制品存储和集群系统另计。
+           </p>
+</div>
+<div class="middleware-resource-block middleware-note">
+<h5>
+            限制补充
+           </h5>
+<p>
+            大量只运行几十毫秒的小步骤宜合并。
+           </p>
+</div>
+<div class="middleware-resource-sources">
+           资料：
+           <a href="https://argo-workflows.readthedocs.io/en/latest/scaling/">
+            官方资料
+           </a>
+</div>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</details>

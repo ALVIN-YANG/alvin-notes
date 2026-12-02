@@ -1,0 +1,1491 @@
+<details class="middleware-section" id="流量入口与服务治理">
+<summary>
+<h2>
+      流量入口与服务治理
+     </h2>
+<span class="middleware-section-meta">
+      22 个组件
+     </span>
+</summary>
+<p aria-hidden="true" class="middleware-pan-hint">
+     左右滑动查看完整表格，组件列会保持可见。
+    </p>
+<div aria-label="流量入口与服务治理选型表" class="middleware-tableframe" role="region" tabindex="0">
+<table class="middleware-catalog">
+<colgroup>
+<col/>
+<col/>
+<col/>
+<col/>
+</colgroup>
+<thead>
+<tr>
+<th scope="col">
+         类型
+        </th>
+<th scope="col">
+         组件与定位
+        </th>
+<th scope="col">
+         适合场景
+        </th>
+<th scope="col">
+         主要限制
+        </th>
+</tr>
+</thead>
+<tbody class="middleware-type-group">
+<tr class="middleware-entry" data-search="反向代理与负载均衡 NGINX Open Source 独立代理服务 可直接提供静态文件，并按域名或路径反向代理 HTTP 请求。 统一提供静态资源、反向代理和基础负载均衡。 反向代理默认缓冲上游响应。SSE、模型输出等逐段返回的接口需要单独处理缓冲。" id="entry-nginx" tabindex="-1">
+<th class="middleware-type" rowspan="10" scope="rowgroup">
+         反向代理与负载均衡
+        </th>
+<td class="middleware-component">
+<div class="middleware-component-name">
+<a href="https://nginx.org/en/docs/beginners_guide.html">
+           NGINX Open Source
+          </a>
+<small class="middleware-license">
+<a aria-label="NGINX 许可证" href="https://github.com/nginx/nginx/blob/master/LICENSE">
+            BSD-2-Clause
+           </a>
+</small>
+</div>
+<p class="middleware-runtime">
+          独立代理服务
+         </p>
+<p class="middleware-feature">
+          可直接提供静态文件，并按域名或路径反向代理 HTTP 请求。
+         </p>
+<button aria-controls="res-nginx" aria-expanded="false" class="middleware-deploy-toggle" type="button">
+          部署与容量
+         </button>
+</td>
+<td class="middleware-scenario">
+         统一提供静态资源、反向代理和基础负载均衡。
+        </td>
+<td class="middleware-limit">
+         SSE 等流式响应要调整代理缓冲。
+         <a aria-label="NGINX 限制的官方说明" class="middleware-cite" href="https://nginx.org/en/docs/http/ngx_http_proxy_module.html#proxy_buffering">
+          ↗
+         </a>
+</td>
+</tr>
+<tr class="middleware-resource-row" data-open="false" hidden="True" id="res-nginx">
+<td colspan="4">
+<div class="middleware-deployment-grid">
+<div class="middleware-resource-block">
+<h5>
+            单机 / 单实例
+           </h5>
+<p>
+            按并发连接预留文件描述符。10,000 条同时占用一个客户端和一个上游连接的代理请求，约用 20,000 个连接槽，另留监听与文件句柄。TLS 握手另测 CPU。
+           </p>
+</div>
+<div class="middleware-resource-block">
+<h5>
+            集群 / 多实例
+           </h5>
+<p>
+            多实例前置负载均衡。3 台等规格机器容忍 1 台下线时，每台要在真实报文、TLS 和压缩配置下扛住总峰值的一半。
+           </p>
+</div>
+<div class="middleware-resource-block middleware-note">
+<h5>
+            限制补充
+           </h5>
+<p>
+            反向代理默认缓冲上游响应。SSE、模型输出等逐段返回的接口需要单独处理缓冲。
+           </p>
+</div>
+<div class="middleware-resource-sources">
+           资料：
+           <a href="https://nginx.org/en/docs/ngx_core_module.html#worker_connections">
+            官方资料
+           </a>
+</div>
+</div>
+</td>
+</tr>
+<tr class="middleware-entry" data-search="反向代理与负载均衡 HAProxy 独立代理服务 支持 TCP 和 HTTP 负载均衡，可根据健康检查摘除后端。 TCP/HTTP 服务需要健康检查和精细负载均衡。 只检查 TCP 端口可能把故障应用判为健康，业务就绪需由应用层检查确认。" id="entry-haproxy" tabindex="-1">
+
+<td class="middleware-component">
+<div class="middleware-component-name">
+<a href="https://www.haproxy.org/">
+           HAProxy
+          </a>
+<small class="middleware-license">
+<a aria-label="HAProxy 许可证" href="https://github.com/haproxy/haproxy/blob/master/LICENSE">
+            GPL-2.0（核心）
+           </a>
+</small>
+</div>
+<p class="middleware-runtime">
+          独立代理服务
+         </p>
+<p class="middleware-feature">
+          支持 TCP 和 HTTP 负载均衡，可根据健康检查摘除后端。
+         </p>
+<button aria-controls="res-haproxy" aria-expanded="false" class="middleware-deploy-toggle" type="button">
+          部署与容量
+         </button>
+</td>
+<td class="middleware-scenario">
+         TCP/HTTP 服务需要健康检查和精细负载均衡。
+        </td>
+<td class="middleware-limit">
+         只检查 TCP 端口可能把故障应用判为健康，业务就绪需由应用层检查确认。
+        </td>
+</tr>
+<tr class="middleware-resource-row" data-open="false" hidden="True" id="res-haproxy">
+<td colspan="4">
+<div class="middleware-deployment-grid">
+<div class="middleware-resource-block">
+<h5>
+            单机 / 单实例
+           </h5>
+<p>
+            独立进程按 maxconn 及每连接缓冲估 RAM、文件描述符。CPU 用真实 TLS 握手率和规则压测。纯 TCP 与 HTTPS 终止的预算差异很大。
+           </p>
+</div>
+<div class="middleware-resource-block">
+<h5>
+            集群 / 多实例
+           </h5>
+<p>
+            双机主备时每台都要承载全量流量。算例：2 万条 TCP 长连接各连一个后端，仅两侧套接字就约 4 万个描述符/主机。TLS CPU 与网卡吞吐按峰值单测。
+           </p>
+</div>
+<div class="middleware-resource-sources">
+           资料：
+           <a href="https://docs.haproxy.org/3.2/configuration.html">
+            官方资料
+           </a>
+</div>
+</div>
+</td>
+</tr>
+<tr class="middleware-entry" data-search="反向代理与负载均衡 Caddy 独立代理服务 符合验证条件的域名可自动申请和续签 HTTPS 证书。 少量网站需要 HTTPS，且希望自动管理证书。 自动申请公有证书依赖域名验证。仅内网可达的地址需安排 DNS 验证或内部证书信任。" id="entry-caddy" tabindex="-1">
+
+<td class="middleware-component">
+<div class="middleware-component-name">
+<a href="https://caddyserver.com/docs/automatic-https">
+           Caddy
+          </a>
+<small class="middleware-license">
+<a aria-label="Caddy 许可证" href="https://github.com/caddyserver/caddy/blob/master/LICENSE">
+            Apache-2.0
+           </a>
+</small>
+</div>
+<p class="middleware-runtime">
+          独立代理服务
+         </p>
+<p class="middleware-feature">
+          符合验证条件的域名可自动申请和续签 HTTPS 证书。
+         </p>
+<button aria-controls="res-caddy" aria-expanded="false" class="middleware-deploy-toggle" type="button">
+          部署与容量
+         </button>
+</td>
+<td class="middleware-scenario">
+         少量网站需要 HTTPS，且希望自动管理证书。
+        </td>
+<td class="middleware-limit">
+         内网域名需另配 DNS 验证或内部证书。
+        </td>
+</tr>
+<tr class="middleware-resource-row" data-open="false" hidden="True" id="res-caddy">
+<td colspan="4">
+<div class="middleware-deployment-grid">
+<div class="middleware-resource-block">
+<h5>
+            单机 / 单实例
+           </h5>
+<p>
+            二进制或容器运行。用真实证书链与响应压缩配置测 CPU。工程算例：峰值 2,000 请求/秒、实测每请求耗 0.8 ms CPU、目标利用率 60%，约需 2.7 个核；证书与日志另留盘。
+           </p>
+</div>
+<div class="middleware-resource-block">
+<h5>
+            集群 / 多实例
+           </h5>
+<p>
+            各实例按故障后的每台峰值配 CPU、网络。多实例共同管理证书时，选可共享的证书存储，并给存储及负载均衡层独立预算。
+           </p>
+</div>
+<div class="middleware-resource-block middleware-note">
+<h5>
+            限制补充
+           </h5>
+<p>
+            自动申请公有证书依赖域名验证。仅内网可达的地址需安排 DNS 验证或内部证书信任。
+           </p>
+</div>
+<div class="middleware-resource-sources">
+           资料：
+           <a href="https://caddyserver.com/docs/automatic-https">
+            官方资料
+           </a>
+</div>
+</div>
+</td>
+</tr>
+<tr class="middleware-entry" data-search="反向代理与负载均衡 Envoy 独立代理或随服务部署 支持四层和七层代理，可通过 xDS 接收控制面动态下发的配置。 多语言服务需要动态下发路由和流量策略。 用 xDS 批量下发路由时，控制面还要处理版本、依赖顺序和代理拒收配置。" id="entry-envoy" tabindex="-1">
+
+<td class="middleware-component">
+<div class="middleware-component-name">
+<a href="https://www.envoyproxy.io/docs/envoy/latest/intro/what_is_envoy">
+           Envoy
+          </a>
+<small class="middleware-license">
+<a aria-label="Envoy 许可证" href="https://github.com/envoyproxy/envoy/blob/main/LICENSE">
+            Apache-2.0
+           </a>
+</small>
+</div>
+<p class="middleware-runtime">
+          独立代理或随服务部署
+         </p>
+<p class="middleware-feature">
+          支持四层和七层代理，可通过 xDS 接收控制面动态下发的配置。
+         </p>
+<button aria-controls="res-envoy" aria-expanded="false" class="middleware-deploy-toggle" type="button">
+          部署与容量
+         </button>
+</td>
+<td class="middleware-scenario">
+         多语言服务需要动态下发路由和流量策略。
+        </td>
+<td class="middleware-limit">
+         用 xDS 批量下发路由时，控制面还要处理版本、依赖顺序和代理拒收配置。
+        </td>
+</tr>
+<tr class="middleware-resource-row" data-open="false" hidden="True" id="res-envoy">
+<td colspan="4">
+<div class="middleware-deployment-grid">
+<div class="middleware-resource-block">
+<h5>
+            单机 / 单实例
+           </h5>
+<p>
+            可作独立入口或 sidecar。在真实协议、TLS、过滤器下测每核吞吐及每连接内存。HTTP/2 还要计并发流与缓冲。
+           </p>
+</div>
+<div class="middleware-resource-block">
+<h5>
+            集群 / 多实例
+           </h5>
+<p>
+            sidecar 按受代理 Pod 数累加，入口按剩余副本承受的峰值分摊。用 xDS 时另给控制面、配置推送和并发重连留资源。
+           </p>
+</div>
+<div class="middleware-resource-sources">
+           资料：
+           <a href="https://www.envoyproxy.io/docs/envoy/latest/configuration/best_practices/edge">
+            官方资料
+           </a>
+</div>
+</div>
+</td>
+</tr>
+<tr class="middleware-entry" data-search="反向代理与负载均衡 Traefik Proxy 独立入口服务或集群控制器 监听 Docker、Kubernetes 等运行环境的配置变化，动态建立路由。 容器频繁变更，入口路由要自动更新。 启用自动发现后，容器标签和集群资源能改变公开路由，需要限制哪些服务可以暴露。" id="entry-traefik-proxy" tabindex="-1">
+
+<td class="middleware-component">
+<div class="middleware-component-name">
+<a href="https://doc.traefik.io/traefik/">
+           Traefik Proxy
+          </a>
+<small class="middleware-license">
+<a aria-label="Traefik Proxy 许可证" href="https://github.com/traefik/traefik/blob/master/LICENSE.md">
+            MIT
+           </a>
+</small>
+</div>
+<p class="middleware-runtime">
+          独立入口服务或集群控制器
+         </p>
+<p class="middleware-feature">
+          监听 Docker、Kubernetes 等运行环境的配置变化，动态建立路由。
+         </p>
+<button aria-controls="res-traefik-proxy" aria-expanded="false" class="middleware-deploy-toggle" type="button">
+          部署与容量
+         </button>
+</td>
+<td class="middleware-scenario">
+         容器频繁变更，入口路由要自动更新。
+        </td>
+<td class="middleware-limit">
+         启用自动发现后，容器标签和集群资源能改变公开路由，需要限制哪些服务可以暴露。
+        </td>
+</tr>
+<tr class="middleware-resource-row" data-open="false" hidden="True" id="res-traefik-proxy">
+<td colspan="4">
+<div class="middleware-deployment-grid">
+<div class="middleware-resource-block">
+<h5>
+            单机 / 单实例
+           </h5>
+<p>
+            运行单二进制或容器。按活跃路由数量估配置内存，按 TLS、访问日志和峰值请求率测 CPU、磁盘或日志出口。
+           </p>
+</div>
+<div class="middleware-resource-block">
+<h5>
+            集群 / 多实例
+           </h5>
+<p>
+            入口实例可多活。若单台按目标延迟压测通过 3,000 请求/秒，业务峰值 6,000 请求/秒且要容忍掉 1 台，则至少部署 3 台同规格节点。
+           </p>
+</div>
+<div class="middleware-resource-sources">
+           资料：
+           <a href="https://doc.traefik.io/traefik/">
+            官方资料
+           </a>
+</div>
+</div>
+</td>
+</tr>
+</tbody>
+<tbody class="middleware-type-group">
+<tr class="middleware-entry" data-search="API 网关 APISIX 独立网关，可组集群 通过动态路由与插件执行鉴权、限流等入口策略。 开放 API 需要动态路由、认证和限流插件。 限流计数若保存在节点本地，多个网关实例的额度会叠加。全局限额需共享计数状态。" id="entry-apisix" tabindex="-1">
+<th class="middleware-type" rowspan="6" scope="rowgroup">
+         API 网关
+        </th>
+<td class="middleware-component">
+<div class="middleware-component-name">
+<a href="https://apisix.apache.org/docs/apisix/getting-started/README/">
+           APISIX
+          </a>
+<small class="middleware-license">
+<a aria-label="APISIX 许可证" href="https://github.com/apache/apisix/blob/master/LICENSE">
+            Apache-2.0
+           </a>
+</small>
+</div>
+<p class="middleware-runtime">
+          独立网关，可组集群
+         </p>
+<p class="middleware-feature">
+          通过动态路由与插件执行鉴权、限流等入口策略。
+         </p>
+<button aria-controls="res-apisix" aria-expanded="false" class="middleware-deploy-toggle" type="button">
+          部署与容量
+         </button>
+</td>
+<td class="middleware-scenario">
+         开放 API 需要动态路由、认证和限流插件。
+        </td>
+<td class="middleware-limit">
+         限流计数若保存在节点本地，多个网关实例的额度会叠加。
+         <a aria-label="APISIX 限制的官方说明" class="middleware-cite" href="https://apisix.apache.org/docs/apisix/plugins/limit-count/">
+          ↗
+         </a>
+</td>
+</tr>
+<tr class="middleware-resource-row" data-open="false" hidden="True" id="res-apisix">
+<td colspan="4">
+<div class="middleware-deployment-grid">
+<div class="middleware-resource-block">
+<h5>
+            单机 / 单实例
+           </h5>
+<p>
+            单网关按请求/秒、TLS 和启用插件做压测。传统模式另配 etcd。文件配置的独立模式可省去该依赖。
+           </p>
+</div>
+<div class="middleware-resource-block">
+<h5>
+            集群 / 多实例
+           </h5>
+<p>
+            按真实插件链测单节点吞吐。例：每秒 4,000 请求、每请求实耗 1 ms CPU 时，数据面本身耗 4 核持续满载。另计高可用余量、etcd 和可选的 Redis 限流状态。
+           </p>
+</div>
+<div class="middleware-resource-block middleware-note">
+<h5>
+            限制补充
+           </h5>
+<p>
+            全局限额需共享计数状态。
+           </p>
+</div>
+<div class="middleware-resource-sources">
+           资料：
+           <a href="https://apisix.apache.org/docs/apisix/deployment-modes/">
+            官方资料
+           </a>
+</div>
+</div>
+</td>
+</tr>
+<tr class="middleware-entry" data-search="API 网关 Kong Gateway OSS 独立网关，可使用 PostgreSQL 或声明式配置 按服务、路由和消费者管理 API，可用插件挂载认证和配额策略。 按合作方管理 API 凭据、配额和插件。 按 OSS 分支的插件清单核对鉴权和配额策略；多实例需要共享限流计数时，还要核对插件支持的存储方式。" id="entry-kong-gateway" tabindex="-1">
+
+<td class="middleware-component">
+<div class="middleware-component-name">
+<a href="https://github.com/Kong/kong">
+           Kong Gateway OSS
+          </a>
+<small class="middleware-license">
+<a aria-label="Kong Gateway 许可证" href="https://github.com/Kong/kong/blob/master/LICENSE">
+            Apache-2.0
+           </a>
+</small>
+</div>
+<p class="middleware-runtime">
+          独立网关，可使用 PostgreSQL 或声明式配置
+         </p>
+<p class="middleware-feature">
+          按服务、路由和消费者管理 API，可用插件挂载认证和配额策略。
+         </p>
+<button aria-controls="res-kong-gateway" aria-expanded="false" class="middleware-deploy-toggle" type="button">
+          部署与容量
+         </button>
+</td>
+<td class="middleware-scenario">
+         按合作方管理 API 凭据、配额和插件。
+        </td>
+<td class="middleware-limit">
+         按 OSS 分支的插件清单核对鉴权和配额策略；多实例需要共享限流计数时，还要核对插件支持的存储方式。
+        </td>
+</tr>
+<tr class="middleware-resource-row" data-open="false" hidden="True" id="res-kong-gateway">
+<td colspan="4">
+<div class="middleware-deployment-grid">
+<div class="middleware-resource-block">
+<h5>
+            单机 / 单实例
+           </h5>
+<p>
+            按启用的开源插件和实际 TLS 配置压测。算例：每秒 2,000 请求、每请求实耗 0.5 ms CPU 时，数据面约消耗 1 核满载，需再给延迟目标留余量。
+           </p>
+</div>
+<div class="middleware-resource-block">
+<h5>
+            集群 / 多实例
+           </h5>
+<p>
+            可在负载均衡后部署多个 OSS 网关，统一分发声明式配置，或接入同一 PostgreSQL 配置库。按单实例达标吞吐配置副本，配置库的容量与恢复另算。
+           </p>
+</div>
+<div class="middleware-resource-sources">
+           资料：
+           <a href="https://github.com/Kong/kong">
+            开源仓库
+           </a>
+           ·
+           <a href="https://github.com/Kong/kong/releases">
+            OSS 发行版
+           </a>
+</div>
+</div>
+</td>
+</tr>
+<tr class="middleware-entry" data-search="API 网关 Spring Cloud Gateway Spring Boot 网关应用 用路由条件和过滤器处理请求，可在 Spring 应用中编写自定义入口逻辑。 Spring 团队要用代码实现网关路由和过滤。 使用 WebFlux 版本时，阻塞式过滤器会占住事件循环，拖慢其他请求。" id="entry-spring-cloud-gateway" tabindex="-1">
+
+<td class="middleware-component">
+<div class="middleware-component-name">
+<a href="https://docs.spring.io/spring-cloud-gateway/reference/">
+           Spring Cloud Gateway
+          </a>
+<small class="middleware-license">
+<a aria-label="Spring Cloud Gateway 许可证" href="https://github.com/spring-cloud/spring-cloud-gateway/blob/main/LICENSE">
+            Apache-2.0
+           </a>
+</small>
+</div>
+<p class="middleware-runtime">
+          Spring Boot 网关应用
+         </p>
+<p class="middleware-feature">
+          用路由条件和过滤器处理请求，可在 Spring 应用中编写自定义入口逻辑。
+         </p>
+<button aria-controls="res-spring-cloud-gateway" aria-expanded="false" class="middleware-deploy-toggle" type="button">
+          部署与容量
+         </button>
+</td>
+<td class="middleware-scenario">
+         Spring 团队要用代码实现网关路由和过滤。
+        </td>
+<td class="middleware-limit">
+         使用 WebFlux 版本时，阻塞式过滤器会占住事件循环，拖慢其他请求。
+        </td>
+</tr>
+<tr class="middleware-resource-row" data-open="false" hidden="True" id="res-spring-cloud-gateway">
+<td colspan="4">
+<div class="middleware-deployment-grid">
+<div class="middleware-resource-block">
+<h5>
+            单机 / 单实例
+           </h5>
+<p>
+            作为 Spring Boot JVM 服务。整机内存需覆盖堆、直接缓冲和线程栈。大响应体若经自定义过滤器聚合，会提高每请求内存。
+           </p>
+</div>
+<div class="middleware-resource-block">
+<h5>
+            集群 / 多实例
+           </h5>
+<p>
+            每个应用副本单独配置 JVM 和上下游连接池。按并发请求数约等于请求率 × 响应时间估峰值，再验证一台下线时的 CPU 和网络。
+           </p>
+</div>
+<div class="middleware-resource-sources">
+           资料：
+           <a href="https://docs.spring.io/spring-cloud-gateway/reference/">
+            官方资料
+           </a>
+</div>
+</div>
+</td>
+</tr>
+</tbody>
+<tbody class="middleware-type-group">
+<tr class="middleware-entry" data-search="跨语言 RPC gRPC 客户端及服务端库 通过接口定义生成客户端和服务端代码，支持单次和流式调用。 跨语言服务需要强类型接口或流式调用。 客户端默认可持续等待。调用链需显式传递截止时间，否则慢请求会长期占用资源。" id="entry-grpc" tabindex="-1">
+<th class="middleware-type" rowspan="6" scope="rowgroup">
+         跨语言 RPC
+        </th>
+<td class="middleware-component">
+<div class="middleware-component-name">
+<a href="https://grpc.io/docs/what-is-grpc/core-concepts/">
+           gRPC
+          </a>
+<small class="middleware-license">
+<a aria-label="gRPC 许可证" href="https://github.com/grpc/grpc/blob/master/LICENSE">
+            Apache-2.0
+           </a>
+</small>
+</div>
+<p class="middleware-runtime">
+          客户端及服务端库
+         </p>
+<p class="middleware-feature">
+          通过接口定义生成客户端和服务端代码，支持单次和流式调用。
+         </p>
+<button aria-controls="res-grpc" aria-expanded="false" class="middleware-deploy-toggle" type="button">
+          部署与容量
+         </button>
+</td>
+<td class="middleware-scenario">
+         跨语言服务需要强类型接口或流式调用。
+        </td>
+<td class="middleware-limit">
+         客户端默认可持续等待。
+         <a aria-label="gRPC 限制的官方说明" class="middleware-cite" href="https://grpc.io/docs/guides/deadlines/">
+          ↗
+         </a>
+</td>
+</tr>
+<tr class="middleware-resource-row" data-open="false" hidden="True" id="res-grpc">
+<td colspan="4">
+<div class="middleware-deployment-grid">
+<div class="middleware-resource-block">
+<h5>
+            单机 / 单实例
+           </h5>
+<p>
+            客户端和服务端库，无独立机器。宿主预算包含连接、并发流、序列化与 TLS。例如平均 100 ms、每秒 1,000 次调用，平均有约 100 次调用在途。
+           </p>
+</div>
+<div class="middleware-resource-block">
+<h5>
+            集群 / 多实例
+           </h5>
+<p>
+            随客户端与服务端副本扩展。双向长流另按同时在线的流数和每流缓冲估 RAM。复用 HTTP/2 连接时要检查分流是否均衡。
+           </p>
+</div>
+<div class="middleware-resource-block middleware-note">
+<h5>
+            限制补充
+           </h5>
+<p>
+            调用链需显式传递截止时间，否则慢请求会长期占用资源。
+           </p>
+</div>
+<div class="middleware-resource-sources">
+           资料：
+           <a href="https://grpc.io/docs/guides/performance/">
+            官方资料
+           </a>
+</div>
+</div>
+</td>
+</tr>
+<tr class="middleware-entry" data-search="跨语言 RPC Dubbo 应用内 RPC 框架 将 RPC、服务注册发现和调用治理整合进框架。 Java 微服务需要 RPC 与服务治理一体化。 开启失败重试时，同一写请求可能落到多个服务实例。创建订单等方法需要防重。" id="entry-dubbo" tabindex="-1">
+
+<td class="middleware-component">
+<div class="middleware-component-name">
+<a href="https://dubbo.apache.org/en/overview/what/overview/">
+           Dubbo
+          </a>
+<small class="middleware-license">
+<a aria-label="Dubbo 许可证" href="https://github.com/apache/dubbo/blob/3.3/LICENSE">
+            Apache-2.0
+           </a>
+</small>
+</div>
+<p class="middleware-runtime">
+          应用内 RPC 框架
+         </p>
+<p class="middleware-feature">
+          将 RPC、服务注册发现和调用治理整合进框架。
+         </p>
+<button aria-controls="res-dubbo" aria-expanded="false" class="middleware-deploy-toggle" type="button">
+          部署与容量
+         </button>
+</td>
+<td class="middleware-scenario">
+         Java 微服务需要 RPC 与服务治理一体化。
+        </td>
+<td class="middleware-limit">
+         开启失败重试时，同一写请求可能落到多个服务实例。
+         <a aria-label="Dubbo 限制的官方说明" class="middleware-cite" href="https://dubbo.apache.org/en/overview/mannual/java-sdk/tasks/framework/fault-tolerent-strategy/">
+          ↗
+         </a>
+</td>
+</tr>
+<tr class="middleware-resource-row" data-open="false" hidden="True" id="res-dubbo">
+<td colspan="4">
+<div class="middleware-deployment-grid">
+<div class="middleware-resource-block">
+<h5>
+            单机 / 单实例
+           </h5>
+<p>
+            嵌入服务 JVM。线程池、连接缓冲、序列化与业务方法使用宿主 CPU/内存。注册中心另配。
+           </p>
+</div>
+<div class="middleware-resource-block">
+<h5>
+            集群 / 多实例
+           </h5>
+<p>
+            分别给提供者、消费者配额。算例：每秒 2,000 次调用、平均耗时 50 ms，约 100 次调用同时在途。按每次调用的内存和 CPU 估业务节点，注册中心另配。
+           </p>
+</div>
+<div class="middleware-resource-block middleware-note">
+<h5>
+            限制补充
+           </h5>
+<p>
+            创建订单等方法需要防重。
+           </p>
+</div>
+<div class="middleware-resource-sources">
+           资料：
+           <a href="https://dubbo.apache.org/en/overview/what/overview/">
+            官方资料
+           </a>
+</div>
+</div>
+</td>
+</tr>
+<tr class="middleware-entry" data-search="跨语言 RPC Apache Thrift 代码生成器＋多语言运行库 用接口描述语言定义类型和服务，再生成多种语言的客户端与服务端代码。 存量系统使用 Thrift，需要多语言代码生成。 客户端与服务端要保持字段编号和类型兼容，复用已删除字段的编号可能误读旧消息。" id="entry-apache-thrift" tabindex="-1">
+
+<td class="middleware-component">
+<div class="middleware-component-name">
+<a href="https://thrift.apache.org/">
+           Apache Thrift
+          </a>
+<small class="middleware-license">
+<a aria-label="Apache Thrift 许可证" href="https://github.com/apache/thrift/blob/master/LICENSE">
+            Apache-2.0
+           </a>
+</small>
+</div>
+<p class="middleware-runtime">
+          代码生成器＋多语言运行库
+         </p>
+<p class="middleware-feature">
+          用接口描述语言定义类型和服务，再生成多种语言的客户端与服务端代码。
+         </p>
+<button aria-controls="res-apache-thrift" aria-expanded="false" class="middleware-deploy-toggle" type="button">
+          部署与容量
+         </button>
+</td>
+<td class="middleware-scenario">
+         存量系统使用 Thrift，需要多语言代码生成。
+        </td>
+<td class="middleware-limit">
+         客户端与服务端要保持字段编号和类型兼容，复用已删除字段的编号可能误读旧消息。
+        </td>
+</tr>
+<tr class="middleware-resource-row" data-open="false" hidden="True" id="res-apache-thrift">
+<td colspan="4">
+<div class="middleware-deployment-grid">
+<div class="middleware-resource-block">
+<h5>
+            单机 / 单实例
+           </h5>
+<p>
+            生成的客户端与服务端代码运行在应用内。按所选线程模型、最大消息和并发调用测宿主资源，库本身无需另设服务器。
+           </p>
+</div>
+<div class="middleware-resource-block">
+<h5>
+            集群 / 多实例
+           </h5>
+<p>
+            扩展的是业务服务而非库。若一次请求额外占用 256 KiB，200 个同时处理的请求约需 50 MiB 缓冲。各副本另留业务对象、线程栈和连接内存。
+           </p>
+</div>
+<div class="middleware-resource-sources">
+           资料：
+           <a href="https://thrift.apache.org/">
+            官方资料
+           </a>
+</div>
+</div>
+</td>
+</tr>
+</tbody>
+<tbody class="middleware-type-group">
+<tr class="middleware-entry" data-search="服务发现 Kubernetes Service Kubernetes 内置服务资源 给一组后端 Pod 提供稳定的服务地址和 DNS 名称。 Pod 地址变化，但调用方需要稳定名称。 连接通常按连接级别分配。少量长期存在的 HTTP/2 连接可能让负载集中在少数 Pod。" id="entry-kubernetes-service" tabindex="-1">
+<th class="middleware-type" rowspan="4" scope="rowgroup">
+         服务发现
+        </th>
+<td class="middleware-component">
+<div class="middleware-component-name">
+<a href="https://kubernetes.io/docs/concepts/services-networking/service/">
+           Kubernetes Service
+          </a>
+<small class="middleware-license">
+<a aria-label="Kubernetes Service 许可证" href="https://github.com/kubernetes/kubernetes/blob/master/LICENSE">
+            Apache-2.0
+           </a>
+</small>
+</div>
+<p class="middleware-runtime">
+          Kubernetes 内置服务资源
+         </p>
+<p class="middleware-feature">
+          给一组后端 Pod 提供稳定的服务地址和 DNS 名称。
+         </p>
+<button aria-controls="res-kubernetes-service" aria-expanded="false" class="middleware-deploy-toggle" type="button">
+          部署与容量
+         </button>
+</td>
+<td class="middleware-scenario">
+         Pod 地址变化，但调用方需要稳定名称。
+        </td>
+<td class="middleware-limit">
+         连接通常按连接级别分配。
+        </td>
+</tr>
+<tr class="middleware-resource-row" data-open="false" hidden="True" id="res-kubernetes-service">
+<td colspan="4">
+<div class="middleware-deployment-grid">
+<div class="middleware-resource-block">
+<h5>
+            单机 / 单实例
+           </h5>
+<p>
+            Service 是现有集群资源，无单独进程。单节点验证时，转发消耗落在节点网络和实际后端 Pod，按连接数与带宽测量。
+           </p>
+</div>
+<div class="middleware-resource-block">
+<h5>
+            集群 / 多实例
+           </h5>
+<p>
+            每个节点的数据面要处理服务与端点规则，集群控制面要处理端点更新。扩 Pod 时预算网络流量、连接跟踪及后端请求量。
+           </p>
+</div>
+<div class="middleware-resource-block middleware-note">
+<h5>
+            限制补充
+           </h5>
+<p>
+            少量长期存在的 HTTP/2 连接可能让负载集中在少数 Pod。
+           </p>
+</div>
+<div class="middleware-resource-sources">
+           资料：
+           <a href="https://kubernetes.io/docs/concepts/services-networking/service/">
+            官方资料
+           </a>
+</div>
+</div>
+</td>
+</tr>
+<tr class="middleware-entry" data-search="服务发现 Eureka 注册中心＋客户端库 服务向注册中心登记，客户端获取实例列表并在本地选择目标。 存量 Spring Cloud Netflix 使用客户端发现。 客户端缓存注册信息，摘除故障实例并非瞬时完成。调用方要能容忍短时失效地址。" id="entry-eureka" tabindex="-1">
+
+<td class="middleware-component">
+<div class="middleware-component-name">
+<a href="https://docs.spring.io/spring-cloud-netflix/reference/spring-cloud-netflix.html">
+           Eureka
+          </a>
+<small class="middleware-license">
+<a aria-label="Eureka 许可证" href="https://github.com/Netflix/eureka/blob/master/LICENSE">
+            Apache-2.0
+           </a>
+</small>
+</div>
+<p class="middleware-runtime">
+          注册中心＋客户端库
+         </p>
+<p class="middleware-feature">
+          服务向注册中心登记，客户端获取实例列表并在本地选择目标。
+         </p>
+<button aria-controls="res-eureka" aria-expanded="false" class="middleware-deploy-toggle" type="button">
+          部署与容量
+         </button>
+</td>
+<td class="middleware-scenario">
+         存量 Spring Cloud Netflix 使用客户端发现。
+        </td>
+<td class="middleware-limit">
+         客户端缓存注册信息，摘除故障实例并非瞬时完成。
+        </td>
+</tr>
+<tr class="middleware-resource-row" data-open="false" hidden="True" id="res-eureka">
+<td colspan="4">
+<div class="middleware-deployment-grid">
+<div class="middleware-resource-block">
+<h5>
+            单机 / 单实例
+           </h5>
+<p>
+            注册表保存在服务进程内。算例：有 3,000 个实例每 30 秒续约一次，仅心跳约 100 次/秒。再加注册表拉取、注册和注销的 CPU、内存与出口带宽。
+           </p>
+</div>
+<div class="middleware-resource-block">
+<h5>
+            集群 / 多实例
+           </h5>
+<p>
+            部署对等 Server，每台保留注册信息并处理实例续约。扩节点还增加同步流量。按一台故障后剩余节点的续约、拉取峰值配额。
+           </p>
+</div>
+<div class="middleware-resource-block middleware-note">
+<h5>
+            限制补充
+           </h5>
+<p>
+            调用方要能容忍短时失效地址。
+           </p>
+</div>
+<div class="middleware-resource-sources">
+           资料：
+           <a href="https://github.com/Netflix/eureka/wiki/Eureka-at-a-glance">
+            官方资料
+           </a>
+</div>
+</div>
+</td>
+</tr>
+</tbody>
+<tbody class="middleware-type-group">
+<tr class="middleware-entry" data-search="配置中心 Nacos 独立服务，可组集群 按命名空间和配置项发布配置，客户端可监听变化，也可使用其服务注册能力。 需要配置中心和服务注册发现。 配置通知到达不代表所有实例同时生效。跨服务变更需允许新旧配置短暂并存。" id="entry-nacos" tabindex="-1">
+<th class="middleware-type" rowspan="6" scope="rowgroup">
+         配置中心
+        </th>
+<td class="middleware-component">
+<div class="middleware-component-name">
+<a href="https://nacos.io/en/docs/latest/overview/">
+           Nacos
+          </a>
+<small class="middleware-license">
+<a aria-label="Nacos 许可证" href="https://github.com/alibaba/nacos/blob/develop/LICENSE">
+            Apache-2.0
+           </a>
+</small>
+</div>
+<p class="middleware-runtime">
+          独立服务，可组集群
+         </p>
+<p class="middleware-feature">
+          按命名空间和配置项发布配置，客户端可监听变化，也可使用其服务注册能力。
+         </p>
+<button aria-controls="res-nacos" aria-expanded="false" class="middleware-deploy-toggle" type="button">
+          部署与容量
+         </button>
+</td>
+<td class="middleware-scenario">
+         需要配置中心和服务注册发现。
+        </td>
+<td class="middleware-limit">
+         配置通知到达不代表所有实例同时生效。
+        </td>
+</tr>
+<tr class="middleware-resource-row" data-open="false" hidden="True" id="res-nacos">
+<td colspan="4">
+<div class="middleware-deployment-grid">
+<div class="middleware-resource-block">
+<h5>
+            单机 / 单实例
+           </h5>
+<p>
+            官方部署指南建议以 2 核 CPU、4 GB RAM 或以上启动。单机模式可验证注册和配置功能，配置历史及日志另留盘。
+           </p>
+</div>
+<div class="middleware-resource-block">
+<h5>
+            集群 / 多实例
+           </h5>
+<p>
+            生产按支持的版本部署至少 3 个服务节点，按实例、订阅数和推送量配 RAM/CPU。使用外置数据库时另配容量和备份。 单节点规格不能当作三节点总量。
+           </p>
+</div>
+<div class="middleware-resource-block middleware-note">
+<h5>
+            限制补充
+           </h5>
+<p>
+            跨服务变更需允许新旧配置短暂并存。
+           </p>
+</div>
+<div class="middleware-resource-sources">
+           资料：
+           <a href="https://www.nacos.io/en/docs/guide/admin/deployment/">
+            官方资料
+           </a>
+           ·
+           <a href="https://nacos.io/en/docs/v3.2/manual/admin/deployment/deployment-cluster/">
+            多节点部署
+           </a>
+</div>
+</div>
+</td>
+</tr>
+<tr class="middleware-entry" data-search="配置中心 Apollo 配置服务＋应用客户端 按应用、集群和命名空间管理配置，支持发布历史与回滚。 配置需要审计、发布历史和回滚。 配置发布后，应用仍要正确处理热更新。数据库连接池等存量对象可能需要显式重建。" id="entry-apollo" tabindex="-1">
+
+<td class="middleware-component">
+<div class="middleware-component-name">
+<a href="https://github.com/apolloconfig/apollo">
+           Apollo
+          </a>
+<small class="middleware-license">
+<a aria-label="Apollo 许可证" href="https://github.com/apolloconfig/apollo/blob/master/LICENSE">
+            Apache-2.0
+           </a>
+</small>
+</div>
+<p class="middleware-runtime">
+          配置服务＋应用客户端
+         </p>
+<p class="middleware-feature">
+          按应用、集群和命名空间管理配置，支持发布历史与回滚。
+         </p>
+<button aria-controls="res-apollo" aria-expanded="false" class="middleware-deploy-toggle" type="button">
+          部署与容量
+         </button>
+</td>
+<td class="middleware-scenario">
+         配置需要审计、发布历史和回滚。
+        </td>
+<td class="middleware-limit">
+         配置发布后，应用仍要正确处理热更新。
+        </td>
+</tr>
+<tr class="middleware-resource-row" data-open="false" hidden="True" id="res-apollo">
+<td colspan="4">
+<div class="middleware-deployment-grid">
+<div class="middleware-resource-block">
+<h5>
+            单机 / 单实例
+           </h5>
+<p>
+            Config Service、Admin Service、Portal 可在测试机运行。整机预算是各 JVM 常驻内存之和，再加配置数据库连接和磁盘。
+           </p>
+</div>
+<div class="middleware-resource-block">
+<h5>
+            集群 / 多实例
+           </h5>
+<p>
+            每环境单列配置服务和数据库。若 1 万客户端各拉一份 20 KiB 配置，一次集中发布约有 195 MiB 净出口，再计协议开销、长轮询连接内存和失败重试。
+           </p>
+</div>
+<div class="middleware-resource-block middleware-note">
+<h5>
+            限制补充
+           </h5>
+<p>
+            数据库连接池等存量对象可能需要显式重建。
+           </p>
+</div>
+<div class="middleware-resource-sources">
+           资料：
+           <a href="https://github.com/apolloconfig/apollo/wiki/分布式部署指南">
+            官方资料
+           </a>
+</div>
+</div>
+</td>
+</tr>
+<tr class="middleware-entry" data-search="配置中心 Spring Cloud Config 配置服务器＋配置仓库＋客户端 配置服务器按应用和环境提供外部配置，常用 Git 作为版本化后端。 Spring 配置要用 Git 审查和版本管理。 仓库提交并不会自动改写所有运行中的对象。需设计刷新或重新部署流程。" id="entry-spring-cloud-config" tabindex="-1">
+
+<td class="middleware-component">
+<div class="middleware-component-name">
+<a href="https://docs.spring.io/spring-cloud-config/reference/">
+           Spring Cloud Config
+          </a>
+<small class="middleware-license">
+<a aria-label="Spring Cloud Config 许可证" href="https://github.com/spring-cloud/spring-cloud-config/blob/main/LICENSE.txt">
+            Apache-2.0
+           </a>
+</small>
+</div>
+<p class="middleware-runtime">
+          配置服务器＋配置仓库＋客户端
+         </p>
+<p class="middleware-feature">
+          配置服务器按应用和环境提供外部配置，常用 Git 作为版本化后端。
+         </p>
+<button aria-controls="res-spring-cloud-config" aria-expanded="false" class="middleware-deploy-toggle" type="button">
+          部署与容量
+         </button>
+</td>
+<td class="middleware-scenario">
+         Spring 配置要用 Git 审查和版本管理。
+        </td>
+<td class="middleware-limit">
+         仓库提交并不会自动改写所有运行中的对象。
+        </td>
+</tr>
+<tr class="middleware-resource-row" data-open="false" hidden="True" id="res-spring-cloud-config">
+<td colspan="4">
+<div class="middleware-deployment-grid">
+<div class="middleware-resource-block">
+<h5>
+            单机 / 单实例
+           </h5>
+<p>
+            一个 Spring Boot 服务加 Git 后端。RAM 计 JVM 和并发配置请求，磁盘至少容纳仓库检出与缓存，启动时测拉取带宽。
+           </p>
+</div>
+<div class="middleware-resource-block">
+<h5>
+            集群 / 多实例
+           </h5>
+<p>
+            多个服务器都要留本地检出空间。若同时重启的 500 个客户端各需 100 KiB 配置，单轮响应约 48.8 MiB，按允许的启动时长估出口带宽，另测 Git 刷新压力。
+           </p>
+</div>
+<div class="middleware-resource-block middleware-note">
+<h5>
+            限制补充
+           </h5>
+<p>
+            需设计刷新或重新部署流程。
+           </p>
+</div>
+<div class="middleware-resource-sources">
+           资料：
+           <a href="https://docs.spring.io/spring-cloud-config/reference/server/environment-repository/git-backend.html">
+            官方资料
+           </a>
+</div>
+</div>
+</td>
+</tr>
+</tbody>
+<tbody class="middleware-type-group">
+<tr class="middleware-entry" data-search="分布式协调 etcd 独立一致性集群 提供一致性键值存储、租约和变更监听。 控制器需要一致性 KV、租约和选主。 写入要得到多数成员确认。磁盘同步慢或跨地域往返时间长会直接抬高写入延迟。" id="entry-etcd" tabindex="-1">
+<th class="middleware-type" rowspan="4" scope="rowgroup">
+         分布式协调
+        </th>
+<td class="middleware-component">
+<div class="middleware-component-name">
+<a href="https://etcd.io/docs/v3.6/learning/api/">
+           etcd
+          </a>
+<small class="middleware-license">
+<a aria-label="etcd 许可证" href="https://github.com/etcd-io/etcd/blob/main/LICENSE">
+            Apache-2.0
+           </a>
+</small>
+</div>
+<p class="middleware-runtime">
+          独立一致性集群
+         </p>
+<p class="middleware-feature">
+          提供一致性键值存储、租约和变更监听。
+         </p>
+<button aria-controls="res-etcd" aria-expanded="false" class="middleware-deploy-toggle" type="button">
+          部署与容量
+         </button>
+</td>
+<td class="middleware-scenario">
+         控制器需要一致性 KV、租约和选主。
+        </td>
+<td class="middleware-limit">
+         写入要得到多数成员确认。
+        </td>
+</tr>
+<tr class="middleware-resource-row" data-open="false" hidden="True" id="res-etcd">
+<td colspan="4">
+<div class="middleware-deployment-grid">
+<div class="middleware-resource-block">
+<h5>
+            单机 / 单实例
+           </h5>
+<p>
+            开发可用单成员。3.6 指南给典型成员的参考是 2–4 核、约 8 GB，磁盘同步写入延迟对写请求尤其重要。
+           </p>
+</div>
+<div class="middleware-resource-block">
+<h5>
+            集群 / 多实例
+           </h5>
+<p>
+            常用 3 个成员容忍 1 个故障。按上述典型档合计 6–12 核、约 24 GB。每台存完整 KV 和日志，多监听或大键集按成员加内存。
+           </p>
+</div>
+<div class="middleware-resource-block middleware-note">
+<h5>
+            限制补充
+           </h5>
+<p>
+            磁盘同步慢或跨地域往返时间长会直接抬高写入延迟。
+           </p>
+</div>
+<div class="middleware-resource-sources">
+           资料：
+           <a href="https://etcd.io/docs/v3.6/op-guide/hardware/">
+            官方资料
+           </a>
+</div>
+</div>
+</td>
+</tr>
+<tr class="middleware-entry" data-search="分布式协调 ZooKeeper 独立协调集群 使用层级节点、临时节点和监听机制协调分布式进程。 存量系统依赖临时节点、Watch 和选主。 临时节点依靠会话判定下线。旧进程暂停后恢复仍可能写外部资源，下游要能拒绝过期执行者。" id="entry-zookeeper" tabindex="-1">
+
+<td class="middleware-component">
+<div class="middleware-component-name">
+<a href="https://zookeeper.apache.org/doc/current/recipes.html">
+           ZooKeeper
+          </a>
+<small class="middleware-license">
+<a aria-label="ZooKeeper 许可证" href="https://github.com/apache/zookeeper/blob/master/LICENSE.txt">
+            Apache-2.0
+           </a>
+</small>
+</div>
+<p class="middleware-runtime">
+          独立协调集群
+         </p>
+<p class="middleware-feature">
+          使用层级节点、临时节点和监听机制协调分布式进程。
+         </p>
+<button aria-controls="res-zookeeper" aria-expanded="false" class="middleware-deploy-toggle" type="button">
+          部署与容量
+         </button>
+</td>
+<td class="middleware-scenario">
+         存量系统依赖临时节点、Watch 和选主。
+        </td>
+<td class="middleware-limit">
+         临时节点依靠会话判定下线。
+        </td>
+</tr>
+<tr class="middleware-resource-row" data-open="false" hidden="True" id="res-zookeeper">
+<td colspan="4">
+<div class="middleware-deployment-grid">
+<div class="middleware-resource-block">
+<h5>
+            单机 / 单实例
+           </h5>
+<p>
+            单实例按全部 znode 数据、监听器和连接预留堆与堆外内存。日志持久盘需低延迟，快照留足空间，避免换页。
+           </p>
+</div>
+<div class="middleware-resource-block">
+<h5>
+            集群 / 多实例
+           </h5>
+<p>
+            3 个投票节点可容忍 1 个故障，每节点保留完整数据树。事务日志与快照宜使用独立 I/O 路径，写延迟取决于过半节点。
+           </p>
+</div>
+<div class="middleware-resource-block middleware-note">
+<h5>
+            限制补充
+           </h5>
+<p>
+            旧进程暂停后恢复仍可能写外部资源，下游要能拒绝过期执行者。
+           </p>
+</div>
+<div class="middleware-resource-sources">
+           资料：
+           <a href="https://zookeeper.apache.org/doc/r3.9.3/zookeeperAdmin.html">
+            官方资料
+           </a>
+</div>
+</div>
+</td>
+</tr>
+</tbody>
+<tbody class="middleware-type-group">
+<tr class="middleware-entry" data-search="限流与熔断 Resilience4j 嵌入 JVM Java 库，可在调用端组合熔断、并发隔离和限流。 Java 调用端需要轻量熔断、隔离和限流。 熔断和限流状态通常属于单个应用实例。副本扩容后，集群总额度会随之变化。" id="entry-resilience4j" tabindex="-1">
+<th class="middleware-type" rowspan="4" scope="rowgroup">
+         限流与熔断
+        </th>
+<td class="middleware-component">
+<div class="middleware-component-name">
+<a href="https://resilience4j.readme.io/docs/getting-started">
+           Resilience4j
+          </a>
+<small class="middleware-license">
+<a aria-label="Resilience4j 许可证" href="https://github.com/resilience4j/resilience4j/blob/master/LICENSE.txt">
+            Apache-2.0
+           </a>
+</small>
+</div>
+<p class="middleware-runtime">
+          嵌入 JVM
+         </p>
+<p class="middleware-feature">
+          Java 库，可在调用端组合熔断、并发隔离和限流。
+         </p>
+<button aria-controls="res-resilience4j" aria-expanded="false" class="middleware-deploy-toggle" type="button">
+          部署与容量
+         </button>
+</td>
+<td class="middleware-scenario">
+         Java 调用端需要轻量熔断、隔离和限流。
+        </td>
+<td class="middleware-limit">
+         熔断和限流状态通常属于单个应用实例。
+        </td>
+</tr>
+<tr class="middleware-resource-row" data-open="false" hidden="True" id="res-resilience4j">
+<td colspan="4">
+<div class="middleware-deployment-grid">
+<div class="middleware-resource-block">
+<h5>
+            单机 / 单实例
+           </h5>
+<p>
+            进程内 Java 库。按受保护资源数量、滑动窗口桶与并发调用估宿主内存。线程池隔离模式还要预算队列和线程栈。
+           </p>
+</div>
+<div class="middleware-resource-block">
+<h5>
+            集群 / 多实例
+           </h5>
+<p>
+            每个应用副本独立持有熔断器和限流状态。例如 5 个副本各限 100 请求/秒，理论总额为 500。资源随宿主副本累加。
+           </p>
+</div>
+<div class="middleware-resource-block middleware-note">
+<h5>
+            限制补充
+           </h5>
+<p>
+            副本扩容后，集群总额度会随之变化。
+           </p>
+</div>
+<div class="middleware-resource-sources">
+           资料：
+           <a href="https://resilience4j.readme.io/docs/circuitbreaker">
+            官方资料
+           </a>
+</div>
+</div>
+</td>
+</tr>
+<tr class="middleware-entry" data-search="限流与熔断 Sentinel 应用内客户端，可配控制台 按资源和规则控制流量，支持热点参数限流与熔断。 需要热点参数限流和集中流控规则。 单机规则按实例生效。要限制整个集群对某资源的总流量，需要配置集群流控。" id="entry-sentinel" tabindex="-1">
+
+<td class="middleware-component">
+<div class="middleware-component-name">
+<a href="https://github.com/alibaba/Sentinel">
+           Sentinel
+          </a>
+<small class="middleware-license">
+<a aria-label="Sentinel 许可证" href="https://github.com/alibaba/Sentinel/blob/1.8/LICENSE">
+            Apache-2.0
+           </a>
+</small>
+</div>
+<p class="middleware-runtime">
+          应用内客户端，可配控制台
+         </p>
+<p class="middleware-feature">
+          按资源和规则控制流量，支持热点参数限流与熔断。
+         </p>
+<button aria-controls="res-sentinel" aria-expanded="false" class="middleware-deploy-toggle" type="button">
+          部署与容量
+         </button>
+</td>
+<td class="middleware-scenario">
+         需要热点参数限流和集中流控规则。
+        </td>
+<td class="middleware-limit">
+         单机规则按实例生效。
+        </td>
+</tr>
+<tr class="middleware-resource-row" data-open="false" hidden="True" id="res-sentinel">
+<td colspan="4">
+<div class="middleware-deployment-grid">
+<div class="middleware-resource-block">
+<h5>
+            单机 / 单实例
+           </h5>
+<p>
+            客户端库消耗宿主 JVM 的 CPU 和内存，预算随资源名、规则数量及热点参数基数增长。需要看板时另配 Dashboard 进程。
+           </p>
+</div>
+<div class="middleware-resource-block">
+<h5>
+            集群 / 多实例
+           </h5>
+<p>
+            本地规则随应用副本分摊。启用集群 token server 时，若 20 个实例各每秒发 500 次令牌请求，服务端需在目标延迟内处理 1 万次/秒，还要为主备留容量。
+           </p>
+</div>
+<div class="middleware-resource-block middleware-note">
+<h5>
+            限制补充
+           </h5>
+<p>
+            要限制整个集群对某资源的总流量，需要配置集群流控。
+           </p>
+</div>
+<div class="middleware-resource-sources">
+           资料：
+           <a href="https://sentinelguard.io/en-us/docs/cluster-flow-control.html">
+            官方资料
+           </a>
+</div>
+</div>
+</td>
+</tr>
+</tbody>
+<tbody class="middleware-type-group">
+<tr class="middleware-entry" data-search="服务网格 Istio 集群控制面＋数据面代理 统一配置服务间安全和流量策略，支持按权重路由。 多服务需要统一 mTLS、灰度和流量治理。 网格加入证书、策略和代理版本等依赖，发布或升级时要验证跨版本服务仍能通信。" id="entry-istio" tabindex="-1">
+<th class="middleware-type" rowspan="4" scope="rowgroup">
+         服务网格
+        </th>
+<td class="middleware-component">
+<div class="middleware-component-name">
+<a href="https://istio.io/latest/docs/concepts/traffic-management/">
+           Istio
+          </a>
+<small class="middleware-license">
+<a aria-label="Istio 许可证" href="https://github.com/istio/istio/blob/master/LICENSE">
+            Apache-2.0
+           </a>
+</small>
+</div>
+<p class="middleware-runtime">
+          集群控制面＋数据面代理
+         </p>
+<p class="middleware-feature">
+          统一配置服务间安全和流量策略，支持按权重路由。
+         </p>
+<button aria-controls="res-istio" aria-expanded="false" class="middleware-deploy-toggle" type="button">
+          部署与容量
+         </button>
+</td>
+<td class="middleware-scenario">
+         多服务需要统一 mTLS、灰度和流量治理。
+        </td>
+<td class="middleware-limit">
+         网格加入证书、策略和代理版本等依赖，发布或升级时要验证跨版本服务仍能通信。
+        </td>
+</tr>
+<tr class="middleware-resource-row" data-open="false" hidden="True" id="res-istio">
+<td colspan="4">
+<div class="middleware-deployment-grid">
+<div class="middleware-resource-block">
+<h5>
+            单机 / 单实例
+           </h5>
+<p>
+            开发集群需给 istiod 控制面和代理各留资源。官方 1.24 基准：1 KiB HTTP 请求、1,000 次/秒时，双线程单 sidecar 约用 0.20 vCPU、60 MB。
+           </p>
+</div>
+<div class="middleware-resource-block">
+<h5>
+            集群 / 多实例
+           </h5>
+<p>
+            按实际 sidecar 或节点代理数累加，再单列控制面与网关。例如 10 个与该基准同负载的 sidecar 合计约 2 vCPU、600 MB。这是特定压测的代理用量。
+           </p>
+</div>
+<div class="middleware-resource-sources">
+           资料：
+           <a href="https://istio.io/latest/docs/ops/deployment/performance-and-scalability/">
+            官方资料
+           </a>
+           ·
+           <a href="https://istio.io/latest/docs/ops/deployment/deployment-models/">
+            控制面与代理部署
+           </a>
+</div>
+</div>
+</td>
+</tr>
+<tr class="middleware-entry" data-search="服务网格 Linkerd Kubernetes 控制面＋代理 给服务间调用提供身份、双向 TLS 和请求指标。 希望较轻地为 Kubernetes 服务加入 mTLS 和指标。 自动双向 TLS 依赖被纳入网格的端点及有效身份。外部或未入网流量要另行配置。" id="entry-linkerd" tabindex="-1">
+
+<td class="middleware-component">
+<div class="middleware-component-name">
+<a href="https://linkerd.io/2/overview/">
+           Linkerd
+          </a>
+<small class="middleware-license">
+<a aria-label="Linkerd 许可证" href="https://github.com/linkerd/linkerd2/blob/main/LICENSE">
+            Apache-2.0
+           </a>
+</small>
+</div>
+<p class="middleware-runtime">
+          Kubernetes 控制面＋代理
+         </p>
+<p class="middleware-feature">
+          给服务间调用提供身份、双向 TLS 和请求指标。
+         </p>
+<button aria-controls="res-linkerd" aria-expanded="false" class="middleware-deploy-toggle" type="button">
+          部署与容量
+         </button>
+</td>
+<td class="middleware-scenario">
+         希望较轻地为 Kubernetes 服务加入 mTLS 和指标。
+        </td>
+<td class="middleware-limit">
+         自动双向 TLS 依赖被纳入网格的端点及有效身份。
+        </td>
+</tr>
+<tr class="middleware-resource-row" data-open="false" hidden="True" id="res-linkerd">
+<td colspan="4">
+<div class="middleware-deployment-grid">
+<div class="middleware-resource-block">
+<h5>
+            单机 / 单实例
+           </h5>
+<p>
+            需在 Kubernetes 安装控制面并向工作负载注入代理。单应用预算为两个容器的 CPU/RAM 之和，计入 TLS 与指标采集的开销。
+           </p>
+</div>
+<div class="middleware-resource-block">
+<h5>
+            集群 / 多实例
+           </h5>
+<p>
+            HA 模式将关键控制面组件扩为 3 副本，分散到多个节点。数据面预算为单代理实测增量 × 入网 Pod 数，另留滚动发布期间新旧 Pod 的重叠资源。
+           </p>
+</div>
+<div class="middleware-resource-block middleware-note">
+<h5>
+            限制补充
+           </h5>
+<p>
+            外部或未入网流量要另行配置。
+           </p>
+</div>
+<div class="middleware-resource-sources">
+           资料：
+           <a href="https://linkerd.io/docs/features/ha/">
+            官方资料
+           </a>
+</div>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</details>

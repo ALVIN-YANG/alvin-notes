@@ -1,0 +1,590 @@
+<details class="middleware-section" id="消息与设备通信" open="">
+<summary>
+<h2>
+      消息与设备通信
+     </h2>
+<span class="middleware-section-meta">
+      8 个组件
+     </span>
+</summary>
+<p aria-hidden="true" class="middleware-pan-hint">
+     左右滑动查看完整表格，组件列会保持可见。
+    </p>
+<div aria-label="消息与设备通信选型表" class="middleware-tableframe" role="region" tabindex="0">
+<table class="middleware-catalog">
+<colgroup>
+<col/>
+<col/>
+<col/>
+<col/>
+</colgroup>
+<thead>
+<tr>
+<th scope="col">
+         类型
+        </th>
+<th scope="col">
+         组件与定位
+        </th>
+<th scope="col">
+         适合场景
+        </th>
+<th scope="col">
+         主要限制
+        </th>
+</tr>
+</thead>
+<tbody class="middleware-type-group">
+<tr class="middleware-entry" data-search="消息队列 Kafka 独立服务集群 消息按分区追加保存。消费组独立记录进度，可在保留期内回放。 同一事件要供多个系统消费，还需要回放重算。 顺序只在分区内成立。慢消费者落后超过保留窗口时，缺失的事件须从其他来源补回。" id="entry-kafka" tabindex="-1">
+<th class="middleware-type" rowspan="12" scope="rowgroup">
+         消息队列
+        </th>
+<td class="middleware-component">
+<div class="middleware-component-name">
+<a href="https://kafka.apache.org/intro/">
+           Kafka
+          </a>
+<small class="middleware-license">
+<a aria-label="Kafka 许可证" href="https://github.com/apache/kafka/blob/trunk/LICENSE">
+            Apache-2.0
+           </a>
+</small>
+</div>
+<p class="middleware-runtime">
+          独立服务集群
+         </p>
+<p class="middleware-feature">
+          消息按分区追加保存。消费组独立记录进度，可在保留期内回放。
+         </p>
+<button aria-controls="res-kafka" aria-expanded="false" class="middleware-deploy-toggle" type="button">
+          部署与容量
+         </button>
+</td>
+<td class="middleware-scenario">
+         同一事件要供多个系统消费，还需要回放重算。
+        </td>
+<td class="middleware-limit">
+         仅分区内有序；超过保留期未消费的数据会缺失。
+        </td>
+</tr>
+<tr class="middleware-resource-row" data-open="false" hidden="True" id="res-kafka">
+<td colspan="4">
+<div class="middleware-deployment-grid">
+<div class="middleware-resource-block">
+<h5>
+            单机 / 单实例
+           </h5>
+<p>
+            单机验证可合并 KRaft 角色。Kafka 4.1 指南以写入速率 × 30 秒粗估活跃读写缓冲，JVM 与系统另计。压缩后 10 MB/s 保存一天，单份日志约 864 GB，另留索引和清理空间。
+           </p>
+</div>
+<div class="middleware-resource-block">
+<h5>
+            集群 / 多实例
+           </h5>
+<p>
+            Broker 按分区分摊磁盘。同一例采用三副本时，全群日志约 2.59 TB。控制器仲裁单算，生产常用 3 个投票节点。留出单台 Broker 下线后的复制带宽。
+           </p>
+</div>
+<div class="middleware-resource-block middleware-note">
+<h5>
+            限制补充
+           </h5>
+<p>
+            顺序只在分区内成立。慢消费者落后超过保留窗口时，缺失的事件须从其他来源补回。
+           </p>
+</div>
+<div class="middleware-resource-sources">
+           资料：
+           <a href="https://kafka.apache.org/41/operations/hardware-and-os/">
+            官方资料
+           </a>
+           ·
+           <a href="https://kafka.apache.org/41/operations/kraft/">
+            KRaft 仲裁
+           </a>
+</div>
+</div>
+</td>
+</tr>
+<tr class="middleware-entry" data-search="消息队列 RabbitMQ 独立服务，可组集群 交换机按规则把消息路由到队列，消费者处理后确认。 转码、通知等任务需要灵活路由和失败重投。 消费者处理成功后若未能发出确认，消息可能重新投递。发货等副作用要按业务键去重。" id="entry-rabbitmq" tabindex="-1">
+
+<td class="middleware-component">
+<div class="middleware-component-name">
+<a href="https://www.rabbitmq.com/docs/exchanges">
+           RabbitMQ
+          </a>
+<small class="middleware-license">
+<a aria-label="RabbitMQ 许可证" href="https://github.com/rabbitmq/rabbitmq-server/blob/main/LICENSE">
+            MPL-2.0
+           </a>
+</small>
+</div>
+<p class="middleware-runtime">
+          独立服务，可组集群
+         </p>
+<p class="middleware-feature">
+          交换机按规则把消息路由到队列，消费者处理后确认。
+         </p>
+<button aria-controls="res-rabbitmq" aria-expanded="false" class="middleware-deploy-toggle" type="button">
+          部署与容量
+         </button>
+</td>
+<td class="middleware-scenario">
+         转码、通知等任务需要灵活路由和失败重投。
+        </td>
+<td class="middleware-limit">
+         可能重复投递；消费端必须幂等。
+         <a aria-label="RabbitMQ 限制的官方说明" class="middleware-cite" href="https://www.rabbitmq.com/docs/reliability">
+          ↗
+         </a>
+</td>
+</tr>
+<tr class="middleware-resource-row" data-open="false" hidden="True" id="res-rabbitmq">
+<td colspan="4">
+<div class="middleware-deployment-grid">
+<div class="middleware-resource-block">
+<h5>
+            单机 / 单实例
+           </h5>
+<p>
+            4.4 生产指南给出的每节点建议下限为 4 核、4 GiB RAM。单节点可跑队列，但没有节点级容错。磁盘还取决于消息大小和最大积压。
+           </p>
+</div>
+<div class="middleware-resource-block">
+<h5>
+            集群 / 多实例
+           </h5>
+<p>
+            三成员仲裁队列可部署在 3 个独立节点。按官方每节点下限合计至少 12 核、12 GiB。每个成员保存一份队列数据，另需日志、磁盘余量和副本网络。
+           </p>
+</div>
+<div class="middleware-resource-block middleware-note">
+<h5>
+            限制补充
+           </h5>
+<p>
+            消费者处理成功后若未能发出确认，消息可能重新投递。发货等副作用要按业务键去重。
+           </p>
+</div>
+<div class="middleware-resource-sources">
+           资料：
+           <a href="https://www.rabbitmq.com/docs/production-checklist">
+            官方资料
+           </a>
+</div>
+</div>
+</td>
+</tr>
+<tr class="middleware-entry" data-search="消息队列 RocketMQ 独立服务集群 支持定时消息和事务消息，生产者可响应本地事务状态回查。 需要延迟消息或事务消息。 使用事务消息时，生产者必须能查明本地事务的最终状态，消费端仍要处理重复投递。" id="entry-rocketmq" tabindex="-1">
+
+<td class="middleware-component">
+<div class="middleware-component-name">
+<a href="https://rocketmq.apache.org/docs/featureBehavior/04transactionmessage/">
+           RocketMQ
+          </a>
+<small class="middleware-license">
+<a aria-label="RocketMQ 许可证" href="https://github.com/apache/rocketmq/blob/develop/LICENSE">
+            Apache-2.0
+           </a>
+</small>
+</div>
+<p class="middleware-runtime">
+          独立服务集群
+         </p>
+<p class="middleware-feature">
+          支持定时消息和事务消息，生产者可响应本地事务状态回查。
+         </p>
+<button aria-controls="res-rocketmq" aria-expanded="false" class="middleware-deploy-toggle" type="button">
+          部署与容量
+         </button>
+</td>
+<td class="middleware-scenario">
+         需要延迟消息或事务消息。
+        </td>
+<td class="middleware-limit">
+         生产者要支持事务回查；消费端仍须去重。
+        </td>
+</tr>
+<tr class="middleware-resource-row" data-open="false" hidden="True" id="res-rocketmq">
+<td colspan="4">
+<div class="middleware-deployment-grid">
+<div class="middleware-resource-block">
+<h5>
+            单机 / 单实例
+           </h5>
+<p>
+            单机验证可合并 NameServer 与 Broker。RAM 至少容纳两者配置的堆、直接内存、页缓存及系统。算例：实际写入 5 MB/s、留存 2 天，单份消息约 864 GB，另加索引与清理空间。
+           </p>
+</div>
+<div class="middleware-resource-block">
+<h5>
+            集群 / 多实例
+           </h5>
+<p>
+            按 Broker 组做容量规划。1 主 1 副本时，沿用左侧算例，净消息磁盘合计约 1.73 TB。复制网卡还要承接至少一份持续写流量。NameServer 与所用主备切换方案的控制服务单列。
+           </p>
+</div>
+<div class="middleware-resource-block middleware-note">
+<h5>
+            限制补充
+           </h5>
+<p>
+            使用事务消息时，生产者必须能查明本地事务的最终状态，消费端仍要处理重复投递。
+           </p>
+</div>
+<div class="middleware-resource-sources">
+           资料：
+           <a href="https://rocketmq.apache.org/docs/bestPractice/01bestpractice/">
+            官方资料
+           </a>
+</div>
+</div>
+</td>
+</tr>
+<tr class="middleware-entry" data-search="消息队列 Pulsar 分布式服务 支持持久订阅、多租户，Broker 与持久化存储可分别扩容。 多租户共享消息平台，计算与存储要独立扩容。 自建要同时维护 Broker、存储节点和元数据服务，小团队需承担多套组件的升级与恢复。" id="entry-pulsar" tabindex="-1">
+
+<td class="middleware-component">
+<div class="middleware-component-name">
+<a href="https://pulsar.apache.org/docs/4.0.x/concepts-architecture-overview/">
+           Pulsar
+          </a>
+<small class="middleware-license">
+<a aria-label="Pulsar 许可证" href="https://github.com/apache/pulsar/blob/master/LICENSE">
+            Apache-2.0
+           </a>
+</small>
+</div>
+<p class="middleware-runtime">
+          分布式服务
+         </p>
+<p class="middleware-feature">
+          支持持久订阅、多租户，Broker 与持久化存储可分别扩容。
+         </p>
+<button aria-controls="res-pulsar" aria-expanded="false" class="middleware-deploy-toggle" type="button">
+          部署与容量
+         </button>
+</td>
+<td class="middleware-scenario">
+         多租户共享消息平台，计算与存储要独立扩容。
+        </td>
+<td class="middleware-limit">
+         组件多，小团队自建和升级成本高。
+        </td>
+</tr>
+<tr class="middleware-resource-row" data-open="false" hidden="True" id="res-pulsar">
+<td colspan="4">
+<div class="middleware-deployment-grid">
+<div class="middleware-resource-block">
+<h5>
+            单机 / 单实例
+           </h5>
+<p>
+            Standalone 将 Broker、BookKeeper 等角色放在同机，仅作体验。磁盘要同时容纳 journal 和 ledger，内存要覆盖 JVM 堆与直接内存。
+           </p>
+</div>
+<div class="middleware-resource-block">
+<h5>
+            集群 / 多实例
+           </h5>
+<p>
+            4.0.x 官方 1,000 个主题参考档，按角色：Broker 8 CPU/8 GB、Bookie 4 CPU/8 GB、ZooKeeper 1 CPU/2 GB。Bookie 的 journal 与 ledger、跨副本写带宽单算。
+           </p>
+</div>
+<div class="middleware-resource-block middleware-note">
+<h5>
+            限制补充
+           </h5>
+<p>
+            自建要同时维护 Broker、存储节点和元数据服务，小团队需承担多套组件的升级与恢复。
+           </p>
+</div>
+<div class="middleware-resource-sources">
+           资料：
+           <a href="https://pulsar.apache.org/docs/4.0.x/deploy-bare-metal/">
+            官方资料
+           </a>
+</div>
+</div>
+</td>
+</tr>
+<tr class="middleware-entry" data-search="消息队列 NATS JetStream NATS 服务内启用，可组集群 给 NATS 主题增加持久化、消费确认和回放。 已使用 NATS，又需要持久化和离线补读。 持久回放受流的容量、消息数和保留时间约束。订阅者离线过久可能缺数据。" id="entry-nats-jetstream" tabindex="-1">
+
+<td class="middleware-component">
+<div class="middleware-component-name">
+<a href="https://docs.nats.io/nats-concepts/jetstream">
+           NATS JetStream
+          </a>
+<small class="middleware-license">
+<a aria-label="NATS JetStream 许可证" href="https://github.com/nats-io/nats-server/blob/main/LICENSE">
+            Apache-2.0
+           </a>
+</small>
+</div>
+<p class="middleware-runtime">
+          NATS 服务内启用，可组集群
+         </p>
+<p class="middleware-feature">
+          给 NATS 主题增加持久化、消费确认和回放。
+         </p>
+<button aria-controls="res-nats-jetstream" aria-expanded="false" class="middleware-deploy-toggle" type="button">
+          部署与容量
+         </button>
+</td>
+<td class="middleware-scenario">
+         已使用 NATS，又需要持久化和离线补读。
+        </td>
+<td class="middleware-limit">
+         离线超过保留窗口仍会缺数据。
+        </td>
+</tr>
+<tr class="middleware-resource-row" data-open="false" hidden="True" id="res-nats-jetstream">
+<td colspan="4">
+<div class="middleware-deployment-grid">
+<div class="middleware-resource-block">
+<h5>
+            单机 / 单实例
+           </h5>
+<p>
+            单节点运行 nats-server 并启用 JetStream。文件流按每秒写入字节 × 保留秒数配本地磁盘。内存流的同一份数据计入 RAM。
+           </p>
+</div>
+<div class="middleware-resource-block">
+<h5>
+            集群 / 多实例
+           </h5>
+<p>
+            3 节点、R3 文件流会在每个节点各存完整一份。例如保留 20 GiB 消息，每节点至少承担 20 GiB 净数据，另留索引、重建和重平衡余量。
+           </p>
+</div>
+<div class="middleware-resource-block middleware-note">
+<h5>
+            限制补充
+           </h5>
+<p>
+            持久回放受流的容量、消息数和保留时间约束。订阅者离线过久可能缺数据。
+           </p>
+</div>
+<div class="middleware-resource-sources">
+           资料：
+           <a href="https://docs.nats.io/running-a-nats-service/environment">
+            官方资料
+           </a>
+</div>
+</div>
+</td>
+</tr>
+<tr class="middleware-entry" data-search="消息队列 Apache ActiveMQ Classic 独立 Broker，也可嵌入 JVM 提供 JMS 消息队列和主题，支持多种消息协议。 存量 Java 系统依赖 JMS 或多协议接入。 JMS 的确认、事务等语义跨协议时要核对映射，尤其是已有客户端依赖协议专有行为时。" id="entry-apache-activemq-classic" tabindex="-1">
+
+<td class="middleware-component">
+<div class="middleware-component-name">
+<a href="https://activemq.apache.org/components/classic/">
+           Apache ActiveMQ Classic
+          </a>
+<small class="middleware-license">
+<a aria-label="Apache ActiveMQ Classic 许可证" href="https://github.com/apache/activemq/blob/main/LICENSE">
+            Apache-2.0
+           </a>
+</small>
+</div>
+<p class="middleware-runtime">
+          独立 Broker，也可嵌入 JVM
+         </p>
+<p class="middleware-feature">
+          提供 JMS 消息队列和主题，支持多种消息协议。
+         </p>
+<button aria-controls="res-apache-activemq-classic" aria-expanded="false" class="middleware-deploy-toggle" type="button">
+          部署与容量
+         </button>
+</td>
+<td class="middleware-scenario">
+         存量 Java 系统依赖 JMS 或多协议接入。
+        </td>
+<td class="middleware-limit">
+         跨协议时，JMS 语义要逐项核对。
+        </td>
+</tr>
+<tr class="middleware-resource-row" data-open="false" hidden="True" id="res-apache-activemq-classic">
+<td colspan="4">
+<div class="middleware-deployment-grid">
+<div class="middleware-resource-block">
+<h5>
+            单机 / 单实例
+           </h5>
+<p>
+            独立 JVM，或随应用运行。分别预算堆内消息、持久队列和临时盘。算例：输入比消费快 20 MB/s，积压半小时，仅持久消息就新增约 36 GB。
+           </p>
+</div>
+<div class="middleware-resource-block">
+<h5>
+            集群 / 多实例
+           </h5>
+<p>
+            主备若共享消息存储，要为存储本身做高可用，并给备用 Broker 预留接管全部连接的 CPU、堆和网络。多个互联 Broker 的转发流量另算。
+           </p>
+</div>
+<div class="middleware-resource-block middleware-note">
+<h5>
+            限制补充
+           </h5>
+<p>
+            JMS 的确认、事务等语义跨协议时要核对映射，尤其是已有客户端依赖协议专有行为时。
+           </p>
+</div>
+<div class="middleware-resource-sources">
+           资料：
+           <a href="https://activemq.apache.org/components/classic/documentation/producer-flow-control">
+            官方资料
+           </a>
+           ·
+           <a href="https://activemq.apache.org/components/classic/documentation/shared-file-system-master-slave">
+            共享文件系统主备
+           </a>
+</div>
+</div>
+</td>
+</tr>
+</tbody>
+<tbody class="middleware-type-group">
+<tr class="middleware-entry" data-search="MQTT 消息代理 Eclipse Mosquitto 独立服务，可部署在网关 轻量 MQTT Broker，可部署在网关上，接收和转发本地发布订阅消息。 现场设备通过局域网进行轻量 MQTT 通信。 多个 Broker 做桥接时，订阅和消息转发靠桥接规则配置，客户端会话不会自动跨机迁移。" id="entry-eclipse-mosquitto" tabindex="-1">
+<th class="middleware-type" rowspan="4" scope="rowgroup">
+         MQTT 消息代理
+        </th>
+<td class="middleware-component">
+<div class="middleware-component-name">
+<a href="https://mosquitto.org/">
+           Eclipse Mosquitto
+          </a>
+<small class="middleware-license">
+<a aria-label="Eclipse Mosquitto 许可证" href="https://github.com/eclipse-mosquitto/mosquitto/blob/master/LICENSE.txt">
+            EPL-2.0 或 BSD-3-Clause
+           </a>
+</small>
+</div>
+<p class="middleware-runtime">
+          独立服务，可部署在网关
+         </p>
+<p class="middleware-feature">
+          轻量 MQTT Broker，可部署在网关上，接收和转发本地发布订阅消息。
+         </p>
+<button aria-controls="res-eclipse-mosquitto" aria-expanded="false" class="middleware-deploy-toggle" type="button">
+          部署与容量
+         </button>
+</td>
+<td class="middleware-scenario">
+         现场设备通过局域网进行轻量 MQTT 通信。
+        </td>
+<td class="middleware-limit">
+         桥接不会迁移客户端会话。
+        </td>
+</tr>
+<tr class="middleware-resource-row" data-open="false" hidden="True" id="res-eclipse-mosquitto">
+<td colspan="4">
+<div class="middleware-deployment-grid">
+<div class="middleware-resource-block">
+<h5>
+            单机 / 单实例
+           </h5>
+<p>
+            可在 Linux 网关直接运行。按连接数、QoS 在途消息和离线队列估 RAM。若给 100 台设备各留 100 条 1 KiB 消息，仅离线载荷就约 9.8 MiB。
+           </p>
+</div>
+<div class="middleware-resource-block">
+<h5>
+            集群 / 多实例
+           </h5>
+<p>
+            可部署多个 Broker 并桥接指定主题。每端分别配置会话和落盘空间，桥接链路按匹配主题的峰值流量配带宽。会话不会自动跨主机接管。
+           </p>
+</div>
+<div class="middleware-resource-block middleware-note">
+<h5>
+            限制补充
+           </h5>
+<p>
+            多个 Broker 做桥接时，订阅和消息转发靠桥接规则配置，客户端会话不会自动跨机迁移。
+           </p>
+</div>
+<div class="middleware-resource-sources">
+           资料：
+           <a href="https://mosquitto.org/man/mosquitto-conf-5.html">
+            官方资料
+           </a>
+</div>
+</div>
+</td>
+</tr>
+<tr class="middleware-entry" data-search="MQTT 消息代理 HiveMQ Community Edition 独立 Java Broker，单节点 实现 MQTT 3.x 和 MQTT 5，可通过 Java 扩展处理认证和消息事件。 单站 MQTT 接入，并需要 Java 扩展认证。 社区版仅支持单节点。单台 Broker 下线时，连接在该节点上的设备会中断。" id="entry-hivemq" tabindex="-1">
+
+<td class="middleware-component">
+<div class="middleware-component-name">
+<a href="https://github.com/hivemq/hivemq-community-edition">
+           HiveMQ Community Edition
+          </a>
+<small class="middleware-license">
+<a aria-label="HiveMQ 许可证" href="https://github.com/hivemq/hivemq-community-edition/blob/master/LICENSE">
+            Apache-2.0
+           </a>
+</small>
+</div>
+<p class="middleware-runtime">
+          独立 Java Broker，单节点
+         </p>
+<p class="middleware-feature">
+          实现 MQTT 3.x 和 MQTT 5，可通过 Java 扩展处理认证和消息事件。
+         </p>
+<button aria-controls="res-hivemq" aria-expanded="false" class="middleware-deploy-toggle" type="button">
+          部署与容量
+         </button>
+</td>
+<td class="middleware-scenario">
+         单站 MQTT 接入，并需要 Java 扩展认证。
+        </td>
+<td class="middleware-limit">
+         社区版仅单节点，故障时连接会中断。
+        </td>
+</tr>
+<tr class="middleware-resource-row" data-open="false" hidden="True" id="res-hivemq">
+<td colspan="4">
+<div class="middleware-deployment-grid">
+<div class="middleware-resource-block">
+<h5>
+            单机 / 单实例
+           </h5>
+<p>
+            单 JVM 预算包括堆、连接、订阅状态和离线消息。算例：5,000 个会话各积压 20 条 1 KiB 消息，仅载荷约 98 MiB；JVM、队列索引和落盘余量另算。
+           </p>
+</div>
+<div class="middleware-resource-block">
+<h5>
+            集群 / 多实例
+           </h5>
+<p>
+            社区版没有原生 Broker 集群。按站点部署多个独立实例时，每站单独配置容量；会话状态和离线队列不会自动跨站接管。
+           </p>
+</div>
+<div class="middleware-resource-block middleware-note">
+<h5>
+            限制补充
+           </h5>
+<p>
+            社区版仅支持单节点。单台 Broker 下线时，连接在该节点上的设备会中断。
+           </p>
+</div>
+<div class="middleware-resource-sources">
+           资料：
+           <a href="https://github.com/hivemq/hivemq-community-edition">
+            社区版资料
+           </a>
+           ·
+           <a href="https://community.hivemq.com/t/multiple-projects-on-one-broker/939">
+            集群边界
+           </a>
+</div>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</details>

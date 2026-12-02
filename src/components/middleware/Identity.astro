@@ -1,0 +1,233 @@
+<details class="middleware-section" id="身份与密钥">
+<summary>
+<h2>
+      身份与密钥
+     </h2>
+<span class="middleware-section-meta">
+      3 个组件
+     </span>
+</summary>
+<p aria-hidden="true" class="middleware-pan-hint">
+     左右滑动查看完整表格，组件列会保持可见。
+    </p>
+<div aria-label="身份与密钥选型表" class="middleware-tableframe" role="region" tabindex="0">
+<table class="middleware-catalog">
+<colgroup>
+<col/>
+<col/>
+<col/>
+<col/>
+</colgroup>
+<thead>
+<tr>
+<th scope="col">
+         类型
+        </th>
+<th scope="col">
+         组件与定位
+        </th>
+<th scope="col">
+         适合场景
+        </th>
+<th scope="col">
+         主要限制
+        </th>
+</tr>
+</thead>
+<tbody class="middleware-type-group">
+<tr class="middleware-entry" data-search="统一身份与单点登录 Keycloak 身份服务＋数据库，也可组集群 作为 OIDC、SAML 身份提供方，统一管理登录和令牌签发。 多个系统要统一 OIDC/SAML 登录。 应用若只在本地校验已签发的访问令牌，用户登出后令牌仍可能有效到过期。" id="entry-keycloak" tabindex="-1">
+<th class="middleware-type" rowspan="4" scope="rowgroup">
+         统一身份与单点登录
+        </th>
+<td class="middleware-component">
+<div class="middleware-component-name">
+<a href="https://www.keycloak.org/">
+           Keycloak
+          </a>
+<small class="middleware-license">
+<a aria-label="Keycloak 许可证" href="https://github.com/keycloak/keycloak/blob/main/LICENSE.txt">
+            Apache-2.0
+           </a>
+</small>
+</div>
+<p class="middleware-runtime">
+          身份服务＋数据库，也可组集群
+         </p>
+<p class="middleware-feature">
+          作为 OIDC、SAML 身份提供方，统一管理登录和令牌签发。
+         </p>
+<button aria-controls="res-keycloak" aria-expanded="false" class="middleware-deploy-toggle" type="button">
+          部署与容量
+         </button>
+</td>
+<td class="middleware-scenario">
+         多个系统要统一 OIDC/SAML 登录。
+        </td>
+<td class="middleware-limit">
+         应用若只在本地校验已签发的访问令牌，用户登出后令牌仍可能有效到过期。
+        </td>
+</tr>
+<tr class="middleware-resource-row" data-open="false" hidden="True" id="res-keycloak">
+<td colspan="4">
+<div class="middleware-deployment-grid">
+<div class="middleware-resource-block">
+<h5>
+            单机 / 单实例
+           </h5>
+<p>
+            服务进程另接数据库。官方高可用测试中，每 Pod 缓存 Realm 和 1 万会话时约用 1,250 MB RAM。CPU 受登录速率和密码哈希成本影响。
+           </p>
+</div>
+<div class="middleware-resource-block">
+<h5>
+            集群 / 多实例
+           </h5>
+<p>
+            相同官方测试给出的集群级起点是每秒 15 次密码登录约需 1 vCPU，再为流量峰值与失效转移预留 CPU。数据库和多节点缓存通信独立核算。
+           </p>
+</div>
+<div class="middleware-resource-sources">
+           资料：
+           <a href="https://www.keycloak.org/high-availability/multi-cluster/concepts-memory-and-cpu-sizing">
+            官方资料
+           </a>
+</div>
+</div>
+</td>
+</tr>
+<tr class="middleware-entry" data-search="统一身份与单点登录 authentik（开源核心） 身份服务，可配代理组件 可通过代理提供方在入口完成认证，为旧应用补上登录。 旧应用需要通过认证代理接入统一登录。 以代理保护旧应用时，后端须限制绕过代理的直接访问，否则入口认证可能被绕开。" id="entry-authentik" tabindex="-1">
+
+<td class="middleware-component">
+<div class="middleware-component-name">
+<a href="https://docs.goauthentik.io/add-secure-apps/providers/proxy/">
+           authentik（开源核心）
+          </a>
+<small class="middleware-license">
+<a aria-label="authentik 许可证" href="https://github.com/goauthentik/authentik/blob/main/LICENSE">
+            MIT
+           </a>
+</small>
+</div>
+<p class="middleware-runtime">
+          身份服务，可配代理组件
+         </p>
+<p class="middleware-feature">
+          可通过代理提供方在入口完成认证，为旧应用补上登录。
+         </p>
+<button aria-controls="res-authentik" aria-expanded="false" class="middleware-deploy-toggle" type="button">
+          部署与容量
+         </button>
+</td>
+<td class="middleware-scenario">
+         旧应用需要通过认证代理接入统一登录。
+        </td>
+<td class="middleware-limit">
+         以代理保护旧应用时，后端须限制绕过代理的直接访问，否则入口认证可能被绕开。
+        </td>
+</tr>
+<tr class="middleware-resource-row" data-open="false" hidden="True" id="res-authentik">
+<td colspan="4">
+<div class="middleware-deployment-grid">
+<div class="middleware-resource-block">
+<h5>
+            单机 / 单实例
+           </h5>
+<p>
+            官方 Docker Compose 安装要求主机至少 2 核、2 GB RAM。生产还需为服务、后台 worker、PostgreSQL 及上传文件预留增长空间。
+           </p>
+</div>
+<div class="middleware-resource-block">
+<h5>
+            集群 / 多实例
+           </h5>
+<p>
+            多个 server 和 worker 共享持久状态。按登录峰值测 server CPU、按同步与通知任务测 worker 并发，PostgreSQL 主备及外部代理 outpost 分开预算。
+           </p>
+</div>
+<div class="middleware-resource-sources">
+           资料：
+           <a href="https://docs.goauthentik.io/install-config/install/docker-compose/">
+            官方资料
+           </a>
+</div>
+</div>
+</td>
+</tr>
+</tbody>
+<tbody class="middleware-type-group">
+<tr class="middleware-entry" data-search="密钥与凭据管理 OpenBao 独立密钥服务，可组高可用集群 密钥引擎可按角色签发数据库凭据，使用租约管理续期和撤销。 需要短期数据库凭据、租约和撤销。 应用需要能续租或重新领取凭据。选用数据库插件时，还须核对目标数据库和插件支持的账户撤销方式。" id="entry-openbao" tabindex="-1">
+<th class="middleware-type" rowspan="2" scope="rowgroup">
+         密钥与凭据管理
+        </th>
+<td class="middleware-component">
+<div class="middleware-component-name">
+<a href="https://openbao.org/docs/secrets/databases/">
+           OpenBao
+          </a>
+<small class="middleware-license">
+<a aria-label="OpenBao 许可证" href="https://github.com/openbao/openbao/blob/main/LICENSE">
+            MPL-2.0
+           </a>
+</small>
+</div>
+<p class="middleware-runtime">
+          独立密钥服务，可组高可用集群
+         </p>
+<p class="middleware-feature">
+          密钥引擎可按角色签发数据库凭据，使用租约管理续期和撤销。
+         </p>
+<button aria-controls="res-openbao" aria-expanded="false" class="middleware-deploy-toggle" type="button">
+          部署与容量
+         </button>
+</td>
+<td class="middleware-scenario">
+         需要短期数据库凭据、租约和撤销。
+        </td>
+<td class="middleware-limit">
+         应用需要能续租或重新领取凭据。
+        </td>
+</tr>
+<tr class="middleware-resource-row" data-open="false" hidden="True" id="res-openbao">
+<td colspan="4">
+<div class="middleware-deployment-grid">
+<div class="middleware-resource-block">
+<h5>
+            单机 / 单实例
+           </h5>
+<p>
+            单进程加持久存储。用签发、续租和撤销的真实比例测 CPU 与存储延迟，再按活跃租约和审计日志增长量预留内存和磁盘。
+           </p>
+</div>
+<div class="middleware-resource-block">
+<h5>
+            集群 / 多实例
+           </h5>
+<p>
+            使用内置 Raft 时，3 个投票节点可容忍 1 个节点故障，每节点保存完整状态。若单份实测 5 GB，则三节点基础状态约 15 GB，另留日志、快照、审计盘及故障接管算力。
+           </p>
+</div>
+<div class="middleware-resource-block middleware-note">
+<h5>
+            限制补充
+           </h5>
+<p>
+            选用数据库插件时，还须核对目标数据库和插件支持的账户撤销方式。
+           </p>
+</div>
+<div class="middleware-resource-sources">
+           资料：
+           <a href="https://openbao.org/docs/configuration/storage/">
+            存储规划
+           </a>
+           ·
+           <a href="https://openbao.org/docs/configuration/storage/raft/">
+            Raft 部署
+           </a>
+</div>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</details>

@@ -1,0 +1,988 @@
+<details class="middleware-section" id="可观测性">
+<summary>
+<h2>
+      可观测性
+     </h2>
+<span class="middleware-section-meta">
+      14 个组件
+     </span>
+</summary>
+<p aria-hidden="true" class="middleware-pan-hint">
+     左右滑动查看完整表格，组件列会保持可见。
+    </p>
+<div aria-label="可观测性选型表" class="middleware-tableframe" role="region" tabindex="0">
+<table class="middleware-catalog">
+<colgroup>
+<col/>
+<col/>
+<col/>
+<col/>
+</colgroup>
+<thead>
+<tr>
+<th scope="col">
+         类型
+        </th>
+<th scope="col">
+         组件与定位
+        </th>
+<th scope="col">
+         适合场景
+        </th>
+<th scope="col">
+         主要限制
+        </th>
+</tr>
+</thead>
+<tbody class="middleware-type-group">
+<tr class="middleware-entry" data-search="遥测采集与转发 OpenTelemetry Collector 采集代理或集中式网关 接收、加工并导出指标、日志和链路等遥测信号。 多语言遥测数据要统一采集、加工和分发。 导出队列有上限。下游长时间不可达时仍可能丢遥测数据，重要信号需规划缓存与重试。" id="entry-opentelemetry-collector" tabindex="-1">
+<th class="middleware-type" rowspan="6" scope="rowgroup">
+         遥测采集与转发
+        </th>
+<td class="middleware-component">
+<div class="middleware-component-name">
+<a href="https://opentelemetry.io/docs/collector/">
+           OpenTelemetry Collector
+          </a>
+<small class="middleware-license">
+<a aria-label="OpenTelemetry Collector 许可证" href="https://github.com/open-telemetry/opentelemetry-collector/blob/main/LICENSE">
+            Apache-2.0
+           </a>
+</small>
+</div>
+<p class="middleware-runtime">
+          采集代理或集中式网关
+         </p>
+<p class="middleware-feature">
+          接收、加工并导出指标、日志和链路等遥测信号。
+         </p>
+<button aria-controls="res-opentelemetry-collector" aria-expanded="false" class="middleware-deploy-toggle" type="button">
+          部署与容量
+         </button>
+</td>
+<td class="middleware-scenario">
+         多语言遥测数据要统一采集、加工和分发。
+        </td>
+<td class="middleware-limit">
+         导出队列有上限。
+         <a aria-label="OpenTelemetry Collector 限制的官方说明" class="middleware-cite" href="https://opentelemetry.io/docs/collector/resiliency/">
+          ↗
+         </a>
+</td>
+</tr>
+<tr class="middleware-resource-row" data-open="false" hidden="True" id="res-opentelemetry-collector">
+<td colspan="4">
+<div class="middleware-deployment-grid">
+<div class="middleware-resource-block">
+<h5>
+            单机 / 单实例
+           </h5>
+<p>
+            单代理按每秒信号数、批大小和排队时间估 RAM。若导出端中断 60 秒且输入 2 MB/s，至少需缓存 120 MB 载荷，实际再加编码与队列开销。
+           </p>
+</div>
+<div class="middleware-resource-block">
+<h5>
+            集群 / 多实例
+           </h5>
+<p>
+            节点 agent 与集中 gateway 独立预算。按达标吞吐扩副本。尾部采样需按 trace 路由，同一条链路的 span 要聚到同一决策节点。
+           </p>
+</div>
+<div class="middleware-resource-block middleware-note">
+<h5>
+            限制补充
+           </h5>
+<p>
+            下游长时间不可达时仍可能丢遥测数据，重要信号需规划缓存与重试。
+           </p>
+</div>
+<div class="middleware-resource-sources">
+           资料：
+           <a href="https://opentelemetry.io/docs/collector/scaling/">
+            官方资料
+           </a>
+</div>
+</div>
+</td>
+</tr>
+<tr class="middleware-entry" data-search="遥测采集与转发 Fluent Bit 节点代理或容器 DaemonSet 轻量采集代理，可读取节点与容器日志并转发。 每节点轻量采集并转发容器日志。 后端变慢会造成积压。只用内存缓冲容易触及内存限制，改用磁盘也要限定容量。" id="entry-fluent-bit" tabindex="-1">
+
+<td class="middleware-component">
+<div class="middleware-component-name">
+<a href="https://docs.fluentbit.io/manual">
+           Fluent Bit
+          </a>
+<small class="middleware-license">
+<a aria-label="Fluent Bit 许可证" href="https://github.com/fluent/fluent-bit/blob/master/LICENSE">
+            Apache-2.0
+           </a>
+</small>
+</div>
+<p class="middleware-runtime">
+          节点代理或容器 DaemonSet
+         </p>
+<p class="middleware-feature">
+          轻量采集代理，可读取节点与容器日志并转发。
+         </p>
+<button aria-controls="res-fluent-bit" aria-expanded="false" class="middleware-deploy-toggle" type="button">
+          部署与容量
+         </button>
+</td>
+<td class="middleware-scenario">
+         每节点轻量采集并转发容器日志。
+        </td>
+<td class="middleware-limit">
+         后端变慢会造成积压。
+        </td>
+</tr>
+<tr class="middleware-resource-row" data-open="false" hidden="True" id="res-fluent-bit">
+<td colspan="4">
+<div class="middleware-deployment-grid">
+<div class="middleware-resource-block">
+<h5>
+            单机 / 单实例
+           </h5>
+<p>
+            通常每台主机运行一个代理。RAM 按输入缓冲及解析器测量。用磁盘缓冲时，10 MB/s 日志需要抵御 10 分钟出口中断，净暂存约 6 GB。
+           </p>
+</div>
+<div class="middleware-resource-block">
+<h5>
+            集群 / 多实例
+           </h5>
+<p>
+            每节点按本机日志峰值留缓冲，总出口带宽约为所有节点处理后字节率之和。集中接收端要额外承受积压恢复时的追赶流量。
+           </p>
+</div>
+<div class="middleware-resource-block middleware-note">
+<h5>
+            限制补充
+           </h5>
+<p>
+            只用内存缓冲容易触及内存限制，改用磁盘也要限定容量。
+           </p>
+</div>
+<div class="middleware-resource-sources">
+           资料：
+           <a href="https://docs.fluentbit.io/manual/administration/buffering-and-storage">
+            官方资料
+           </a>
+</div>
+</div>
+</td>
+</tr>
+<tr class="middleware-entry" data-search="遥测采集与转发 Logstash OSS 独立采集处理进程 通过输入、过滤和输出插件构建服务端事件处理管道。 日志需要复杂解析、脱敏和管道处理。 持久队列使用本地磁盘。它能缓冲后端故障，但单机磁盘损坏仍可能丢失排队事件。" id="entry-logstash" tabindex="-1">
+
+<td class="middleware-component">
+<div class="middleware-component-name">
+<a href="https://www.elastic.co/downloads/logstash-oss">
+           Logstash OSS
+          </a>
+<small class="middleware-license">
+<a aria-label="Logstash 许可证" href="https://www.elastic.co/downloads/logstash-oss">
+            Apache-2.0
+           </a>
+</small>
+</div>
+<p class="middleware-runtime">
+          独立采集处理进程
+         </p>
+<p class="middleware-feature">
+          通过输入、过滤和输出插件构建服务端事件处理管道。
+         </p>
+<button aria-controls="res-logstash" aria-expanded="false" class="middleware-deploy-toggle" type="button">
+          部署与容量
+         </button>
+</td>
+<td class="middleware-scenario">
+         日志需要复杂解析、脱敏和管道处理。
+        </td>
+<td class="middleware-limit">
+         持久队列使用本地磁盘。
+         <a aria-label="Logstash 限制的官方说明" class="middleware-cite" href="https://www.elastic.co/docs/reference/logstash/persistent-queues">
+          ↗
+         </a>
+</td>
+</tr>
+<tr class="middleware-resource-row" data-open="false" hidden="True" id="res-logstash">
+<td colspan="4">
+<div class="middleware-deployment-grid">
+<div class="middleware-resource-block">
+<h5>
+            单机 / 单实例
+           </h5>
+<p>
+            官方典型摄入场景建议 JVM 堆 4–8 GB。主机还需为直接内存、线程栈和系统留 RAM。持久队列空间按输入字节率 × 可容忍中断时长估算。
+           </p>
+</div>
+<div class="middleware-resource-block">
+<h5>
+            集群 / 多实例
+           </h5>
+<p>
+            每实例单算 JVM 与本地持久队列。按峰值吞吐÷单节点实测吞吐推实例数，再给故障转移留量，后端索引集群机器另配。
+           </p>
+</div>
+<div class="middleware-resource-block middleware-note">
+<h5>
+            限制补充
+           </h5>
+<p>
+            它能缓冲后端故障，但单机磁盘损坏仍可能丢失排队事件。
+           </p>
+</div>
+<div class="middleware-resource-sources">
+           资料：
+           <a href="https://www.elastic.co/docs/reference/logstash/jvm-settings">
+            官方资料
+           </a>
+</div>
+</div>
+</td>
+</tr>
+</tbody>
+<tbody class="middleware-type-group">
+<tr class="middleware-entry" data-search="指标监控 Prometheus 独立采集与时序服务 按时间序列采集指标，用 PromQL 查询并计算告警规则。 需要用指标和告警定位错误率、延迟异常。 每组标签值会产生独立时间序列。把请求 ID 当标签会使内存和存储用量快速增长。" id="entry-prometheus" tabindex="-1">
+<th class="middleware-type" rowspan="4" scope="rowgroup">
+         指标监控
+        </th>
+<td class="middleware-component">
+<div class="middleware-component-name">
+<a href="https://prometheus.io/docs/introduction/overview/">
+           Prometheus
+          </a>
+<small class="middleware-license">
+<a aria-label="Prometheus 许可证" href="https://github.com/prometheus/prometheus/blob/main/LICENSE">
+            Apache-2.0
+           </a>
+</small>
+</div>
+<p class="middleware-runtime">
+          独立采集与时序服务
+         </p>
+<p class="middleware-feature">
+          按时间序列采集指标，用 PromQL 查询并计算告警规则。
+         </p>
+<button aria-controls="res-prometheus" aria-expanded="false" class="middleware-deploy-toggle" type="button">
+          部署与容量
+         </button>
+</td>
+<td class="middleware-scenario">
+         需要用指标和告警定位错误率、延迟异常。
+        </td>
+<td class="middleware-limit">
+         请求 ID 等高基数标签会迅速放大存储。
+         <a aria-label="Prometheus 限制的官方说明" class="middleware-cite" href="https://prometheus.io/docs/practices/naming/">
+          ↗
+         </a>
+</td>
+</tr>
+<tr class="middleware-resource-row" data-open="false" hidden="True" id="res-prometheus">
+<td colspan="4">
+<div class="middleware-deployment-grid">
+<div class="middleware-resource-block">
+<h5>
+            单机 / 单实例
+           </h5>
+<p>
+            单实例本地数据块粗估为保留秒数 × 每秒样本数 × 1–2 字节。例：10 万样本/秒保留 15 天约 130–260 GB，另留 WAL、活跃块和压缩空间。
+           </p>
+</div>
+<div class="middleware-resource-block">
+<h5>
+            集群 / 多实例
+           </h5>
+<p>
+            做双实例 HA 时两个节点通常抓相同目标，因此各自需要全量采集 CPU、RAM 和本地盘。分片采集按目标拆分，远端长期存储另计。
+           </p>
+</div>
+<div class="middleware-resource-block middleware-note">
+<h5>
+            限制补充
+           </h5>
+<p>
+            每组标签值会产生独立时间序列。把请求 ID 当标签会使内存和存储用量快速增长。
+           </p>
+</div>
+<div class="middleware-resource-sources">
+           资料：
+           <a href="https://prometheus.io/docs/prometheus/latest/storage/">
+            官方资料
+           </a>
+</div>
+</div>
+</td>
+</tr>
+<tr class="middleware-entry" data-search="指标监控 Zabbix 监控服务＋数据库，可配采集代理 通过模板、代理与网络协议监控主机、设备和服务。 服务器、交换机和服务要统一模板监控。 缩短大量采集项的采样间隔会同步放大采集和历史库写入压力，保留期也需随容量调整。" id="entry-zabbix" tabindex="-1">
+
+<td class="middleware-component">
+<div class="middleware-component-name">
+<a href="https://www.zabbix.com/features">
+           Zabbix
+          </a>
+<small class="middleware-license">
+<a aria-label="Zabbix 许可证" href="https://github.com/zabbix/zabbix/blob/master/COPYING">
+            AGPL-3.0
+           </a>
+</small>
+</div>
+<p class="middleware-runtime">
+          监控服务＋数据库，可配采集代理
+         </p>
+<p class="middleware-feature">
+          通过模板、代理与网络协议监控主机、设备和服务。
+         </p>
+<button aria-controls="res-zabbix" aria-expanded="false" class="middleware-deploy-toggle" type="button">
+          部署与容量
+         </button>
+</td>
+<td class="middleware-scenario">
+         服务器、交换机和服务要统一模板监控。
+        </td>
+<td class="middleware-limit">
+         缩短大量采集项的采样间隔会同步放大采集和历史库写入压力，保留期也需随容量调整。
+        </td>
+</tr>
+<tr class="middleware-resource-row" data-open="false" hidden="True" id="res-zabbix">
+<td colspan="4">
+<div class="middleware-deployment-grid">
+<div class="middleware-resource-block">
+<h5>
+            单机 / 单实例
+           </h5>
+<p>
+            官方 Linux 示例中，约 1,000 个监控指标以 2 核、8 GiB 为起点。10,000 个指标示例为 4 核、16 GiB。采样周期和数据库保留期会改变结果。
+           </p>
+</div>
+<div class="middleware-resource-block">
+<h5>
+            集群 / 多实例
+           </h5>
+<p>
+            HA server 切换需共享数据库。分散部署 proxy 可分担采集和断线缓存，大规模历史写入与趋势查询应给数据库独立 CPU、RAM 和 IOPS。
+           </p>
+</div>
+<div class="middleware-resource-sources">
+           资料：
+           <a href="https://www.zabbix.com/documentation/current/en/manual/installation/requirements">
+            官方资料
+           </a>
+</div>
+</div>
+</td>
+</tr>
+</tbody>
+<tbody class="middleware-type-group">
+<tr class="middleware-entry" data-search="长期指标存储 VictoriaMetrics Community 单节点或集群 兼容 Prometheus 远程写入，可集中存储并查询多套采集系统的时间序列。 多套 Prometheus 要长期集中存储指标。 时间序列的新增与变化速度也影响索引成本。容量规划只看每秒样本数，可能低估内存和磁盘。" id="entry-victoriametrics" tabindex="-1">
+<th class="middleware-type" rowspan="4" scope="rowgroup">
+         长期指标存储
+        </th>
+<td class="middleware-component">
+<div class="middleware-component-name">
+<a href="https://docs.victoriametrics.com/victoriametrics/">
+           VictoriaMetrics Community
+          </a>
+<small class="middleware-license">
+<a aria-label="VictoriaMetrics 许可证" href="https://github.com/VictoriaMetrics/VictoriaMetrics/blob/master/LICENSE">
+            Apache-2.0
+           </a>
+</small>
+</div>
+<p class="middleware-runtime">
+          单节点或集群
+         </p>
+<p class="middleware-feature">
+          兼容 Prometheus 远程写入，可集中存储并查询多套采集系统的时间序列。
+         </p>
+<button aria-controls="res-victoriametrics" aria-expanded="false" class="middleware-deploy-toggle" type="button">
+          部署与容量
+         </button>
+</td>
+<td class="middleware-scenario">
+         多套 Prometheus 要长期集中存储指标。
+        </td>
+<td class="middleware-limit">
+         时间序列的新增与变化速度也影响索引成本。
+        </td>
+</tr>
+<tr class="middleware-resource-row" data-open="false" hidden="True" id="res-victoriametrics">
+<td colspan="4">
+<div class="middleware-deployment-grid">
+<div class="middleware-resource-block">
+<h5>
+            单机 / 单实例
+           </h5>
+<p>
+            单节点进程同时摄入和查询。按实测新序列数估索引内存。若一天实测净增 10 GB，保留 100 天先估 1 TB 数据盘，再留合并空间。
+           </p>
+</div>
+<div class="middleware-resource-block">
+<h5>
+            集群 / 多实例
+           </h5>
+<p>
+            vminsert、vmselect、vmstorage 分别按写入、查询与存储扩展。3 个等负载 vmstorage 中损失 1 个，另两台每台需承受约 50% 的额外流量。副本磁盘另计。
+           </p>
+</div>
+<div class="middleware-resource-block middleware-note">
+<h5>
+            限制补充
+           </h5>
+<p>
+            容量规划只看每秒样本数，可能低估内存和磁盘。
+           </p>
+</div>
+<div class="middleware-resource-sources">
+           资料：
+           <a href="https://docs.victoriametrics.com/victoriametrics/cluster-victoriametrics/">
+            官方资料
+           </a>
+</div>
+</div>
+</td>
+</tr>
+<tr class="middleware-entry" data-search="长期指标存储 Thanos 分布式查询与存储组件，常配对象存储 为多套 Prometheus 提供统一查询，可将历史指标块存入对象存储并对高可用副本去重。 已有 Prometheus，需要跨集群查询和对象存储。 副本去重依赖正确的外部标签和副本标签配置，配错会导致重复计数或合并不同序列。" id="entry-thanos" tabindex="-1">
+
+<td class="middleware-component">
+<div class="middleware-component-name">
+<a href="https://thanos.io/tip/thanos/getting-started.md/">
+           Thanos
+          </a>
+<small class="middleware-license">
+<a aria-label="Thanos 许可证" href="https://github.com/thanos-io/thanos/blob/main/LICENSE">
+            Apache-2.0
+           </a>
+</small>
+</div>
+<p class="middleware-runtime">
+          分布式查询与存储组件，常配对象存储
+         </p>
+<p class="middleware-feature">
+          为多套 Prometheus 提供统一查询，可将历史指标块存入对象存储并对高可用副本去重。
+         </p>
+<button aria-controls="res-thanos" aria-expanded="false" class="middleware-deploy-toggle" type="button">
+          部署与容量
+         </button>
+</td>
+<td class="middleware-scenario">
+         已有 Prometheus，需要跨集群查询和对象存储。
+        </td>
+<td class="middleware-limit">
+         副本去重依赖正确的外部标签和副本标签配置，配错会导致重复计数或合并不同序列。
+        </td>
+</tr>
+<tr class="middleware-resource-row" data-open="false" hidden="True" id="res-thanos">
+<td colspan="4">
+<div class="middleware-deployment-grid">
+<div class="middleware-resource-block">
+<h5>
+            单机 / 单实例
+           </h5>
+<p>
+            Sidecar 与现有 Prometheus 共机时，要给上传块和查询代理另留 CPU/RAM，Prometheus 本地盘与长期对象存储分别计量。
+           </p>
+</div>
+<div class="middleware-resource-block">
+<h5>
+            集群 / 多实例
+           </h5>
+<p>
+            Query、Store Gateway、Compactor 分角色。Store 的索引缓存按块数/基数配内存和本地盘，压缩器要有下载、合并和上传块的暂存空间。
+           </p>
+</div>
+<div class="middleware-resource-sources">
+           资料：
+           <a href="https://thanos.io/tip/components/store.md/">
+            官方资料
+           </a>
+</div>
+</div>
+</td>
+</tr>
+</tbody>
+<tbody class="middleware-type-group">
+<tr class="middleware-entry" data-search="可视化看板 Grafana OSS 独立 Web 服务 连接 Prometheus、SQL 等数据源，将查询结果组织为可交互仪表盘。 要把多种数据源做成统一交互看板。 仪表盘刷新会触发数据源查询。面板多、刷新快时，瓶颈可能首先出现在指标库或日志库。" id="entry-grafana" tabindex="-1">
+<th class="middleware-type" rowspan="4" scope="rowgroup">
+         可视化看板
+        </th>
+<td class="middleware-component">
+<div class="middleware-component-name">
+<a href="https://grafana.com/oss/grafana/">
+           Grafana OSS
+          </a>
+<small class="middleware-license">
+<a aria-label="Grafana 许可证" href="https://github.com/grafana/grafana/blob/main/LICENSE">
+            AGPL-3.0
+           </a>
+</small>
+</div>
+<p class="middleware-runtime">
+          独立 Web 服务
+         </p>
+<p class="middleware-feature">
+          连接 Prometheus、SQL 等数据源，将查询结果组织为可交互仪表盘。
+         </p>
+<button aria-controls="res-grafana" aria-expanded="false" class="middleware-deploy-toggle" type="button">
+          部署与容量
+         </button>
+</td>
+<td class="middleware-scenario">
+         要把多种数据源做成统一交互看板。
+        </td>
+<td class="middleware-limit">
+         仪表盘刷新会触发数据源查询。
+        </td>
+</tr>
+<tr class="middleware-resource-row" data-open="false" hidden="True" id="res-grafana">
+<td colspan="4">
+<div class="middleware-deployment-grid">
+<div class="middleware-resource-block">
+<h5>
+            单机 / 单实例
+           </h5>
+<p>
+            官方评估起点为单个 Grafana 服务 1 核、512 MB。小型部署参考 2 核、2–4 GB。Prometheus、Loki、数据库和独立图像渲染器均另算。
+           </p>
+</div>
+<div class="middleware-resource-block">
+<h5>
+            集群 / 多实例
+           </h5>
+<p>
+            多个 Grafana 实例连共享数据库并通过负载均衡接入。每实例按失效转移后的并发用户、刷新频率及告警规则数配额，仍须为数据源的查询峰值留量。
+           </p>
+</div>
+<div class="middleware-resource-block middleware-note">
+<h5>
+            限制补充
+           </h5>
+<p>
+            面板多、刷新快时，瓶颈可能首先出现在指标库或日志库。
+           </p>
+</div>
+<div class="middleware-resource-sources">
+           资料：
+           <a href="https://grafana.com/docs/grafana/latest/setup-grafana/installation/">
+            官方资料
+           </a>
+           ·
+           <a href="https://grafana.com/docs/grafana/latest/setup-grafana/set-up-for-high-availability/">
+            多实例高可用
+           </a>
+</div>
+</div>
+</td>
+</tr>
+<tr class="middleware-entry" data-search="可视化看板 Kibana（开源源码部分） 按文件许可构建的 Web 服务 基于可选 AGPLv3 的 Dashboard 源码组织看板，并查询 Elasticsearch 中的数据。 Elasticsearch 用户需要日志探索和可视化。 默认发行包采用 ELv2。构建时须核对面板插件及依赖的文件许可，数据视图也必须与索引字段相符。" id="entry-kibana" tabindex="-1">
+
+<td class="middleware-component">
+<div class="middleware-component-name">
+<a href="https://www.elastic.co/docs/explore-analyze/dashboards">
+           Kibana（开源源码部分）
+          </a>
+<small class="middleware-license">
+<a aria-label="Kibana 许可证" href="https://www.elastic.co/pricing/faq/licensing">
+            AGPL-3.0（可选）
+           </a>
+</small>
+</div>
+<p class="middleware-runtime">
+          按文件许可构建的 Web 服务
+         </p>
+<p class="middleware-feature">
+          基于可选 AGPLv3 的 Dashboard 源码组织看板，并查询 Elasticsearch 中的数据。
+         </p>
+<button aria-controls="res-kibana" aria-expanded="false" class="middleware-deploy-toggle" type="button">
+          部署与容量
+         </button>
+</td>
+<td class="middleware-scenario">
+         Elasticsearch 用户需要日志探索和可视化。
+        </td>
+<td class="middleware-limit">
+         默认发行包采用 ELv2。
+        </td>
+</tr>
+<tr class="middleware-resource-row" data-open="false" hidden="True" id="res-kibana">
+<td colspan="4">
+<div class="middleware-deployment-grid">
+<div class="middleware-resource-block">
+<h5>
+            单机 / 单实例
+           </h5>
+<p>
+            前端服务、看板并发和 Elasticsearch 查询分别预算。用实际构建包含的面板做压测，例如 10 名用户各开 8 个面板、每 10 秒刷新，平均产生约 8 次面板刷新/秒。
+           </p>
+</div>
+<div class="middleware-resource-block">
+<h5>
+            集群 / 多实例
+           </h5>
+<p>
+            在负载均衡后运行多个同版本的开源构建，共用查询后端。按掉一台实例后的并发会话估 Web 节点内存；后端索引、查询和副本单独计算。
+           </p>
+</div>
+<div class="middleware-resource-block middleware-note">
+<h5>
+            限制补充
+           </h5>
+<p>
+            构建时须核对面板插件及依赖的文件许可，数据视图也必须与索引字段相符。
+           </p>
+</div>
+<div class="middleware-resource-sources">
+           资料：
+           <a href="https://www.elastic.co/pricing/faq/licensing">
+            开源范围
+           </a>
+           ·
+           <a href="https://github.com/elastic/kibana/tree/main/src/platform/plugins/shared/dashboard">
+            看板插件
+           </a>
+</div>
+</div>
+</td>
+</tr>
+</tbody>
+<tbody class="middleware-type-group">
+<tr class="middleware-entry" data-search="告警通知 Alertmanager 独立告警服务，可组集群 对收到的告警分组、去重、抑制和静默，再按路由发送给接收人。 告警需要分组、去重、静默和路由。 它处理上游发来的告警，规则求值由 Prometheus 等系统承担。上游漏报时无法靠通知路由补回。" id="entry-alertmanager" tabindex="-1">
+<th class="middleware-type" rowspan="2" scope="rowgroup">
+         告警通知
+        </th>
+<td class="middleware-component">
+<div class="middleware-component-name">
+<a href="https://prometheus.io/docs/alerting/latest/alertmanager/">
+           Alertmanager
+          </a>
+<small class="middleware-license">
+<a aria-label="Alertmanager 许可证" href="https://github.com/prometheus/alertmanager/blob/main/LICENSE">
+            Apache-2.0
+           </a>
+</small>
+</div>
+<p class="middleware-runtime">
+          独立告警服务，可组集群
+         </p>
+<p class="middleware-feature">
+          对收到的告警分组、去重、抑制和静默，再按路由发送给接收人。
+         </p>
+<button aria-controls="res-alertmanager" aria-expanded="false" class="middleware-deploy-toggle" type="button">
+          部署与容量
+         </button>
+</td>
+<td class="middleware-scenario">
+         告警需要分组、去重、静默和路由。
+        </td>
+<td class="middleware-limit">
+         它处理上游发来的告警，规则求值由 Prometheus 等系统承担。
+        </td>
+</tr>
+<tr class="middleware-resource-row" data-open="false" hidden="True" id="res-alertmanager">
+<td colspan="4">
+<div class="middleware-deployment-grid">
+<div class="middleware-resource-block">
+<h5>
+            单机 / 单实例
+           </h5>
+<p>
+            单进程按活跃告警数、标签体积、分组与静默记录测 RAM，数据目录给通知及静默状态留空间。规则求值的 CPU 计在 Prometheus。
+           </p>
+</div>
+<div class="middleware-resource-block">
+<h5>
+            集群 / 多实例
+           </h5>
+<p>
+            HA 时各实例都要接收完整告警流。若每台峰值需处理 5,000 条活跃告警，3 台也应各按 5,000 条规划，另外留集群状态同步带宽。
+           </p>
+</div>
+<div class="middleware-resource-block middleware-note">
+<h5>
+            限制补充
+           </h5>
+<p>
+            上游漏报时无法靠通知路由补回。
+           </p>
+</div>
+<div class="middleware-resource-sources">
+           资料：
+           <a href="https://prometheus.io/docs/alerting/latest/high_availability/">
+            官方资料
+           </a>
+</div>
+</div>
+</td>
+</tr>
+</tbody>
+<tbody class="middleware-type-group">
+<tr class="middleware-entry" data-search="日志检索 Loki 日志服务或分布式集群 按标签索引日志流，再在选定的流与时间范围中查询内容。 已知服务和时间段，要按标签检索日志。 高基数字段作为标签会产生大量小日志流。请求 ID 等唯一值宜放在日志内容或结构化元数据中。" id="entry-loki" tabindex="-1">
+<th class="middleware-type" rowspan="2" scope="rowgroup">
+         日志检索
+        </th>
+<td class="middleware-component">
+<div class="middleware-component-name">
+<a href="https://grafana.com/docs/loki/latest/get-started/labels/">
+           Loki
+          </a>
+<small class="middleware-license">
+<a aria-label="Loki 许可证" href="https://github.com/grafana/loki/blob/main/LICENSE">
+            AGPL-3.0
+           </a>
+</small>
+</div>
+<p class="middleware-runtime">
+          日志服务或分布式集群
+         </p>
+<p class="middleware-feature">
+          按标签索引日志流，再在选定的流与时间范围中查询内容。
+         </p>
+<button aria-controls="res-loki" aria-expanded="false" class="middleware-deploy-toggle" type="button">
+          部署与容量
+         </button>
+</td>
+<td class="middleware-scenario">
+         已知服务和时间段，要按标签检索日志。
+        </td>
+<td class="middleware-limit">
+         高基数字段作为标签会产生大量小日志流。
+        </td>
+</tr>
+<tr class="middleware-resource-row" data-open="false" hidden="True" id="res-loki">
+<td colspan="4">
+<div class="middleware-deployment-grid">
+<div class="middleware-resource-block">
+<h5>
+            单机 / 单实例
+           </h5>
+<p>
+            单体模式同进程承担摄入和查询。按每天压缩后日志增长 × 保留天数估存储。RAM 同时覆盖活跃日志流和并发查询，WAL、缓存另配盘。
+           </p>
+</div>
+<div class="middleware-resource-block">
+<h5>
+            集群 / 多实例
+           </h5>
+<p>
+            官方微服务参考中，低于约 3 TB/天摄入档的一个示例为 6 个 ingester，各请求 2 CPU、4 GiB。仅摄入层合计 12 CPU、24 GiB，查询、网关、压缩和对象存储另算。
+           </p>
+</div>
+<div class="middleware-resource-block middleware-note">
+<h5>
+            限制补充
+           </h5>
+<p>
+            请求 ID 等唯一值宜放在日志内容或结构化元数据中。
+           </p>
+</div>
+<div class="middleware-resource-sources">
+           资料：
+           <a href="https://grafana.com/docs/loki/latest/setup/size/">
+            官方资料
+           </a>
+</div>
+</div>
+</td>
+</tr>
+</tbody>
+<tbody class="middleware-type-group">
+<tr class="middleware-entry" data-search="分布式链路追踪 Jaeger 独立追踪服务＋存储后端 按追踪标识还原一次跨服务调用，提供查询界面。 需要按 Trace 还原跨服务调用链。 采样时丢弃的请求无法事后找回完整链路。排查罕见错误时，采样策略直接决定证据是否存在。" id="entry-jaeger" tabindex="-1">
+<th class="middleware-type" rowspan="6" scope="rowgroup">
+         分布式链路追踪
+        </th>
+<td class="middleware-component">
+<div class="middleware-component-name">
+<a href="https://www.jaegertracing.io/docs/latest/">
+           Jaeger
+          </a>
+<small class="middleware-license">
+<a aria-label="Jaeger 许可证" href="https://github.com/jaegertracing/jaeger/blob/main/LICENSE">
+            Apache-2.0
+           </a>
+</small>
+</div>
+<p class="middleware-runtime">
+          独立追踪服务＋存储后端
+         </p>
+<p class="middleware-feature">
+          按追踪标识还原一次跨服务调用，提供查询界面。
+         </p>
+<button aria-controls="res-jaeger" aria-expanded="false" class="middleware-deploy-toggle" type="button">
+          部署与容量
+         </button>
+</td>
+<td class="middleware-scenario">
+         需要按 Trace 还原跨服务调用链。
+        </td>
+<td class="middleware-limit">
+         采样时丢弃的请求无法事后找回完整链路。
+        </td>
+</tr>
+<tr class="middleware-resource-row" data-open="false" hidden="True" id="res-jaeger">
+<td colspan="4">
+<div class="middleware-deployment-grid">
+<div class="middleware-resource-block">
+<h5>
+            单机 / 单实例
+           </h5>
+<p>
+            all-in-one 可用于验证，内存存储会随采样后的 span 数增长，重启会丢失。要保留链路，应另给受支持的持久后端配容量。
+           </p>
+</div>
+<div class="middleware-resource-block">
+<h5>
+            集群 / 多实例
+           </h5>
+<p>
+            分别扩采集和查询端。例：采样后每秒入库 500 个 span、实测每条落盘 1 KiB，保留 7 天约 288 GiB。索引及副本若未含在样本中还要追加。
+           </p>
+</div>
+<div class="middleware-resource-block middleware-note">
+<h5>
+            限制补充
+           </h5>
+<p>
+            排查罕见错误时，采样策略直接决定证据是否存在。
+           </p>
+</div>
+<div class="middleware-resource-sources">
+           资料：
+           <a href="https://www.jaegertracing.io/docs/latest/deployment/">
+            官方资料
+           </a>
+</div>
+</div>
+</td>
+</tr>
+<tr class="middleware-entry" data-search="分布式链路追踪 Tempo 追踪服务，可分布式部署 面向对象存储保存追踪数据，可与 Grafana 查询界面集成。 已用 Grafana，需要追踪存储和关联查询。 仅按服务名跨全天搜索，比按 trace ID 或较窄时间窗口查询要扫描更多数据。" id="entry-tempo" tabindex="-1">
+
+<td class="middleware-component">
+<div class="middleware-component-name">
+<a href="https://grafana.com/docs/tempo/latest/introduction/">
+           Tempo
+          </a>
+<small class="middleware-license">
+<a aria-label="Tempo 许可证" href="https://github.com/grafana/tempo/blob/main/LICENSE">
+            AGPL-3.0
+           </a>
+</small>
+</div>
+<p class="middleware-runtime">
+          追踪服务，可分布式部署
+         </p>
+<p class="middleware-feature">
+          面向对象存储保存追踪数据，可与 Grafana 查询界面集成。
+         </p>
+<button aria-controls="res-tempo" aria-expanded="false" class="middleware-deploy-toggle" type="button">
+          部署与容量
+         </button>
+</td>
+<td class="middleware-scenario">
+         已用 Grafana，需要追踪存储和关联查询。
+        </td>
+<td class="middleware-limit">
+         仅按服务名跨全天搜索，比按 trace ID 或较窄时间窗口查询要扫描更多数据。
+        </td>
+</tr>
+<tr class="middleware-resource-row" data-open="false" hidden="True" id="res-tempo">
+<td colspan="4">
+<div class="middleware-deployment-grid">
+<div class="middleware-resource-block">
+<h5>
+            单机 / 单实例
+           </h5>
+<p>
+            单体运行时用采样后每秒 span 数 × 平均字节估摄入带宽，按保留期算块存储。宽范围搜索与持续写入会共同争用本机内存和 I/O。
+           </p>
+</div>
+<div class="middleware-resource-block">
+<h5>
+            集群 / 多实例
+           </h5>
+<p>
+            官方 sizing 示例以每 10 MB/s 接收流量约 1 个 distributor 为起点，每个 2 核、2 GB。其余摄入、查询、缓存及后端存储需分角色计入。
+           </p>
+</div>
+<div class="middleware-resource-sources">
+           资料：
+           <a href="https://grafana.com/docs/tempo/latest/set-up-for-tracing/setup-tempo/plan/size/">
+            官方资料
+           </a>
+</div>
+</div>
+</td>
+</tr>
+<tr class="middleware-entry" data-search="分布式链路追踪 Apache SkyWalking 探针＋分析服务＋存储 通过探针等方式采集调用链，将追踪数据、服务拓扑和性能指标关联起来。 Java 微服务需要探针、拓扑、链路和指标联动。 自动探针的覆盖范围依赖语言、框架和插件版本。自定义协议或缺失上下文传递会造成链路断点。" id="entry-apache-skywalking" tabindex="-1">
+
+<td class="middleware-component">
+<div class="middleware-component-name">
+<a href="https://skywalking.apache.org/">
+           Apache SkyWalking
+          </a>
+<small class="middleware-license">
+<a aria-label="Apache SkyWalking 许可证" href="https://github.com/apache/skywalking/blob/master/LICENSE">
+            Apache-2.0
+           </a>
+</small>
+</div>
+<p class="middleware-runtime">
+          探针＋分析服务＋存储
+         </p>
+<p class="middleware-feature">
+          通过探针等方式采集调用链，将追踪数据、服务拓扑和性能指标关联起来。
+         </p>
+<button aria-controls="res-apache-skywalking" aria-expanded="false" class="middleware-deploy-toggle" type="button">
+          部署与容量
+         </button>
+</td>
+<td class="middleware-scenario">
+         Java 微服务需要探针、拓扑、链路和指标联动。
+        </td>
+<td class="middleware-limit">
+         自动探针的覆盖范围依赖语言、框架和插件版本。
+        </td>
+</tr>
+<tr class="middleware-resource-row" data-open="false" hidden="True" id="res-apache-skywalking">
+<td colspan="4">
+<div class="middleware-deployment-grid">
+<div class="middleware-resource-block">
+<h5>
+            单机 / 单实例
+           </h5>
+<p>
+            单 OAP 加存储后端可先验证。按 agent 数、采集 span/s、服务端点基数测 OAP 堆与 CPU，数据盘按后端实际索引增长量估算。
+           </p>
+</div>
+<div class="middleware-resource-block">
+<h5>
+            集群 / 多实例
+           </h5>
+<p>
+            采集端压测 OAP 处理能力，存储端按样本实测。例：每秒接收 1,000 个 span、平均每个 1 KB，7 天约 605 GB 原始载荷，再计压缩、索引与副本。
+           </p>
+</div>
+<div class="middleware-resource-block middleware-note">
+<h5>
+            限制补充
+           </h5>
+<p>
+            自定义协议或缺失上下文传递会造成链路断点。
+           </p>
+</div>
+<div class="middleware-resource-sources">
+           资料：
+           <a href="https://skywalking.apache.org/docs/main/latest/en/setup/backend/backend-cluster/">
+            官方资料
+           </a>
+           ·
+           <a href="https://skywalking.apache.org/docs/main/latest/en/setup/backend/backend-storage/">
+            OAP存储
+           </a>
+</div>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</details>

@@ -192,6 +192,12 @@ export default defineConfig({
           { label: '配套章节', autogenerate: { directory: 'algorithm-knowledge/chapters' } },
         ] },
         {
+          label: '中间件',
+          items: [
+            { label: '中间件选型总览', link: '/middleware/' },
+          ],
+        },
+        {
           label: 'AI Infra',
           items: [
             { label: 'AI Infra 学习地图', link: '/ai-infra-knowledge/' },
