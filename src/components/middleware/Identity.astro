@@ -1,5 +1,4 @@
 <table>
-
 <thead>
 <tr>
 <th scope="col">
@@ -18,7 +17,7 @@
 </thead>
 <tbody>
 <tr id="entry-keycloak">
-<th rowspan="4" scope="rowgroup">
+<th rowspan="2" scope="rowgroup">
          统一身份与单点登录
         </th>
 <td>
@@ -38,7 +37,6 @@
 <p>
           作为 OIDC、SAML 身份提供方，统一管理登录和令牌签发。
          </p>
-
 </td>
 <td>
          多个系统要统一 OIDC/SAML 登录。
@@ -47,7 +45,7 @@
          应用若只在本地校验已签发的访问令牌，用户登出后令牌仍可能有效到过期。
         </td>
 </tr>
-<tr id="res-keycloak"><td colspan="4"><strong>部署与容量</strong><ul><li><strong>单机 / 单实例：</strong>服务进程另接数据库。官方高可用测试中，每 Pod 缓存 Realm 和 1 万会话时约用 1,250 MB RAM。CPU 受登录速率和密码哈希成本影响。</li><li><strong>集群 / 多实例：</strong>相同官方测试给出的集群级起点是每秒 15 次密码登录约需 1 vCPU，再为流量峰值与失效转移预留 CPU。数据库和多节点缓存通信独立核算。</li></ul><p>资料：<a href="https://www.keycloak.org/high-availability/multi-cluster/concepts-memory-and-cpu-sizing">官方资料</a></p></td></tr>
+
 <tr id="entry-authentik">
 <td>
 <div>
@@ -66,7 +64,6 @@
 <p>
           可通过代理提供方在入口完成认证，为旧应用补上登录。
          </p>
-
 </td>
 <td>
          旧应用需要通过认证代理接入统一登录。
@@ -75,11 +72,11 @@
          以代理保护旧应用时，后端须限制绕过代理的直接访问，否则入口认证可能被绕开。
         </td>
 </tr>
-<tr id="res-authentik"><td colspan="4"><strong>部署与容量</strong><ul><li><strong>单机 / 单实例：</strong>官方 Docker Compose 安装要求主机至少 2 核、2 GB RAM。生产还需为服务、后台 worker、PostgreSQL 及上传文件预留增长空间。</li><li><strong>集群 / 多实例：</strong>多个 server 和 worker 共享持久状态。按登录峰值测 server CPU、按同步与通知任务测 worker 并发，PostgreSQL 主备及外部代理 outpost 分开预算。</li></ul><p>资料：<a href="https://docs.goauthentik.io/install-config/install/docker-compose/">官方资料</a></p></td></tr>
+
 </tbody>
 <tbody>
 <tr id="entry-openbao">
-<th rowspan="2" scope="rowgroup">
+<th rowspan="1" scope="rowgroup">
          密钥与凭据管理
         </th>
 <td>
@@ -99,7 +96,6 @@
 <p>
           密钥引擎可按角色签发数据库凭据，使用租约管理续期和撤销。
          </p>
-
 </td>
 <td>
          需要短期数据库凭据、租约和撤销。
@@ -108,6 +104,6 @@
          应用需要能续租或重新领取凭据。
         </td>
 </tr>
-<tr id="res-openbao"><td colspan="4"><strong>部署与容量</strong><ul><li><strong>单机 / 单实例：</strong>单进程加持久存储。用签发、续租和撤销的真实比例测 CPU 与存储延迟，再按活跃租约和审计日志增长量预留内存和磁盘。</li><li><strong>集群 / 多实例：</strong>使用内置 Raft 时，3 个投票节点可容忍 1 个节点故障，每节点保存完整状态。若单份实测 5 GB，则三节点基础状态约 15 GB，另留日志、快照、审计盘及故障接管算力。</li><li><strong>限制补充：</strong>选用数据库插件时，还须核对目标数据库和插件支持的账户撤销方式。</li></ul><p>资料：<a href="https://openbao.org/docs/configuration/storage/">存储规划</a> · <a href="https://openbao.org/docs/configuration/storage/raft/">Raft 部署</a></p></td></tr>
+
 </tbody>
 </table>

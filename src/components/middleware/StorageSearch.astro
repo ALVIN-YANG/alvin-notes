@@ -1,5 +1,4 @@
 <table>
-
 <thead>
 <tr>
 <th scope="col">
@@ -18,7 +17,7 @@
 </thead>
 <tbody>
 <tr id="entry-postgresql">
-<th rowspan="8" scope="rowgroup">
+<th rowspan="4" scope="rowgroup">
          关系数据库
         </th>
 <td>
@@ -38,7 +37,6 @@
 <p>
           提供事务、关系约束、复杂 SQL 和可扩展类型。
          </p>
-
 </td>
 <td>
          需要事务、复杂 SQL 和多表关联。
@@ -50,7 +48,7 @@
          </a>
 </td>
 </tr>
-<tr id="res-postgresql"><td colspan="4"><strong>部署与容量</strong><ul><li><strong>单机 / 单实例：</strong>专用数据库服务器至少有 1 GB RAM 时，官方建议可先将约 25% 分给 shared_buffers。连接、并发排序/哈希和系统缓存还要另留内存，磁盘包括数据、索引、WAL。</li><li><strong>集群 / 多实例：</strong>每个物理备库保存一份数据库并接收 WAL。1 主 1 备至少两套数据盘。备机若用于接管写入，也要按主机的峰值 CPU、RAM 和 IOPS 配置。</li><li><strong>限制补充：</strong>频繁更新、删除会留下待清理的旧行版本。长事务可能推迟清理，表和索引随之膨胀。</li></ul><p>资料：<a href="https://www.postgresql.org/docs/current/runtime-config-resource.html">官方资料</a></p></td></tr>
+
 <tr id="entry-mysql">
 <td>
 <div>
@@ -69,7 +67,6 @@
 <p>
           InnoDB 提供事务、行级锁和故障恢复。
          </p>
-
 </td>
 <td>
          沿用 MySQL 生态，处理在线事务。
@@ -81,7 +78,7 @@
          </a>
 </td>
 </tr>
-<tr id="res-mysql"><td colspan="4"><strong>部署与容量</strong><ul><li><strong>单机 / 单实例：</strong>MySQL 8.4 指南指出，专用主机常将最多约 80% 的物理内存分给 InnoDB buffer pool。还要给并发连接、排序和系统留 RAM。数据盘要容纳表、二级索引、binlog 和增长量。</li><li><strong>集群 / 多实例：</strong>主从复制时，每个完整副本都需数据和索引空间，另有 relay log 与回放 CPU。主机写高峰期间测复制带宽及备库追赶速度。</li><li><strong>限制补充：</strong>InnoDB 并发事务可能死锁。业务需能重试被回滚的事务，并避免重复执行外部操作。</li></ul><p>资料：<a href="https://dev.mysql.com/doc/refman/8.4/en/innodb-buffer-pool.html">官方资料</a></p></td></tr>
+
 <tr id="entry-sqlite">
 <td>
 <div>
@@ -100,7 +97,6 @@
 <p>
           以库的形式嵌入应用，在本地文件中保存事务数据。
          </p>
-
 </td>
 <td>
          桌面、设备或单机应用需要本地事务存储。
@@ -109,7 +105,7 @@
          同一数据库同时只有一个写事务。
         </td>
 </tr>
-<tr id="res-sqlite"><td colspan="4"><strong>部署与容量</strong><ul><li><strong>单机 / 单实例：</strong>库嵌入宿主，不单配 CPU。预算应用内的页缓存、数据库文件与临时排序盘。WAL 模式还要给 WAL 文件留空间，长读事务可能延迟回收。</li><li><strong>集群 / 多实例：</strong>没有内置跨机数据库集群。例：100 台终端各保存 200 MiB 数据，每台各自需 200 MiB，合计约 19.5 GiB。WAL、临时文件与应用层同步另算。</li><li><strong>限制补充：</strong>同一数据库同一时刻只有一个写事务。长写事务会让其他写入等待，或遇到忙错误。</li></ul><p>资料：<a href="https://www.sqlite.org/wal.html">官方资料</a></p></td></tr>
+
 <tr id="entry-mariadb-server">
 <td>
 <div>
@@ -128,7 +124,6 @@
 <p>
           源自 MySQL，沿用其客户端协议并独立演进，SQL 与特性兼容范围随版本而异。
          </p>
-
 </td>
 <td>
          存量 Linux 与运维工具已适配 MariaDB。
@@ -137,11 +132,11 @@
          MySQL 与 MariaDB 独立演进。
         </td>
 </tr>
-<tr id="res-mariadb-server"><td colspan="4"><strong>部署与容量</strong><ul><li><strong>单机 / 单实例：</strong>独立 InnoDB 实例按热点表和索引设 buffer pool。连接及会话操作需要额外内存，同机运行其他存储引擎时要扣除其独立预算。</li><li><strong>集群 / 多实例：</strong>主从模式每个完整副本都需数据、索引和日志盘。例如 1 主 2 从、每份 200 GB，基础数据盘合计 600 GB。另留 binlog、备份与恢复空间。</li><li><strong>限制补充：</strong>协议相通仍需复测现有 SQL、认证插件及复制链路。</li></ul><p>资料：<a href="https://mariadb.com/docs/server/server-usage/storage-engines/innodb/innodb-buffer-pool">官方资料</a></p></td></tr>
+
 </tbody>
 <tbody>
 <tr id="entry-tidb">
-<th rowspan="2" scope="rowgroup">
+<th rowspan="1" scope="rowgroup">
          分布式 SQL
         </th>
 <td>
@@ -161,7 +156,6 @@
 <p>
           提供 MySQL 兼容接口，将 SQL 处理与分布式存储分层。
          </p>
-
 </td>
 <td>
          MySQL 风格业务要水平扩展并保留事务。
@@ -170,11 +164,11 @@
          MySQL 兼容范围有边界。
         </td>
 </tr>
-<tr id="res-tidb"><td colspan="4"><strong>部署与容量</strong><ul><li><strong>单机 / 单实例：</strong>单机可用 TiUP Playground 将 TiDB、PD、TiKV 合并运行用于开发。三种进程共享主机，预算须合计 SQL 内存、KV 缓存、WAL 及本地数据，无法验证整机故障切换。</li><li><strong>集群 / 多实例：</strong>官方生产参考：2 个 TiDB 各 16 核/48 GB 起，3 个 PD 各 8 核/16 GB 起，3 个 TiKV 各 16 核/64 GB 起。另配 SSD 和万兆网络。TiFlash 等可选角色另计。</li><li><strong>限制补充：</strong>跨节点事务的网络开销也会改变小事务的延迟表现。</li></ul><p>资料：<a href="https://docs.pingcap.com/tidb/stable/hardware-and-software-requirements/">官方资料</a> · <a href="https://docs.pingcap.com/tidb/stable/quick-start-with-tidb/">单机体验</a></p></td></tr>
+
 </tbody>
 <tbody>
 <tr id="entry-apache-couchdb">
-<th rowspan="2" scope="rowgroup">
+<th rowspan="1" scope="rowgroup">
          文档数据库
         </th>
 <td>
@@ -194,7 +188,6 @@
 <p>
           通过 HTTP 读写 JSON 文档，可在数据库之间增量复制并保留冲突版本。
          </p>
-
 </td>
 <td>
          离线分支机构要双向同步 JSON 文档。
@@ -203,11 +196,11 @@
          双向复制时，同一文档可能产生多个冲突版本；应用需要定义合并规则。
         </td>
 </tr>
-<tr id="res-apache-couchdb"><td colspan="4"><strong>部署与容量</strong><ul><li><strong>单机 / 单实例：</strong>单机运行 Erlang 服务。磁盘除文档外还需容纳视图索引、附件和压缩期间的新旧文件；按真实样本的文档库和视图库大小分别估算。</li><li><strong>集群 / 多实例：</strong>3.x 默认每个新数据库分为两个分片，每片三份拷贝。三副本要放在至少三台节点上；100 GB 单份文档数据对应约 300 GB 净拷贝，索引、压缩和故障恢复余量另计。</li></ul><p>资料：<a href="https://docs.couchdb.org/en/stable/cluster/theory.html">分片与副本</a> · <a href="https://docs.couchdb.org/en/stable/maintenance/compaction.html">压缩空间</a></p></td></tr>
+
 </tbody>
 <tbody>
 <tr id="entry-cassandra">
-<th rowspan="4" scope="rowgroup">
+<th rowspan="2" scope="rowgroup">
          宽列数据库
         </th>
 <td>
@@ -227,7 +220,6 @@
 <p>
           按分区键分布数据，用聚簇列组织同一分区内的记录。
          </p>
-
 </td>
 <td>
          高写入设备数据按分区和时间查询。
@@ -236,7 +228,7 @@
          查询方式受分区键与聚簇列约束。
         </td>
 </tr>
-<tr id="res-cassandra"><td colspan="4"><strong>部署与容量</strong><ul><li><strong>单机 / 单实例：</strong>官方给单个生产节点的最低参考为 2 核、8 GB RAM，常见生产档为 8 核或以上、32 GB 或以上。JVM 堆外还需要页缓存、commit log 与 SSTable 磁盘。</li><li><strong>集群 / 多实例：</strong>按副本因子计算全集群 SSTable 空间。例如逻辑数据 1 TB、RF=3 对应约 3 TB 未计压缩副本。每节点还要为 compaction、repair 和重建留盘与网络。</li><li><strong>限制补充：</strong>新增一种跨分区访问路径时，往往需要额外建表。</li></ul><p>资料：<a href="https://cassandra.apache.org/doc/latest/cassandra/managing/operating/hardware.html">官方资料</a></p></td></tr>
+
 <tr id="entry-apache-hbase">
 <td>
 <div>
@@ -255,7 +247,6 @@
 <p>
           基于 Hadoop 生态，按行键排序存储，支持按键随机读写及连续范围扫描。
          </p>
-
 </td>
 <td>
          已有 Hadoop，需要按行键随机读写和范围扫描。
@@ -264,11 +255,11 @@
          以递增时间戳作为行键前缀会把新写入持续推向少数 Region，形成写热点。
         </td>
 </tr>
-<tr id="res-apache-hbase"><td colspan="4"><strong>部署与容量</strong><ul><li><strong>单机 / 单实例：</strong>Standalone 可同机验证。RegionServer 的 MemStore 默认上限约为堆的 40%，BlockCache、其余 JVM 与系统缓存另留量，再计本地或 HDFS 上的 HFile、WAL 和压缩空间。</li><li><strong>集群 / 多实例：</strong>分开预算 Master、RegionServer、ZooKeeper 与 HDFS。RegionServer 按热点 Region 的读写峰值配置，DataNode 容量按底层复制策略与 compaction 临时盘计算。</li></ul><p>资料：<a href="https://hbase.apache.org/book.html">官方资料</a></p></td></tr>
+
 </tbody>
 <tbody>
 <tr id="entry-timescaledb">
-<th rowspan="6" scope="rowgroup">
+<th rowspan="3" scope="rowgroup">
          时序数据库
         </th>
 <td>
@@ -288,7 +279,6 @@
 <p>
           使用开源 hypertable 和 chunk 按时间分块，保留 PostgreSQL 的关系查询。
          </p>
-
 </td>
 <td>
          时序数据还要与 PostgreSQL 业务表关联。
@@ -297,7 +287,7 @@
          部署时选 Apache-only 构建并核对扩展实际许可模式。
         </td>
 </tr>
-<tr id="res-timescaledb"><td colspan="4"><strong>部署与容量</strong><ul><li><strong>单机 / 单实例：</strong>作为 PostgreSQL 扩展运行，无独立节点。内存需容纳活跃时间块的索引及并发查询工作区，磁盘按采样速率 × 每条实测字节 × 保留时长估算。</li><li><strong>集群 / 多实例：</strong>采用 PostgreSQL 物理复制做高可用时，每个备库复制完整数据和 WAL。读副本按历史聚合负载配 CPU，接管节点按写入峰值配 IOPS。</li><li><strong>限制补充：</strong>依赖连续聚合等额外功能的查询须逐项核对版本范围。</li></ul><p>资料：<a href="https://docs.timescale.com/self-hosted/latest/configuration/timescaledb-tune/">官方资料</a> · <a href="https://docs.tigerdata.com/self-hosted/latest/replication-and-ha/">自建高可用</a></p></td></tr>
+
 <tr id="entry-influxdb">
 <td>
 <div>
@@ -316,7 +306,6 @@
 <p>
           按时间戳、标签和字段组织测量数据。
          </p>
-
 </td>
 <td>
          单节点采集设备指标并按时间窗口查询。
@@ -325,7 +314,7 @@
          2.x 与 3.x 的引擎和查询语言不同，依赖 Flux 的旧查询不能直接搬到 3.x。
         </td>
 </tr>
-<tr id="res-influxdb"><td colspan="4"><strong>部署与容量</strong><ul><li><strong>单机 / 单实例：</strong>3 Core 为单节点。按每秒点数、实测编码后字节、留存期估存储，再叠加 WAL 与查询缓存。按最重查询的时间范围测内存。</li><li><strong>集群 / 多实例：</strong>Core 的原生拓扑是单节点。按工厂独立部署多个实例时，每个实例有自己的数据和查询入口；跨站汇总与恢复由应用和备份流程承担。</li></ul><p>资料：<a href="https://docs.influxdata.com/influxdb3/which-influxdb-3/">官方资料</a></p></td></tr>
+
 <tr id="entry-apache-iotdb">
 <td>
 <div>
@@ -344,7 +333,6 @@
 <p>
           围绕设备和测点组织时序数据，支持按设备和时间范围写入、查询与聚合。
          </p>
-
 </td>
 <td>
          大量工业设备测点需要专门模型和聚合。
@@ -353,11 +341,11 @@
          树模型与表模型的路径、查询方式不同。
         </td>
 </tr>
-<tr id="res-apache-iotdb"><td colspan="4"><strong>部署与容量</strong><ul><li><strong>单机 / 单实例：</strong>官方单机拓扑为 1 个 ConfigNode＋1 个 DataNode。内存分别计元数据、写入缓冲和查询，数据盘按测点数 × 采样率 × 编码后字节 × 保留时长估算。</li><li><strong>集群 / 多实例：</strong>ConfigNode 处理元数据，DataNode 承担读写。按 Region 分布和数据副本数估每台盘，再为乱序合并、WAL 和节点恢复留 I/O 余量。</li><li><strong>限制补充：</strong>建模时需先确定设备层级及主要访问模式。</li></ul><p>资料：<a href="https://iotdb.apache.org/UserGuide/latest-Table/Deployment-and-Maintenance/Deployment-form_apache.html">官方资料</a></p></td></tr>
+
 </tbody>
 <tbody>
 <tr id="entry-neo4j">
-<th rowspan="2" scope="rowgroup">
+<th rowspan="1" scope="rowgroup">
          图数据库
         </th>
 <td>
@@ -377,7 +365,6 @@
 <p>
           以节点和关系建模，用 Cypher 表达遍历与路径查询。
          </p>
-
 </td>
 <td>
          需要多跳关系、路径和图遍历。
@@ -386,11 +373,11 @@
          在高连接度节点上做无界多跳遍历，候选路径会急剧增加，查询需要限制深度或关系类型。
         </td>
 </tr>
-<tr id="res-neo4j"><td colspan="4"><strong>部署与容量</strong><ul><li><strong>单机 / 单实例：</strong>官方工作站档最低 2 GB RAM、10 GB 存储，推荐 16 GB RAM 或更多。自建服务器档最低 8 GB RAM。JVM 堆与图页缓存要分别配置。</li><li><strong>集群 / 多实例：</strong>社区版采用单实例部署，没有内置集群复制和自动故障转移。应为单机全部图数据、索引及事务日志配盘，并另留备份和恢复空间。</li></ul><p>资料：<a href="https://neo4j.com/docs/operations-manual/current/installation/requirements/">系统要求</a> · <a href="https://neo4j.com/docs/operations-manual/current/introduction/">社区版范围</a></p></td></tr>
+
 </tbody>
 <tbody>
 <tr id="entry-ceph-object-gateway">
-<th rowspan="2" scope="rowgroup">
+<th rowspan="1" scope="rowgroup">
          对象存储
         </th>
 <td>
@@ -410,7 +397,6 @@
 <p>
           为自建 Ceph 存储集群提供 S3 兼容对象接口。
          </p>
-
 </td>
 <td>
          自建存储集群需要提供 S3 兼容接口。
@@ -419,11 +405,11 @@
          S3 接口只覆盖相应的兼容功能。
         </td>
 </tr>
-<tr id="res-ceph-object-gateway"><td colspan="4"><strong>部署与容量</strong><ul><li><strong>单机 / 单实例：</strong>测试可把 RGW 和 Ceph 后端放在同机。网关按对象请求率、TLS 与带宽配资源。真实数据容量和副本写入成本计在 OSD。</li><li><strong>集群 / 多实例：</strong>可部署多个无状态网关，另配 MON/MGR 和 OSD。三副本池示例：100 TB 逻辑对象约需 300 TB 原始数据空间，另外预留元数据、恢复和空闲比例。</li><li><strong>限制补充：</strong>应用依赖的请求、签名及权限策略要在所用 Ceph 版本上验证。</li></ul><p>资料：<a href="https://docs.ceph.com/en/latest/start/hardware-recommendations/">官方资料</a></p></td></tr>
+
 </tbody>
 <tbody>
 <tr id="entry-hdfs">
-<th rowspan="2" scope="rowgroup">
+<th rowspan="1" scope="rowgroup">
          分布式文件系统
         </th>
 <td>
@@ -443,7 +429,6 @@
 <p>
           把大文件切成块分布到多个节点，通过副本或纠删码提供容错。
          </p>
-
 </td>
 <td>
          Hadoop 计算节点要并行读取大文件。
@@ -452,11 +437,11 @@
          大量小文件会占用 NameNode 元数据内存。
         </td>
 </tr>
-<tr id="res-hdfs"><td colspan="4"><strong>部署与容量</strong><ul><li><strong>单机 / 单实例：</strong>伪分布式可把 NameNode 和 DataNode 放同机。NameNode 内存随文件数和块数增长，DataNode 磁盘按实际文件大小及本机副本策略计。</li><li><strong>集群 / 多实例：</strong>按副本数或纠删码算全集群原始盘。使用三副本时，10 TB 文件对应约 30 TB 数据块，另留重复制空间。高可用 NameNode 和共享日志服务另外预算。</li><li><strong>限制补充：</strong>即使总数据量有限，文件数也可能成为瓶颈。</li></ul><p>资料：<a href="https://hadoop.apache.org/docs/stable/hadoop-project-dist/hadoop-hdfs/HdfsDesign.html">官方资料</a></p></td></tr>
+
 </tbody>
 <tbody>
 <tr id="entry-elasticsearch">
-<th rowspan="4" scope="rowgroup">
+<th rowspan="2" scope="rowgroup">
          全文搜索
         </th>
 <td>
@@ -476,7 +461,6 @@
 <p>
           为文本和结构化字段建索引，支持分词、相关性排序与聚合。
          </p>
-
 </td>
 <td>
          需要分词、相关性排序、筛选和聚合。
@@ -485,7 +469,7 @@
          默认发行包不等于开源源码；改字段类型常需重建索引。
         </td>
 </tr>
-<tr id="res-elasticsearch"><td colspan="4"><strong>部署与容量</strong><ul><li><strong>单机 / 单实例：</strong>单节点开发用本地持久盘。官方建议优先自动设 JVM 堆。手工设置通常不超过节点可用内存的 50%，同机多个节点合计，余量给堆外与页缓存。</li><li><strong>集群 / 多实例：</strong>可按分片和副本规划开源检索节点。1 个 replica 对应两份索引，还要为段合并和节点迁移留盘。构建物及依赖需与本行注明的开源范围一致。</li><li><strong>限制补充：</strong>收录范围为可选 AGPLv3 的源码和兼容依赖，默认发行包采用 ELv2。需按文件许可筛选构建内容；更改已有字段类型通常还要重建索引。</li></ul><p>资料：<a href="https://www.elastic.co/docs/reference/elasticsearch/jvm-settings">官方资料</a></p></td></tr>
+
 <tr id="entry-opensearch">
 <td>
 <div>
@@ -504,7 +488,6 @@
 <p>
           提供全文索引和聚合接口，可配合 OpenSearch Dashboards 探索数据。
          </p>
-
 </td>
 <td>
          已采用 OpenSearch 生态做搜索和聚合。
@@ -513,11 +496,11 @@
          动态映射若把任意用户字段都建成新字段，容易触及字段数量上限并增加集群元数据负担。
         </td>
 </tr>
-<tr id="res-opensearch"><td colspan="4"><strong>部署与容量</strong><ul><li><strong>单机 / 单实例：</strong>单节点可用 single-node 模式。JVM 堆通常以机器可用内存约一半起步，另一半供页缓存和系统。实测索引体积要包含分词、字段和聚合需求。</li><li><strong>集群 / 多实例：</strong>将集群管理、数据和查询负载分开。含 1 个复制分片时数据盘约为单份索引的两倍，再给段合并、节点迁移与低磁盘水位留空间。</li></ul><p>资料：<a href="https://docs.opensearch.org/latest/install-and-configure/install-opensearch/index/">官方资料</a></p></td></tr>
+
 </tbody>
 <tbody>
 <tr id="entry-pgvector">
-<th rowspan="10" scope="rowgroup">
+<th rowspan="5" scope="rowgroup">
          向量检索
         </th>
 <td>
@@ -537,7 +520,6 @@
 <p>
           为 PostgreSQL 增加向量类型和近似最近邻索引。
          </p>
-
 </td>
 <td>
          业务数据已在 PostgreSQL，希望同库检索向量。
@@ -546,7 +528,7 @@
          严格过滤可能降低近似检索的召回数。
         </td>
 </tr>
-<tr id="res-pgvector"><td colspan="4"><strong>部署与容量</strong><ul><li><strong>单机 / 单实例：</strong>PostgreSQL 进程内扩展。100 万条 768 维 float32 向量，仅数值约 3.07 GB。另加行存储、HNSW/IVFFlat 索引、建索引内存及 WAL。</li><li><strong>集群 / 多实例：</strong>沿用 PostgreSQL 高可用方案。每个物理副本都有完整表和向量索引，读副本按并发相似查询配 CPU/RAM。库自身不提供跨机分片服务。</li><li><strong>限制补充：</strong>近似索引结合严格过滤条件时，可能返回不足的结果。要调整搜索范围并复核召回率。</li></ul><p>资料：<a href="https://github.com/pgvector/pgvector">官方资料</a> · <a href="https://www.postgresql.org/docs/current/warm-standby.html">副本部署</a></p></td></tr>
+
 <tr id="entry-qdrant">
 <td>
 <div>
@@ -565,7 +547,6 @@
 <p>
           把向量相似度检索与结构化属性过滤结合。
          </p>
-
 </td>
 <td>
          向量检索必须同时按租户或标签过滤。
@@ -574,7 +555,7 @@
          过滤字段也要建索引，并占用内存和磁盘。
         </td>
 </tr>
-<tr id="res-qdrant"><td colspan="4"><strong>部署与容量</strong><ul><li><strong>单机 / 单实例：</strong>100 万个 768 维 float32 向量的净载荷约 3.07 GB。还要分别估 HNSW、payload 和优化临时盘。mmap 与量化会改变实际常驻内存。</li><li><strong>集群 / 多实例：</strong>将各 shard 的数据与索引按复制因子展开到节点。按最热租户和最严过滤查询测每台 CPU，另留段优化、迁移过程中的临时盘。</li><li><strong>限制补充：</strong>频繁使用的过滤字段需要合适的属性索引，索引也会消耗内存和磁盘。</li></ul><p>资料：<a href="https://qdrant.tech/documentation/capacity-planning/">官方资料</a></p></td></tr>
+
 <tr id="entry-milvus">
 <td>
 <div>
@@ -593,7 +574,6 @@
 <p>
           支持分布式部署，索引构建和在线查询可分别扩展。
          </p>
-
 </td>
 <td>
          大规模向量入库、建索引和在线查询要分别扩展。
@@ -605,7 +585,7 @@
          </a>
 </td>
 </tr>
-<tr id="res-milvus"><td colspan="4"><strong>部署与容量</strong><ul><li><strong>单机 / 单实例：</strong>3.0.x 独立版安装要求 8 GB RAM，官方推荐 16 GB、至少 4 核 CPU。macOS Docker VM 至少分配 8 GB。磁盘和向量索引依数据量另算。</li><li><strong>集群 / 多实例：</strong>3.0.x 分布式档官方要求列 32 GB RAM，CPU 推荐 8 核以上。该安装表未细分各角色。生产分别核算查询工作集、索引构建峰值、写入节点、元数据与对象存储。</li><li><strong>限制补充：</strong>写入可见性随一致性级别而变。写完立即检索的业务需选择合适级别，并计入等待时间。</li></ul><p>资料：<a href="https://milvus.io/docs/prerequisite-docker.md">官方资料</a></p></td></tr>
+
 <tr id="entry-weaviate">
 <td>
 <div>
@@ -624,7 +604,6 @@
 <p>
           支持向量检索与 BM25 关键词检索，并能融合两类结果。
          </p>
-
 </td>
 <td>
          需要融合语义向量和 BM25 关键词检索。
@@ -633,7 +612,7 @@
          混合检索的关键词和向量得分依赖融合策略。
         </td>
 </tr>
-<tr id="res-weaviate"><td colspan="4"><strong>部署与容量</strong><ul><li><strong>单机 / 单实例：</strong>对 float32 向量先以数量 × 维度 × 4 字节估原始载荷，再加 HNSW 图、对象、倒排索引和运行时内存。量化或磁盘索引另按配置估算。</li><li><strong>集群 / 多实例：</strong>每分片独立维护索引。按 shard 工作集和副本数分配 RAM/盘，滚动重启及重建需预留 CPU 和 I/O，向量化模型的机器另算。</li><li><strong>限制补充：</strong>换语种或文档类型后需用真实查询重新验证排序。</li></ul><p>资料：<a href="https://docs.weaviate.io/weaviate/concepts/resources">官方资料</a></p></td></tr>
+
 <tr id="entry-faiss">
 <td>
 <div>
@@ -652,7 +631,6 @@
 <p>
           作为库嵌入进程，提供多种稠密向量索引，部分索引支持 GPU。
          </p>
-
 </td>
 <td>
          离线批处理需要嵌入式向量索引。
@@ -661,6 +639,6 @@
          索引只解决向量检索，权限过滤、元数据、在线更新协调和故障恢复由应用负责。
         </td>
 </tr>
-<tr id="res-faiss"><td colspan="4"><strong>部署与容量</strong><ul><li><strong>单机 / 单实例：</strong>嵌入 Python/C++ 进程。IndexFlat 每个向量约占 4 × 维度字节，100 万个 768 维向量约 3.07 GB。ID、训练及检索临时区按索引类型另算。</li><li><strong>集群 / 多实例：</strong>没有内置多机服务。应用可按库分片并合并 top-k，或把索引复制到多个推理进程/GPU。复制 3 份就需 3 份索引内存，另计每卡临时显存与跨机合并开销。</li></ul><p>资料：<a href="https://github.com/facebookresearch/faiss/wiki/Faiss-indexes">官方资料</a></p></td></tr>
+
 </tbody>
 </table>

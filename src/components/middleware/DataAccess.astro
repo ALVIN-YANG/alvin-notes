@@ -1,5 +1,4 @@
 <table>
-
 <thead>
 <tr>
 <th scope="col">
@@ -18,7 +17,7 @@
 </thead>
 <tbody>
 <tr id="entry-caffeine">
-<th rowspan="2" scope="rowgroup">
+<th rowspan="1" scope="rowgroup">
          进程内缓存
         </th>
 <td>
@@ -38,7 +37,6 @@
 <p>
           Java 进程内缓存，支持容量淘汰、按时间过期和异步加载。
          </p>
-
 </td>
 <td>
          Java 进程内缓存热点数据，各实例可独立更新。
@@ -47,11 +45,11 @@
          各实例独立，更新不会自动同步。
         </td>
 </tr>
-<tr id="res-caffeine"><td colspan="4"><strong>部署与容量</strong><ul><li><strong>单机 / 单实例：</strong>依附 Java 进程，无单独服务器。热条目数 × 单条实测堆占用，再加索引与过期结构。若实测每条 2 KiB，10 万条约 195 MiB，另给 JVM 和业务留量。</li><li><strong>集群 / 多实例：</strong>缓存随应用副本独立存在。6 个副本各缓存同一批 10 万条时，仅上述条目约占全群 1.14 GiB。每个 JVM 仍要容纳完整本地工作集。</li><li><strong>限制补充：</strong>每个实例各存一份，更新不会自动广播。业务要求写后立即全局可见时，还需共享状态或失效机制。</li></ul><p>资料：<a href="https://github.com/ben-manes/caffeine/wiki/Eviction">官方资料</a></p></td></tr>
+
 </tbody>
 <tbody>
 <tr id="entry-redis">
-<th rowspan="6" scope="rowgroup">
+<th rowspan="3" scope="rowgroup">
          共享缓存
         </th>
 <td>
@@ -71,7 +69,6 @@
 <p>
           按 AGPLv3 选项部署 Redis 8 及以上版本，提供字符串、哈希、有序集合等结构。
          </p>
-
 </td>
 <td>
          跨实例共享热点数据、排行或计数。
@@ -80,7 +77,7 @@
          可淘汰的数据不能作为唯一可靠存储。
         </td>
 </tr>
-<tr id="res-redis"><td colspan="4"><strong>部署与容量</strong><ul><li><strong>单机 / 单实例：</strong>以真实样本测每键占用，按键数、过期与碎片估 RAM。maxmemory 外还需系统、复制及 AOF 缓冲。快照或重写期间需预留写时复制内存。</li><li><strong>集群 / 多实例：</strong>按分片数据量和每分片副本数估 RAM 与磁盘。1 主 1 副本时同一份数据常驻两处。重同步和迁槽还会增加网络与临时内存。</li><li><strong>限制补充：</strong>启用淘汰策略时，内存紧张可提前移除键。会话或业务状态若无法重建，应与可淘汰缓存分开。</li></ul><p>资料：<a href="https://redis.io/docs/latest/develop/reference/eviction/">官方资料</a> · <a href="https://redis.io/docs/latest/operate/oss_and_stack/management/persistence/">持久化开销</a></p></td></tr>
+
 <tr id="entry-memcached">
 <td>
 <div>
@@ -99,7 +96,6 @@
 <p>
           在内存中按键存取值，支持过期与淘汰。
          </p>
-
 </td>
 <td>
          只需简单键值缓存，数据丢失可重建。
@@ -108,7 +104,7 @@
          键可能因淘汰或重启消失。
         </td>
 </tr>
-<tr id="res-memcached"><td colspan="4"><strong>部署与容量</strong><ul><li><strong>单机 / 单实例：</strong>设置每实例对象缓存上限，并额外预留连接、线程及 slab 开销。例：实际缓存项平均占 1 KiB，100 万条约需 0.95 GiB 对象空间。</li><li><strong>集群 / 多实例：</strong>通常由客户端分片，每台承担部分 key。3 台均分时理论每台约承担三分之一数据。坏一台会触发冷回源，源库也要能承受流量。</li><li><strong>限制补充：</strong>源库必须能重建数据，并承受缓存失效时的回源。</li></ul><p>资料：<a href="https://docs.memcached.org/serverguide/configuring/">官方资料</a></p></td></tr>
+
 <tr id="entry-valkey">
 <td>
 <div>
@@ -127,7 +123,6 @@
 <p>
           从 Redis OSS 7.2 分支发展，支持相应客户端协议和常见数据结构。
          </p>
-
 </td>
 <td>
          要复用 Redis 7.2 客户端并采用 BSD 许可分支。
@@ -136,11 +131,11 @@
          从 Redis 迁移时要核对源版本、模块和持久化文件兼容性，尤其是使用分支之后新增的功能时。
         </td>
 </tr>
-<tr id="res-valkey"><td colspan="4"><strong>部署与容量</strong><ul><li><strong>单机 / 单实例：</strong>按实测 key 大小与数量定 maxmemory，主机还需容纳分配器碎片、客户端缓冲及持久化时的临时内存。</li><li><strong>集群 / 多实例：</strong>按分片工作集及复制份数配 RAM。某分片实测占 8 GiB，主从各保存一份时至少占 16 GiB，全群另计缓冲、碎片、重同步内存与网络。</li></ul><p>资料：<a href="https://valkey.io/topics/memory-optimization/">官方资料</a></p></td></tr>
+
 </tbody>
 <tbody>
 <tr id="entry-shardingsphere-proxy">
-<th rowspan="6" scope="rowgroup">
+<th rowspan="3" scope="rowgroup">
          SQL 代理与分片
         </th>
 <td>
@@ -160,7 +155,6 @@
 <p>
           接收 SQL，按配置的分片规则路由到后端库表。
          </p>
-
 </td>
 <td>
          已分库分表，要用代理屏蔽分片路由。
@@ -169,7 +163,7 @@
          查询缺少分片键时可能被路由到多个分片，结果合并会放大扫描和网络开销。
         </td>
 </tr>
-<tr id="res-shardingsphere-proxy"><td colspan="4"><strong>部署与容量</strong><ul><li><strong>单机 / 单实例：</strong>独立 Java 代理。JVM 预算包含解析、连接和归并。算例：并发 20 个查询若各需额外 50 MiB 归并内存，堆需另留约 1 GiB。数据盘属于底层库。</li><li><strong>集群 / 多实例：</strong>多个代理可横向扩。所有代理到各分片的连接池上限要相加。注册中心及各数据分片和备库分别配机器。</li></ul><p>资料：<a href="https://shardingsphere.apache.org/document/current/en/overview/">官方资料</a></p></td></tr>
+
 <tr id="entry-vitess">
 <td>
 <div>
@@ -188,7 +182,6 @@
 <p>
           通过 VTGate 路由 MySQL 查询，并管理分片拓扑与重分片。
          </p>
-
 </td>
 <td>
          MySQL 需要在线分片和拓扑管理。
@@ -197,7 +190,7 @@
          分片键决定数据归属。
         </td>
 </tr>
-<tr id="res-vitess"><td colspan="4"><strong>部署与容量</strong><ul><li><strong>单机 / 单实例：</strong>开发可同机运行 VTGate、VTTablet、MySQL 和拓扑服务。磁盘以 MySQL 数据、binlog 和备份为主，查询路由与数据库分别预留内存。</li><li><strong>集群 / 多实例：</strong>每分片独立配 MySQL。例：4 个分片、每片 1 主 2 副本，就是 12 个数据库实例。数据盘按每片热度和三份拷贝计算，重分片迁移与 VTGate 的计算资源另留。</li><li><strong>限制补充：</strong>跨分片连接或事务比单分片访问需要更多路由与协调。</li></ul><p>资料：<a href="https://vitess.io/docs/overview/scalability-philosophy/">官方资料</a></p></td></tr>
+
 <tr id="entry-proxysql">
 <td>
 <div>
@@ -216,7 +209,6 @@
 <p>
           按规则和后端主机组路由 MySQL 流量。
          </p>
-
 </td>
 <td>
          MySQL 需要读写分离和规则路由。
@@ -225,11 +217,11 @@
          读写分离会暴露副本延迟。
         </td>
 </tr>
-<tr id="res-proxysql"><td colspan="4"><strong>部署与容量</strong><ul><li><strong>单机 / 单实例：</strong>独立代理。RAM 按客户端会话、后端连接、查询缓存与规则估算。同时测连接复用后通往 MySQL 的真实连接数和代理 CPU。</li><li><strong>集群 / 多实例：</strong>多个代理各持有连接池。4 个代理若都允许同一后端 100 个连接，数据库需预算最多 400 条来自代理的连接。故障时还要承受重连认证的 CPU 峰值。</li><li><strong>限制补充：</strong>刚写入就必须读到的数据，应确保后续读取走合适的节点。</li></ul><p>资料：<a href="https://proxysql.com/documentation/multiplexing/">官方资料</a></p></td></tr>
+
 </tbody>
 <tbody>
 <tr id="entry-hikaricp">
-<th rowspan="6" scope="rowgroup">
+<th rowspan="3" scope="rowgroup">
          数据库连接池
         </th>
 <td>
@@ -249,7 +241,6 @@
 <p>
           嵌入 JVM，复用应用内的 JDBC 连接。
          </p>
-
 </td>
 <td>
          Java 应用需要轻量 JDBC 连接池。
@@ -258,7 +249,7 @@
          连接上限按应用实例设置。
         </td>
 </tr>
-<tr id="res-hikaricp"><td colspan="4"><strong>部署与容量</strong><ul><li><strong>单机 / 单实例：</strong>随 JVM 启动，无独立硬件。应用堆只承担池对象和连接驱动。数据库为每条活跃连接提供内存及执行资源。单池上限取数据库可接受的并发。</li><li><strong>集群 / 多实例：</strong>无独立 HikariCP 集群。若 12 个应用副本各开 20 个连接，数据库就要为最多 240 个连接留量，还需另留管理及其他应用的连接。</li><li><strong>限制补充：</strong>副本数乘以单池上限，可能超过数据库允许的连接总数。</li></ul><p>资料：<a href="https://github.com/brettwooldridge/HikariCP/wiki/About-Pool-Sizing">官方资料</a></p></td></tr>
+
 <tr id="entry-pgbouncer">
 <td>
 <div>
@@ -277,7 +268,6 @@
 <p>
           独立运行，在许多客户端和 PostgreSQL 后端连接间做池化。
          </p>
-
 </td>
 <td>
          PostgreSQL 短连接或应用副本过多。
@@ -289,7 +279,7 @@
          </a>
 </td>
 </tr>
-<tr id="res-pgbouncer"><td colspan="4"><strong>部署与容量</strong><ul><li><strong>单机 / 单实例：</strong>独立轻量进程。按客户端与服务器连接数配内存、文件描述符。数据库/用户组合会形成多个池，逐池相加计算 PostgreSQL 后端连接上限。</li><li><strong>集群 / 多实例：</strong>多实例按池合计后端连接。例：3 个实例各有 2 个活跃的库/用户池，每池上限 20，常规池合计可达 120 个后端连接，reserve pool 与管理连接另算。</li></ul><p>资料：<a href="https://www.pgbouncer.org/config.html">官方资料</a></p></td></tr>
+
 <tr id="entry-阿里巴巴-druid">
 <td>
 <div>
@@ -308,7 +298,6 @@
 <p>
           Java JDBC 连接池，提供 SQL 统计、慢查询监控和过滤器。
          </p>
-
 </td>
 <td>
          Java 连接池还需要 SQL 统计和监控。
@@ -317,11 +306,11 @@
          连接池等待时间会占用业务线程。
         </td>
 </tr>
-<tr id="res-阿里巴巴-druid"><td colspan="4"><strong>部署与容量</strong><ul><li><strong>单机 / 单实例：</strong>Java 进程内 JDBC 连接池。按 maxActive、SQL 统计项数量和过滤器估 JVM 增量。监控采样、复杂 SQL 解析会消耗应用 CPU。</li><li><strong>集群 / 多实例：</strong>跟随应用实例扩展，无独立数据库代理。例：8 个实例每池最多 30 条连接，数据库要校验 240 条业务连接的内存与并发承载力。</li><li><strong>限制补充：</strong>下游数据库已饱和时，扩大池容量可能加重争用。</li></ul><p>资料：<a href="https://github.com/alibaba/druid">官方资料</a></p></td></tr>
+
 </tbody>
 <tbody>
 <tr id="entry-apache-seata">
-<th rowspan="4" scope="rowgroup">
+<th rowspan="2" scope="rowgroup">
          分布式事务
         </th>
 <td>
@@ -341,7 +330,6 @@
 <p>
           提供 AT、TCC、Saga 和 XA 等事务模式。
          </p>
-
 </td>
 <td>
          跨服务事务需要 AT、TCC、Saga 或 XA。
@@ -350,7 +338,7 @@
          AT 模式依赖数据源代理、回滚日志及受支持的 SQL。
         </td>
 </tr>
-<tr id="res-apache-seata"><td colspan="4"><strong>部署与容量</strong><ul><li><strong>单机 / 单实例：</strong>测试可运行一个 TC 协调服务。预算 TC 的 JVM、事务日志，以及 RM/TM 在应用中的增量。AT 模式还占用业务库的 undo_log 空间。</li><li><strong>集群 / 多实例：</strong>多个 TC 配共享或复制状态存储。算例：每秒 100 笔全局事务、每笔 3 个分支，每秒产生约 300 个分支，按实测分支状态和日志字节估存储及写 IOPS。</li><li><strong>限制补充：</strong>TCC 模式则需业务实现确认与取消。</li></ul><p>资料：<a href="https://seata.apache.org/docs/overview/what-is-seata/">官方资料</a> · <a href="https://seata.apache.org/docs/ops/deploy-guide-beginner/">协调器部署</a></p></td></tr>
+
 <tr id="entry-narayana">
 <td>
 <div>
@@ -369,7 +357,6 @@
 <p>
           为 Java 应用提供 JTA 事务管理，可协调支持 XA 的资源。
          </p>
-
 </td>
 <td>
          企业 Java 需要 JTA/XA 全局事务。
@@ -378,6 +365,6 @@
          使用 XA 时，参与资源必须支持相应协议，还需为宕机后未完成的事务保留恢复日志。
         </td>
 </tr>
-<tr id="res-narayana"><td colspan="4"><strong>部署与容量</strong><ul><li><strong>单机 / 单实例：</strong>嵌入应用 JVM。若每秒启动 100 笔 XA 事务、平均历时 0.2 秒，平均同时有 20 笔。按其参与资源数估堆、连接与事务日志，再测同步写盘延迟。</li><li><strong>集群 / 多实例：</strong>各应用实例独立持有协调器，需区分节点标识并安排恢复进程访问事务日志。XA 参与库也要为未完成事务、日志及连接保留资源。</li></ul><p>资料：<a href="https://www.narayana.io/docs/project/index.html">官方资料</a></p></td></tr>
+
 </tbody>
 </table>
