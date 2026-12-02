@@ -130,6 +130,7 @@ export default defineConfig({
         Sidebar: './src/components/Sidebar.astro',
         Hero: './src/components/Hero.astro',
         PageTitle: './src/components/PageTitle.astro',
+        PageSidebar: './src/components/PageSidebar.astro',
         ThemeSelect: './src/components/ThemeToggle.astro',
       },
       sidebar: [

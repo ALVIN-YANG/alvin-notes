@@ -1,0 +1,8 @@
+---
+import DefaultPageSidebar from '@astrojs/starlight/components/PageSidebar.astro';
+import MobileTableOfContents from '@astrojs/starlight/components/MobileTableOfContents.astro';
+
+const isMiddleware = Astro.locals.starlightRoute.slug === 'middleware';
+---
+
+{isMiddleware ? <MobileTableOfContents /> : <DefaultPageSidebar />}

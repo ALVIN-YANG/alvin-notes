@@ -4,9 +4,7 @@
 <th scope="col">
          类型
         </th>
-<th scope="col">
-         组件与定位
-        </th>
+<th scope="col">组件</th><th scope="col">运行形态</th><th scope="col">核心特点</th>
 <th scope="col">
          适合场景
         </th>
@@ -25,19 +23,11 @@
 <a href="https://nginx.org/en/docs/beginners_guide.html">
            NGINX Open Source
           </a>
-<small>
-<a aria-label="NGINX 许可证" href="https://github.com/nginx/nginx/blob/master/LICENSE">
-            BSD-2-Clause
-           </a>
-</small>
+
 </div>
-<p>
-          独立代理服务
-         </p>
-<p>
-          可直接提供静态文件，并按域名或路径反向代理 HTTP 请求。
-         </p>
-</td>
+
+
+</td><td>独立代理服务</td><td>可直接提供静态文件，并按域名或路径反向代理 HTTP 请求。</td>
 <td>
          统一提供静态资源、反向代理和基础负载均衡。
         </td>
@@ -48,26 +38,17 @@
          </a>
 </td>
 </tr>
-
 <tr id="entry-haproxy">
 <td>
 <div>
 <a href="https://www.haproxy.org/">
            HAProxy
           </a>
-<small>
-<a aria-label="HAProxy 许可证" href="https://github.com/haproxy/haproxy/blob/master/LICENSE">
-            GPL-2.0（核心）
-           </a>
-</small>
+
 </div>
-<p>
-          独立代理服务
-         </p>
-<p>
-          支持 TCP 和 HTTP 负载均衡，可根据健康检查摘除后端。
-         </p>
-</td>
+
+
+</td><td>独立代理服务</td><td>支持 TCP 和 HTTP 负载均衡，可根据健康检查摘除后端。</td>
 <td>
          TCP/HTTP 服务需要健康检查和精细负载均衡。
         </td>
@@ -75,26 +56,17 @@
          只检查 TCP 端口可能把故障应用判为健康，业务就绪需由应用层检查确认。
         </td>
 </tr>
-
 <tr id="entry-caddy">
 <td>
 <div>
 <a href="https://caddyserver.com/docs/automatic-https">
            Caddy
           </a>
-<small>
-<a aria-label="Caddy 许可证" href="https://github.com/caddyserver/caddy/blob/master/LICENSE">
-            Apache-2.0
-           </a>
-</small>
+
 </div>
-<p>
-          独立代理服务
-         </p>
-<p>
-          符合验证条件的域名可自动申请和续签 HTTPS 证书。
-         </p>
-</td>
+
+
+</td><td>独立代理服务</td><td>符合验证条件的域名可自动申请和续签 HTTPS 证书。</td>
 <td>
          少量网站需要 HTTPS，且希望自动管理证书。
         </td>
@@ -102,26 +74,17 @@
          内网域名需另配 DNS 验证或内部证书。
         </td>
 </tr>
-
 <tr id="entry-envoy">
 <td>
 <div>
 <a href="https://www.envoyproxy.io/docs/envoy/latest/intro/what_is_envoy">
            Envoy
           </a>
-<small>
-<a aria-label="Envoy 许可证" href="https://github.com/envoyproxy/envoy/blob/main/LICENSE">
-            Apache-2.0
-           </a>
-</small>
+
 </div>
-<p>
-          独立代理或随服务部署
-         </p>
-<p>
-          支持四层和七层代理，可通过 xDS 接收控制面动态下发的配置。
-         </p>
-</td>
+
+
+</td><td>独立代理或随服务部署</td><td>支持四层和七层代理，可通过 xDS 接收控制面动态下发的配置。</td>
 <td>
          多语言服务需要动态下发路由和流量策略。
         </td>
@@ -129,26 +92,17 @@
          用 xDS 批量下发路由时，控制面还要处理版本、依赖顺序和代理拒收配置。
         </td>
 </tr>
-
 <tr id="entry-traefik-proxy">
 <td>
 <div>
 <a href="https://doc.traefik.io/traefik/">
            Traefik Proxy
           </a>
-<small>
-<a aria-label="Traefik Proxy 许可证" href="https://github.com/traefik/traefik/blob/master/LICENSE.md">
-            MIT
-           </a>
-</small>
+
 </div>
-<p>
-          独立入口服务或集群控制器
-         </p>
-<p>
-          监听 Docker、Kubernetes 等运行环境的配置变化，动态建立路由。
-         </p>
-</td>
+
+
+</td><td>独立入口服务或集群控制器</td><td>监听 Docker、Kubernetes 等运行环境的配置变化，动态建立路由。</td>
 <td>
          容器频繁变更，入口路由要自动更新。
         </td>
@@ -156,7 +110,6 @@
          启用自动发现后，容器标签和集群资源能改变公开路由，需要限制哪些服务可以暴露。
         </td>
 </tr>
-
 </tbody>
 <tbody>
 <tr id="entry-apisix">
@@ -168,19 +121,11 @@
 <a href="https://apisix.apache.org/docs/apisix/getting-started/README/">
            APISIX
           </a>
-<small>
-<a aria-label="APISIX 许可证" href="https://github.com/apache/apisix/blob/master/LICENSE">
-            Apache-2.0
-           </a>
-</small>
+
 </div>
-<p>
-          独立网关，可组集群
-         </p>
-<p>
-          通过动态路由与插件执行鉴权、限流等入口策略。
-         </p>
-</td>
+
+
+</td><td>独立网关，可组集群</td><td>通过动态路由与插件执行鉴权、限流等入口策略。</td>
 <td>
          开放 API 需要动态路由、认证和限流插件。
         </td>
@@ -191,26 +136,17 @@
          </a>
 </td>
 </tr>
-
 <tr id="entry-kong-gateway">
 <td>
 <div>
 <a href="https://github.com/Kong/kong">
            Kong Gateway OSS
           </a>
-<small>
-<a aria-label="Kong Gateway 许可证" href="https://github.com/Kong/kong/blob/master/LICENSE">
-            Apache-2.0
-           </a>
-</small>
+
 </div>
-<p>
-          独立网关，可使用 PostgreSQL 或声明式配置
-         </p>
-<p>
-          按服务、路由和消费者管理 API，可用插件挂载认证和配额策略。
-         </p>
-</td>
+
+
+</td><td>独立网关，可使用 PostgreSQL 或声明式配置</td><td>按服务、路由和消费者管理 API，可用插件挂载认证和配额策略。</td>
 <td>
          按合作方管理 API 凭据、配额和插件。
         </td>
@@ -218,26 +154,17 @@
          按 OSS 分支的插件清单核对鉴权和配额策略；多实例需要共享限流计数时，还要核对插件支持的存储方式。
         </td>
 </tr>
-
 <tr id="entry-spring-cloud-gateway">
 <td>
 <div>
 <a href="https://docs.spring.io/spring-cloud-gateway/reference/">
            Spring Cloud Gateway
           </a>
-<small>
-<a aria-label="Spring Cloud Gateway 许可证" href="https://github.com/spring-cloud/spring-cloud-gateway/blob/main/LICENSE">
-            Apache-2.0
-           </a>
-</small>
+
 </div>
-<p>
-          Spring Boot 网关应用
-         </p>
-<p>
-          用路由条件和过滤器处理请求，可在 Spring 应用中编写自定义入口逻辑。
-         </p>
-</td>
+
+
+</td><td>Spring Boot 网关应用</td><td>用路由条件和过滤器处理请求，可在 Spring 应用中编写自定义入口逻辑。</td>
 <td>
          Spring 团队要用代码实现网关路由和过滤。
         </td>
@@ -245,7 +172,6 @@
          使用 WebFlux 版本时，阻塞式过滤器会占住事件循环，拖慢其他请求。
         </td>
 </tr>
-
 </tbody>
 <tbody>
 <tr id="entry-grpc">
@@ -257,19 +183,11 @@
 <a href="https://grpc.io/docs/what-is-grpc/core-concepts/">
            gRPC
           </a>
-<small>
-<a aria-label="gRPC 许可证" href="https://github.com/grpc/grpc/blob/master/LICENSE">
-            Apache-2.0
-           </a>
-</small>
+
 </div>
-<p>
-          客户端及服务端库
-         </p>
-<p>
-          通过接口定义生成客户端和服务端代码，支持单次和流式调用。
-         </p>
-</td>
+
+
+</td><td>客户端及服务端库</td><td>通过接口定义生成客户端和服务端代码，支持单次和流式调用。</td>
 <td>
          跨语言服务需要强类型接口或流式调用。
         </td>
@@ -280,26 +198,17 @@
          </a>
 </td>
 </tr>
-
 <tr id="entry-dubbo">
 <td>
 <div>
 <a href="https://dubbo.apache.org/en/overview/what/overview/">
            Dubbo
           </a>
-<small>
-<a aria-label="Dubbo 许可证" href="https://github.com/apache/dubbo/blob/3.3/LICENSE">
-            Apache-2.0
-           </a>
-</small>
+
 </div>
-<p>
-          应用内 RPC 框架
-         </p>
-<p>
-          将 RPC、服务注册发现和调用治理整合进框架。
-         </p>
-</td>
+
+
+</td><td>应用内 RPC 框架</td><td>将 RPC、服务注册发现和调用治理整合进框架。</td>
 <td>
          Java 微服务需要 RPC 与服务治理一体化。
         </td>
@@ -310,26 +219,17 @@
          </a>
 </td>
 </tr>
-
 <tr id="entry-apache-thrift">
 <td>
 <div>
 <a href="https://thrift.apache.org/">
            Apache Thrift
           </a>
-<small>
-<a aria-label="Apache Thrift 许可证" href="https://github.com/apache/thrift/blob/master/LICENSE">
-            Apache-2.0
-           </a>
-</small>
+
 </div>
-<p>
-          代码生成器＋多语言运行库
-         </p>
-<p>
-          用接口描述语言定义类型和服务，再生成多种语言的客户端与服务端代码。
-         </p>
-</td>
+
+
+</td><td>代码生成器＋多语言运行库</td><td>用接口描述语言定义类型和服务，再生成多种语言的客户端与服务端代码。</td>
 <td>
          存量系统使用 Thrift，需要多语言代码生成。
         </td>
@@ -337,7 +237,6 @@
          客户端与服务端要保持字段编号和类型兼容，复用已删除字段的编号可能误读旧消息。
         </td>
 </tr>
-
 </tbody>
 <tbody>
 <tr id="entry-kubernetes-service">
@@ -349,19 +248,11 @@
 <a href="https://kubernetes.io/docs/concepts/services-networking/service/">
            Kubernetes Service
           </a>
-<small>
-<a aria-label="Kubernetes Service 许可证" href="https://github.com/kubernetes/kubernetes/blob/master/LICENSE">
-            Apache-2.0
-           </a>
-</small>
+
 </div>
-<p>
-          Kubernetes 内置服务资源
-         </p>
-<p>
-          给一组后端 Pod 提供稳定的服务地址和 DNS 名称。
-         </p>
-</td>
+
+
+</td><td>Kubernetes 内置服务资源</td><td>给一组后端 Pod 提供稳定的服务地址和 DNS 名称。</td>
 <td>
          Pod 地址变化，但调用方需要稳定名称。
         </td>
@@ -369,26 +260,17 @@
          连接通常按连接级别分配。
         </td>
 </tr>
-
 <tr id="entry-eureka">
 <td>
 <div>
 <a href="https://docs.spring.io/spring-cloud-netflix/reference/spring-cloud-netflix.html">
            Eureka
           </a>
-<small>
-<a aria-label="Eureka 许可证" href="https://github.com/Netflix/eureka/blob/master/LICENSE">
-            Apache-2.0
-           </a>
-</small>
+
 </div>
-<p>
-          注册中心＋客户端库
-         </p>
-<p>
-          服务向注册中心登记，客户端获取实例列表并在本地选择目标。
-         </p>
-</td>
+
+
+</td><td>注册中心＋客户端库</td><td>服务向注册中心登记，客户端获取实例列表并在本地选择目标。</td>
 <td>
          存量 Spring Cloud Netflix 使用客户端发现。
         </td>
@@ -396,7 +278,6 @@
          客户端缓存注册信息，摘除故障实例并非瞬时完成。
         </td>
 </tr>
-
 </tbody>
 <tbody>
 <tr id="entry-nacos">
@@ -408,19 +289,11 @@
 <a href="https://nacos.io/en/docs/latest/overview/">
            Nacos
           </a>
-<small>
-<a aria-label="Nacos 许可证" href="https://github.com/alibaba/nacos/blob/develop/LICENSE">
-            Apache-2.0
-           </a>
-</small>
+
 </div>
-<p>
-          独立服务，可组集群
-         </p>
-<p>
-          按命名空间和配置项发布配置，客户端可监听变化，也可使用其服务注册能力。
-         </p>
-</td>
+
+
+</td><td>独立服务，可组集群</td><td>按命名空间和配置项发布配置，客户端可监听变化，也可使用其服务注册能力。</td>
 <td>
          需要配置中心和服务注册发现。
         </td>
@@ -428,26 +301,17 @@
          配置通知到达不代表所有实例同时生效。
         </td>
 </tr>
-
 <tr id="entry-apollo">
 <td>
 <div>
 <a href="https://github.com/apolloconfig/apollo">
            Apollo
           </a>
-<small>
-<a aria-label="Apollo 许可证" href="https://github.com/apolloconfig/apollo/blob/master/LICENSE">
-            Apache-2.0
-           </a>
-</small>
+
 </div>
-<p>
-          配置服务＋应用客户端
-         </p>
-<p>
-          按应用、集群和命名空间管理配置，支持发布历史与回滚。
-         </p>
-</td>
+
+
+</td><td>配置服务＋应用客户端</td><td>按应用、集群和命名空间管理配置，支持发布历史与回滚。</td>
 <td>
          配置需要审计、发布历史和回滚。
         </td>
@@ -455,26 +319,17 @@
          配置发布后，应用仍要正确处理热更新。
         </td>
 </tr>
-
 <tr id="entry-spring-cloud-config">
 <td>
 <div>
 <a href="https://docs.spring.io/spring-cloud-config/reference/">
            Spring Cloud Config
           </a>
-<small>
-<a aria-label="Spring Cloud Config 许可证" href="https://github.com/spring-cloud/spring-cloud-config/blob/main/LICENSE.txt">
-            Apache-2.0
-           </a>
-</small>
+
 </div>
-<p>
-          配置服务器＋配置仓库＋客户端
-         </p>
-<p>
-          配置服务器按应用和环境提供外部配置，常用 Git 作为版本化后端。
-         </p>
-</td>
+
+
+</td><td>配置服务器＋配置仓库＋客户端</td><td>配置服务器按应用和环境提供外部配置，常用 Git 作为版本化后端。</td>
 <td>
          Spring 配置要用 Git 审查和版本管理。
         </td>
@@ -482,7 +337,6 @@
          仓库提交并不会自动改写所有运行中的对象。
         </td>
 </tr>
-
 </tbody>
 <tbody>
 <tr id="entry-etcd">
@@ -494,19 +348,11 @@
 <a href="https://etcd.io/docs/v3.6/learning/api/">
            etcd
           </a>
-<small>
-<a aria-label="etcd 许可证" href="https://github.com/etcd-io/etcd/blob/main/LICENSE">
-            Apache-2.0
-           </a>
-</small>
+
 </div>
-<p>
-          独立一致性集群
-         </p>
-<p>
-          提供一致性键值存储、租约和变更监听。
-         </p>
-</td>
+
+
+</td><td>独立一致性集群</td><td>提供一致性键值存储、租约和变更监听。</td>
 <td>
          控制器需要一致性 KV、租约和选主。
         </td>
@@ -514,26 +360,17 @@
          写入要得到多数成员确认。
         </td>
 </tr>
-
 <tr id="entry-zookeeper">
 <td>
 <div>
 <a href="https://zookeeper.apache.org/doc/current/recipes.html">
            ZooKeeper
           </a>
-<small>
-<a aria-label="ZooKeeper 许可证" href="https://github.com/apache/zookeeper/blob/master/LICENSE.txt">
-            Apache-2.0
-           </a>
-</small>
+
 </div>
-<p>
-          独立协调集群
-         </p>
-<p>
-          使用层级节点、临时节点和监听机制协调分布式进程。
-         </p>
-</td>
+
+
+</td><td>独立协调集群</td><td>使用层级节点、临时节点和监听机制协调分布式进程。</td>
 <td>
          存量系统依赖临时节点、Watch 和选主。
         </td>
@@ -541,7 +378,6 @@
          临时节点依靠会话判定下线。
         </td>
 </tr>
-
 </tbody>
 <tbody>
 <tr id="entry-resilience4j">
@@ -553,19 +389,11 @@
 <a href="https://resilience4j.readme.io/docs/getting-started">
            Resilience4j
           </a>
-<small>
-<a aria-label="Resilience4j 许可证" href="https://github.com/resilience4j/resilience4j/blob/master/LICENSE.txt">
-            Apache-2.0
-           </a>
-</small>
+
 </div>
-<p>
-          嵌入 JVM
-         </p>
-<p>
-          Java 库，可在调用端组合熔断、并发隔离和限流。
-         </p>
-</td>
+
+
+</td><td>嵌入 JVM</td><td>Java 库，可在调用端组合熔断、并发隔离和限流。</td>
 <td>
          Java 调用端需要轻量熔断、隔离和限流。
         </td>
@@ -573,26 +401,17 @@
          熔断和限流状态通常属于单个应用实例。
         </td>
 </tr>
-
 <tr id="entry-sentinel">
 <td>
 <div>
 <a href="https://github.com/alibaba/Sentinel">
            Sentinel
           </a>
-<small>
-<a aria-label="Sentinel 许可证" href="https://github.com/alibaba/Sentinel/blob/1.8/LICENSE">
-            Apache-2.0
-           </a>
-</small>
+
 </div>
-<p>
-          应用内客户端，可配控制台
-         </p>
-<p>
-          按资源和规则控制流量，支持热点参数限流与熔断。
-         </p>
-</td>
+
+
+</td><td>应用内客户端，可配控制台</td><td>按资源和规则控制流量，支持热点参数限流与熔断。</td>
 <td>
          需要热点参数限流和集中流控规则。
         </td>
@@ -600,7 +419,6 @@
          单机规则按实例生效。
         </td>
 </tr>
-
 </tbody>
 <tbody>
 <tr id="entry-istio">
@@ -612,19 +430,11 @@
 <a href="https://istio.io/latest/docs/concepts/traffic-management/">
            Istio
           </a>
-<small>
-<a aria-label="Istio 许可证" href="https://github.com/istio/istio/blob/master/LICENSE">
-            Apache-2.0
-           </a>
-</small>
+
 </div>
-<p>
-          集群控制面＋数据面代理
-         </p>
-<p>
-          统一配置服务间安全和流量策略，支持按权重路由。
-         </p>
-</td>
+
+
+</td><td>集群控制面＋数据面代理</td><td>统一配置服务间安全和流量策略，支持按权重路由。</td>
 <td>
          多服务需要统一 mTLS、灰度和流量治理。
         </td>
@@ -632,26 +442,17 @@
          网格加入证书、策略和代理版本等依赖，发布或升级时要验证跨版本服务仍能通信。
         </td>
 </tr>
-
 <tr id="entry-linkerd">
 <td>
 <div>
 <a href="https://linkerd.io/2/overview/">
            Linkerd
           </a>
-<small>
-<a aria-label="Linkerd 许可证" href="https://github.com/linkerd/linkerd2/blob/main/LICENSE">
-            Apache-2.0
-           </a>
-</small>
+
 </div>
-<p>
-          Kubernetes 控制面＋代理
-         </p>
-<p>
-          给服务间调用提供身份、双向 TLS 和请求指标。
-         </p>
-</td>
+
+
+</td><td>Kubernetes 控制面＋代理</td><td>给服务间调用提供身份、双向 TLS 和请求指标。</td>
 <td>
          希望较轻地为 Kubernetes 服务加入 mTLS 和指标。
         </td>
@@ -659,6 +460,5 @@
          自动双向 TLS 依赖被纳入网格的端点及有效身份。
         </td>
 </tr>
-
 </tbody>
 </table>

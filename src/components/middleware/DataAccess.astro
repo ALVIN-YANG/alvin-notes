@@ -4,9 +4,7 @@
 <th scope="col">
          类型
         </th>
-<th scope="col">
-         组件与定位
-        </th>
+<th scope="col">组件</th><th scope="col">运行形态</th><th scope="col">核心特点</th>
 <th scope="col">
          适合场景
         </th>
@@ -25,19 +23,11 @@
 <a href="https://github.com/ben-manes/caffeine">
            Caffeine
           </a>
-<small>
-<a aria-label="Caffeine 许可证" href="https://github.com/ben-manes/caffeine/blob/master/LICENSE">
-            Apache-2.0
-           </a>
-</small>
+
 </div>
-<p>
-          嵌入 Java 进程
-         </p>
-<p>
-          Java 进程内缓存，支持容量淘汰、按时间过期和异步加载。
-         </p>
-</td>
+
+
+</td><td>嵌入 Java 进程</td><td>Java 进程内缓存，支持容量淘汰、按时间过期和异步加载。</td>
 <td>
          Java 进程内缓存热点数据，各实例可独立更新。
         </td>
@@ -45,7 +35,6 @@
          各实例独立，更新不会自动同步。
         </td>
 </tr>
-
 </tbody>
 <tbody>
 <tr id="entry-redis">
@@ -57,19 +46,11 @@
 <a href="https://redis.io/docs/latest/develop/data-types/">
            Redis Open Source 8+
           </a>
-<small>
-<a aria-label="Redis 许可证" href="https://redis.io/legal/licenses/">
-            AGPL-3.0（可选）
-           </a>
-</small>
+
 </div>
-<p>
-          独立服务，可组集群
-         </p>
-<p>
-          按 AGPLv3 选项部署 Redis 8 及以上版本，提供字符串、哈希、有序集合等结构。
-         </p>
-</td>
+
+
+</td><td>独立服务，可组集群</td><td>按 AGPLv3 选项部署 Redis 8 及以上版本，提供字符串、哈希、有序集合等结构。</td>
 <td>
          跨实例共享热点数据、排行或计数。
         </td>
@@ -77,26 +58,17 @@
          可淘汰的数据不能作为唯一可靠存储。
         </td>
 </tr>
-
 <tr id="entry-memcached">
 <td>
 <div>
 <a href="https://memcached.org/about">
            Memcached
           </a>
-<small>
-<a aria-label="Memcached 许可证" href="https://github.com/memcached/memcached/blob/master/LICENSE">
-            BSD-3-Clause
-           </a>
-</small>
+
 </div>
-<p>
-          独立缓存服务
-         </p>
-<p>
-          在内存中按键存取值，支持过期与淘汰。
-         </p>
-</td>
+
+
+</td><td>独立缓存服务</td><td>在内存中按键存取值，支持过期与淘汰。</td>
 <td>
          只需简单键值缓存，数据丢失可重建。
         </td>
@@ -104,26 +76,17 @@
          键可能因淘汰或重启消失。
         </td>
 </tr>
-
 <tr id="entry-valkey">
 <td>
 <div>
 <a href="https://valkey.io/topics/migration/">
            Valkey
           </a>
-<small>
-<a aria-label="Valkey 许可证" href="https://github.com/valkey-io/valkey/blob/unstable/COPYING">
-            BSD-3-Clause
-           </a>
-</small>
+
 </div>
-<p>
-          独立服务，可组集群
-         </p>
-<p>
-          从 Redis OSS 7.2 分支发展，支持相应客户端协议和常见数据结构。
-         </p>
-</td>
+
+
+</td><td>独立服务，可组集群</td><td>从 Redis OSS 7.2 分支发展，支持相应客户端协议和常见数据结构。</td>
 <td>
          要复用 Redis 7.2 客户端并采用 BSD 许可分支。
         </td>
@@ -131,7 +94,6 @@
          从 Redis 迁移时要核对源版本、模块和持久化文件兼容性，尤其是使用分支之后新增的功能时。
         </td>
 </tr>
-
 </tbody>
 <tbody>
 <tr id="entry-shardingsphere-proxy">
@@ -143,19 +105,11 @@
 <a href="https://shardingsphere.apache.org/document/current/en/overview/">
            ShardingSphere-Proxy
           </a>
-<small>
-<a aria-label="ShardingSphere-Proxy 许可证" href="https://github.com/apache/shardingsphere/blob/master/LICENSE">
-            Apache-2.0
-           </a>
-</small>
+
 </div>
-<p>
-          独立数据库代理
-         </p>
-<p>
-          接收 SQL，按配置的分片规则路由到后端库表。
-         </p>
-</td>
+
+
+</td><td>独立数据库代理</td><td>接收 SQL，按配置的分片规则路由到后端库表。</td>
 <td>
          已分库分表，要用代理屏蔽分片路由。
         </td>
@@ -163,26 +117,17 @@
          查询缺少分片键时可能被路由到多个分片，结果合并会放大扫描和网络开销。
         </td>
 </tr>
-
 <tr id="entry-vitess">
 <td>
 <div>
 <a href="https://vitess.io/docs/overview/whatisvitess/">
            Vitess
           </a>
-<small>
-<a aria-label="Vitess 许可证" href="https://github.com/vitessio/vitess/blob/main/LICENSE">
-            Apache-2.0
-           </a>
-</small>
+
 </div>
-<p>
-          MySQL 分片服务集群
-         </p>
-<p>
-          通过 VTGate 路由 MySQL 查询，并管理分片拓扑与重分片。
-         </p>
-</td>
+
+
+</td><td>MySQL 分片服务集群</td><td>通过 VTGate 路由 MySQL 查询，并管理分片拓扑与重分片。</td>
 <td>
          MySQL 需要在线分片和拓扑管理。
         </td>
@@ -190,26 +135,17 @@
          分片键决定数据归属。
         </td>
 </tr>
-
 <tr id="entry-proxysql">
 <td>
 <div>
 <a href="https://proxysql.com/documentation/">
            ProxySQL
           </a>
-<small>
-<a aria-label="ProxySQL 许可证" href="https://github.com/sysown/proxysql/blob/v3.0/LICENSE">
-            GPL-3.0
-           </a>
-</small>
+
 </div>
-<p>
-          独立 SQL 代理
-         </p>
-<p>
-          按规则和后端主机组路由 MySQL 流量。
-         </p>
-</td>
+
+
+</td><td>独立 SQL 代理</td><td>按规则和后端主机组路由 MySQL 流量。</td>
 <td>
          MySQL 需要读写分离和规则路由。
         </td>
@@ -217,7 +153,6 @@
          读写分离会暴露副本延迟。
         </td>
 </tr>
-
 </tbody>
 <tbody>
 <tr id="entry-hikaricp">
@@ -229,19 +164,11 @@
 <a href="https://github.com/brettwooldridge/HikariCP">
            HikariCP
           </a>
-<small>
-<a aria-label="HikariCP 许可证" href="https://github.com/brettwooldridge/HikariCP/blob/dev/LICENSE">
-            Apache-2.0
-           </a>
-</small>
+
 </div>
-<p>
-          嵌入 JVM
-         </p>
-<p>
-          嵌入 JVM，复用应用内的 JDBC 连接。
-         </p>
-</td>
+
+
+</td><td>嵌入 JVM</td><td>嵌入 JVM，复用应用内的 JDBC 连接。</td>
 <td>
          Java 应用需要轻量 JDBC 连接池。
         </td>
@@ -249,26 +176,17 @@
          连接上限按应用实例设置。
         </td>
 </tr>
-
 <tr id="entry-pgbouncer">
 <td>
 <div>
 <a href="https://www.pgbouncer.org/features.html">
            PgBouncer
           </a>
-<small>
-<a aria-label="PgBouncer 许可证" href="https://github.com/pgbouncer/pgbouncer/blob/master/COPYRIGHT">
-            ISC
-           </a>
-</small>
+
 </div>
-<p>
-          独立 PostgreSQL 连接代理
-         </p>
-<p>
-          独立运行，在许多客户端和 PostgreSQL 后端连接间做池化。
-         </p>
-</td>
+
+
+</td><td>独立 PostgreSQL 连接代理</td><td>独立运行，在许多客户端和 PostgreSQL 后端连接间做池化。</td>
 <td>
          PostgreSQL 短连接或应用副本过多。
         </td>
@@ -279,26 +197,17 @@
          </a>
 </td>
 </tr>
-
 <tr id="entry-阿里巴巴-druid">
 <td>
 <div>
 <a href="https://github.com/alibaba/druid">
            阿里巴巴 Druid
           </a>
-<small>
-<a aria-label="阿里巴巴 Druid 许可证" href="https://github.com/alibaba/druid/blob/master/license.txt">
-            Apache-2.0
-           </a>
-</small>
+
 </div>
-<p>
-          嵌入 JVM
-         </p>
-<p>
-          Java JDBC 连接池，提供 SQL 统计、慢查询监控和过滤器。
-         </p>
-</td>
+
+
+</td><td>嵌入 JVM</td><td>Java JDBC 连接池，提供 SQL 统计、慢查询监控和过滤器。</td>
 <td>
          Java 连接池还需要 SQL 统计和监控。
         </td>
@@ -306,7 +215,6 @@
          连接池等待时间会占用业务线程。
         </td>
 </tr>
-
 </tbody>
 <tbody>
 <tr id="entry-apache-seata">
@@ -318,19 +226,11 @@
 <a href="https://seata.apache.org/docs/overview/what-is-seata/">
            Apache Seata
           </a>
-<small>
-<a aria-label="Apache Seata 许可证" href="https://github.com/apache/incubator-seata/blob/2.x/LICENSE">
-            Apache-2.0
-           </a>
-</small>
+
 </div>
-<p>
-          事务协调服务＋应用客户端
-         </p>
-<p>
-          提供 AT、TCC、Saga 和 XA 等事务模式。
-         </p>
-</td>
+
+
+</td><td>事务协调服务＋应用客户端</td><td>提供 AT、TCC、Saga 和 XA 等事务模式。</td>
 <td>
          跨服务事务需要 AT、TCC、Saga 或 XA。
         </td>
@@ -338,26 +238,17 @@
          AT 模式依赖数据源代理、回滚日志及受支持的 SQL。
         </td>
 </tr>
-
 <tr id="entry-narayana">
 <td>
 <div>
 <a href="https://www.narayana.io/">
            Narayana
           </a>
-<small>
-<a aria-label="Narayana 许可证" href="https://github.com/jbosstm/narayana/blob/main/LICENSE">
-            Apache-2.0
-           </a>
-</small>
+
 </div>
-<p>
-          嵌入 Java 应用或应用服务器
-         </p>
-<p>
-          为 Java 应用提供 JTA 事务管理，可协调支持 XA 的资源。
-         </p>
-</td>
+
+
+</td><td>嵌入 Java 应用或应用服务器</td><td>为 Java 应用提供 JTA 事务管理，可协调支持 XA 的资源。</td>
 <td>
          企业 Java 需要 JTA/XA 全局事务。
         </td>
@@ -365,6 +256,5 @@
          使用 XA 时，参与资源必须支持相应协议，还需为宕机后未完成的事务保留恢复日志。
         </td>
 </tr>
-
 </tbody>
 </table>
