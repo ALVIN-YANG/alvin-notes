@@ -10,7 +10,7 @@ const navGroups = [
     label: 'AI 工程',
     links: [
       { label: 'AI Agent', href: '/agent-knowledge/', match: '/agent-knowledge/' },
-      { label: 'AI Infra', href: '/ai-infra-knowledge/', match: '/ai-infra' },
+      { label: '基础设施', href: '/ai-infra-knowledge/', match: '/ai-infra' },
       { label: 'AI 工程问答', href: '/interview/', match: '/interview/' },
       { label: '中文 AI 角色评测集', href: roleEvalPath, match: roleEvalPath },
     ],
@@ -27,7 +27,7 @@ const navGroups = [
     label: '工程基础',
     links: [
       { label: '系统设计', href: '/system-design/', match: '/system-design/' },
-      { label: '编程与算法', href: '/programming/', match: '/programming/' },
+      { label: '中间件', href: '/middleware/', match: '/middleware/' },
       { label: '网络', href: '/network/ai-agent-communication-protocols/', match: '/network/' },
       { label: '安全', href: '/security/1-zero-day-vulnerability-primer/', match: '/security/' },
       { label: '运维', href: '/ops/k8s/kubernetes-practical-starter-guide/', match: '/ops/' },
@@ -55,10 +55,8 @@ const currentPath = Astro.url.pathname;
 function isActive(match: string): boolean {
   if (currentPath === roleEvalPath) return match === roleEvalPath;
   if (match === '/') return currentPath === '/';
-  if (match === '/programming/') {
-    return currentPath.startsWith('/programming/') || currentPath.startsWith('/algorithm-knowledge/')
-      || currentPath.startsWith('/algorithms/')
-      || currentPath.startsWith('/java/');
+  if (match === '/middleware/') {
+    return currentPath.startsWith('/middleware/') || currentPath.startsWith('/java/03-middleware/');
   }
   if (match === '/system-design/') {
     return currentPath.startsWith('/system-design/') || currentPath.startsWith('/architecture/') || currentPath.startsWith('/phoenix/');

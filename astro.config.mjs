@@ -186,20 +186,15 @@ export default defineConfig({
             { label: 'Gemini 协议排障', link: '/claw/openclaw/6-gemini-thought-signature/' },
           ],
         },
-        { label: '编程与算法', items: [
-          { label: '编程与算法概览', link: '/programming/' },
-          { label: 'Java', collapsed: true, autogenerate: { directory: 'java' } },
-          { label: '模板与高频题', link: '/algorithm-knowledge/' },
-          { label: '配套章节', autogenerate: { directory: 'algorithm-knowledge/chapters' } },
-        ] },
         {
           label: '中间件',
           items: [
             { label: '中间件选型总览', link: '/middleware/' },
+            { label: '中间件实践', collapsed: true, autogenerate: { directory: 'java/03-middleware' } },
           ],
         },
         {
-          label: 'AI Infra',
+          label: '基础设施',
           items: [
             { label: 'AI Infra 学习地图', link: '/ai-infra-knowledge/' },
             { label: '学习与实践', autogenerate: { directory: 'ai-infra' } },
