@@ -3,27 +3,33 @@ import MobileMenuFooter from 'virtual:starlight/components/MobileMenuFooter';
 import SidebarPersister from '@astrojs/starlight/components/SidebarPersister.astro';
 import SidebarSublist from '@astrojs/starlight/components/SidebarSublist.astro';
 import SystemDesignSearch from './SystemDesignSearch.astro';
+import ArticlePanel from './ArticlePanel.astro';
+import { hasArticleLayout, indexedArticleGroup } from '../lib/article-layout';
 
-const { sidebar } = Astro.locals.starlightRoute;
+const route = Astro.locals.starlightRoute;
+const readingPage = hasArticleLayout(route);
+type SidebarEntry = typeof route.sidebar[number];
+type Group = Extract<SidebarEntry, { type: 'group' }>;
+type Link = Extract<SidebarEntry, { type: 'link' }>;
 
 function extractDate(href: string): string {
   const match = href.match(/(\d{4}-\d{2}-\d{2})/);
   return match ? match[1] : '0000-00-00';
 }
 
-function sortByDateDesc(a: any, b: any): number {
+function sortByDateDesc(a: Link, b: Link): number {
   return extractDate(b.href).localeCompare(extractDate(a.href));
 }
 
-function splitAiNews(group: any): any {
-  const links = group.entries.filter((e: any) => e.type === 'link');
+function splitAiNews(group: Group): Group {
+  const links = group.entries.filter((e): e is Link => e.type === 'link');
   const weekly = links
-    .filter((e: any) => e.href.includes('-weekly'))
+    .filter((e) => e.href.includes('-weekly'))
     .sort(sortByDateDesc);
   const other = links
-    .filter((e: any) => !e.href.includes('-weekly'));
+    .filter((e) => !e.href.includes('-weekly'));
 
-  const entries: any[] = [];
+  const entries: SidebarEntry[] = [];
   if (other.length) entries.push(...other);
   if (weekly.length) {
     entries.push({
@@ -37,26 +43,27 @@ function splitAiNews(group: any): any {
   return { ...group, entries };
 }
 
-function containsCurrentPage(entry: any): boolean {
+function containsCurrentPage(entry: SidebarEntry): boolean {
   if (entry.type === 'link') return entry.isCurrent;
   return entry.entries.some(containsCurrentPage);
 }
 
-const currentGroup = sidebar.find(
-  (entry) => entry.type === 'group' && containsCurrentPage(entry),
-);
+const currentGroup = route.sidebar.find(
+  (entry): entry is Group => entry.type === 'group' && containsCurrentPage(entry),
+) ?? (readingPage ? await indexedArticleGroup(route) : undefined);
 
-const filteredSidebar = currentGroup
-  ? [currentGroup.label === 'AI News' ? splitAiNews(currentGroup) : currentGroup]
-  : [];
+const group = currentGroup?.label === 'AI News'
+  ? splitAiNews(currentGroup) : currentGroup;
+const panel = readingPage ? group : undefined;
+const Wrapper = panel ? ArticlePanel : Fragment;
+const sublist = panel?.entries ?? (group ? [group] : []);
 ---
 
-{Astro.url.pathname.startsWith('/system-design/') && <SystemDesignSearch />}
-{Astro.url.pathname.startsWith('/phoenix/') && <SystemDesignSearch indexUrl="/phoenix-search.json" label="搜索凤凰架构" />}
-
-<SidebarPersister>
-  <SidebarSublist sublist={filteredSidebar} />
-</SidebarPersister>
+<Wrapper side="nav" label={group?.label ?? ''}>
+  {Astro.url.pathname.startsWith('/system-design/') && <SystemDesignSearch />}
+  {Astro.url.pathname.startsWith('/phoenix/') && <SystemDesignSearch indexUrl="/phoenix-search.json" label="搜索凤凰架构" />}
+  <SidebarPersister><SidebarSublist sublist={sublist} nested={Boolean(panel)} /></SidebarPersister>
+</Wrapper>
 
 <div class="md:sl-hidden">
   <MobileMenuFooter />

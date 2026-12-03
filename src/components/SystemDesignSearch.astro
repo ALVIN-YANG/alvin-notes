@@ -30,14 +30,18 @@ const { indexUrl = "/system-design-search.json", label = "搜索系统设计文�
         if (!response.ok) throw new Error('Search index unavailable');
         return response.json();
       }).catch(error => { index = undefined; throw error; });
-      const show = () => { dialog.showModal(); input.focus(); };
+      const show = () => {
+        // The header and keyboard shortcut also open search while its navigation panel is closed.
+        if (dialog.parentElement !== document.body) document.body.append(dialog);
+        dialog.showModal();
+        input.focus();
+      };
       open.addEventListener('click', show);
       const headerTrigger = document.querySelector<HTMLButtonElement>('[data-primer-search-trigger]');
       headerTrigger?.addEventListener('click', show);
       open.disabled = false;
       if (headerTrigger) headerTrigger.disabled = false;
       dialog.addEventListener('click', event => { if (event.target === dialog) dialog.close(); });
-      dialog.addEventListener('close', () => open.focus());
       dialog.addEventListener('keydown', event => {
         if (event.key === 'Escape') { event.preventDefault(); event.stopPropagation(); dialog.close(); }
       });

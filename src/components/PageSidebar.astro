@@ -1,8 +1,18 @@
 ---
 import DefaultPageSidebar from '@astrojs/starlight/components/PageSidebar.astro';
 import MobileTableOfContents from '@astrojs/starlight/components/MobileTableOfContents.astro';
+import TableOfContents from '@astrojs/starlight/components/TableOfContents.astro';
+import ArticlePanel from './ArticlePanel.astro';
+import { hasArticleLayout } from '../lib/article-layout';
 
-const isMiddleware = Astro.locals.starlightRoute.slug === 'middleware';
+const route = Astro.locals.starlightRoute;
 ---
 
-{isMiddleware ? <MobileTableOfContents /> : <DefaultPageSidebar />}
+{hasArticleLayout(route) && route.toc ? (
+  <>
+    <div class="lg:sl-hidden"><MobileTableOfContents /></div>
+    <div class="right-sidebar-panel sl-hidden lg:sl-block">
+      <ArticlePanel side="outline" label="本页大纲"><TableOfContents /></ArticlePanel>
+    </div>
+  </>
+) : <DefaultPageSidebar />}

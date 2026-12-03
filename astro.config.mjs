@@ -100,7 +100,7 @@ export default defineConfig({
       },
       tableOfContents: {
         minHeadingLevel: 2,
-        maxHeadingLevel: 2,
+        maxHeadingLevel: 3,
       },
       head: [
         {

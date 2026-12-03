@@ -1,0 +1,36 @@
+---
+interface Props {
+  side: 'nav' | 'outline';
+  label: string;
+}
+const { side, label } = Astro.props;
+---
+
+<details class:list={['article-panel', `article-panel-${side}`]} open={side === 'outline'}>
+  <summary>
+    <span class="article-panel-label">{label}</span>
+    <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round">
+      <path d="m6 6 6 6-6 6m7-12 6 6-6 6" />
+    </svg>
+  </summary>
+  <div class="article-panel-body"><slot /></div>
+</details>
+
+<script>
+  const nav = document.querySelector<HTMLDetailsElement>('.article-panel-nav');
+  if (nav) {
+    // The mobile menu already controls visibility. Show its tree on first open.
+    const desktop = matchMedia('(min-width: 50rem)');
+    const syncNav = () => { nav.open = !desktop.matches; };
+    syncNav();
+    desktop.addEventListener('change', syncNav);
+  }
+  for (const panel of document.querySelectorAll<HTMLDetailsElement>('.article-panel')) {
+    panel.addEventListener('keydown', (event) => {
+      if (event.key !== 'Escape' || !panel.open || event.defaultPrevented) return;
+      if (panel === nav && !matchMedia('(min-width: 50rem)').matches) return;
+      panel.open = false;
+      panel.querySelector('summary')?.focus();
+    });
+  }
+</script>
