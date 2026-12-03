@@ -1,0 +1,56 @@
+---
+title: "常见开源中间件分类速查"
+description: "按场景比较 113 个开源组件的定位、适用场景与主要限制。"
+date: 2026-12-02
+lastUpdated: 2026-12-02
+verifiedAgainst: "各组件官方文档，2026-12-02"
+sidebar:
+  label: 中间件选型总览
+---
+
+import Messaging from '../../../components/middleware/Messaging.astro';
+import Scheduling from '../../../components/middleware/Scheduling.astro';
+import Traffic from '../../../components/middleware/Traffic.astro';
+import DataAccess from '../../../components/middleware/DataAccess.astro';
+import DataCompute from '../../../components/middleware/DataCompute.astro';
+import StorageSearch from '../../../components/middleware/StorageSearch.astro';
+import Identity from '../../../components/middleware/Identity.astro';
+import Observability from '../../../components/middleware/Observability.astro';
+
+## 消息与设备通信
+
+<Messaging />
+
+## 任务调度与工作流
+
+<Scheduling />
+
+## 流量入口与服务治理
+
+<Traffic />
+
+## 缓存与数据库访问
+
+<DataAccess />
+
+## 数据集成与计算
+
+<DataCompute />
+
+## 数据存储与检索
+
+<StorageSearch />
+
+## 身份与密钥
+
+<Identity />
+
+## 可观测性
+
+<Observability />
+
+## 参考资料
+
+资料复核于 2026 年 12 月 2 日：[Kafka 用户案例](https://kafka.apache.org/powered-by/) · [CNCF 调查](https://www.cncf.io/reports/) · [Stack Overflow 开发者调查](https://survey.stackoverflow.co/2025/technology/)
+
+公开应用案例：[Pinot 在 LinkedIn 的应用](https://www.linkedin.com/blog/engineering/open-source/pinot-joins-apache-incubator) · [Druid 用户案例](https://druid.apache.org/druid-powered/) · [Trino 用户](https://trino.io/users.html) · [HDFS 在 Uber 的部署](https://www.uber.com/us/en/blog/optimizing-hdfs-with-datanode-local-cache/) · [Pulsar 案例](https://pulsar.apache.org/case-studies/) · [VictoriaMetrics 案例](https://victoriametrics.com/case-studies/)

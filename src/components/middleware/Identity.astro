@@ -1,0 +1,80 @@
+<table>
+<thead>
+<tr>
+<th scope="col">
+         类型
+        </th>
+<th scope="col">组件</th><th scope="col">运行形态</th><th scope="col">核心特点</th>
+<th scope="col">
+         适合场景
+        </th>
+<th scope="col">
+         主要限制
+        </th>
+</tr>
+</thead>
+<tbody>
+<tr id="entry-keycloak">
+<th rowspan="2" scope="rowgroup">
+         统一身份与单点登录
+        </th>
+<td>
+<div>
+<a href="https://www.keycloak.org/">
+           Keycloak
+          </a>
+
+</div>
+
+
+</td><td>身份服务＋数据库，也可组集群</td><td>作为 OIDC、SAML 身份提供方，统一管理登录和令牌签发。</td>
+<td>
+         多个系统要统一 OIDC/SAML 登录。
+        </td>
+<td>
+         应用若只在本地校验已签发的访问令牌，用户登出后令牌仍可能有效到过期。
+        </td>
+</tr>
+<tr id="entry-authentik">
+<td>
+<div>
+<a href="https://docs.goauthentik.io/add-secure-apps/providers/proxy/">
+           authentik（开源核心）
+          </a>
+
+</div>
+
+
+</td><td>身份服务，可配代理组件</td><td>可通过代理提供方在入口完成认证，为旧应用补上登录。</td>
+<td>
+         旧应用需要通过认证代理接入统一登录。
+        </td>
+<td>
+         以代理保护旧应用时，后端须限制绕过代理的直接访问，否则入口认证可能被绕开。
+        </td>
+</tr>
+</tbody>
+<tbody>
+<tr id="entry-openbao">
+<th rowspan="1" scope="rowgroup">
+         密钥与凭据管理
+        </th>
+<td>
+<div>
+<a href="https://openbao.org/docs/secrets/databases/">
+           OpenBao
+          </a>
+
+</div>
+
+
+</td><td>独立密钥服务，可组高可用集群</td><td>密钥引擎可按角色签发数据库凭据，使用租约管理续期和撤销。</td>
+<td>
+         需要短期数据库凭据、租约和撤销。
+        </td>
+<td>
+         应用需要能续租或重新领取凭据。
+        </td>
+</tr>
+</tbody>
+</table>

@@ -1,0 +1,173 @@
+<table>
+<thead>
+<tr>
+<th scope="col">
+         类型
+        </th>
+<th scope="col">组件</th><th scope="col">运行形态</th><th scope="col">核心特点</th>
+<th scope="col">
+         适合场景
+        </th>
+<th scope="col">
+         主要限制
+        </th>
+</tr>
+</thead>
+<tbody>
+<tr id="entry-kafka">
+<th rowspan="6" scope="rowgroup">
+         消息队列
+        </th>
+<td>
+<div>
+<a href="https://kafka.apache.org/intro/">
+           Kafka
+          </a>
+
+</div>
+
+
+</td><td>独立服务集群</td><td>消息按分区追加保存。消费组独立记录进度，可在保留期内回放。</td>
+<td>
+         同一事件要供多个系统消费，还需要回放重算。
+        </td>
+<td>
+         仅分区内有序；超过保留期未消费的数据会缺失。
+        </td>
+</tr>
+<tr id="entry-rabbitmq">
+<td>
+<div>
+<a href="https://www.rabbitmq.com/docs/exchanges">
+           RabbitMQ
+          </a>
+
+</div>
+
+
+</td><td>独立服务，可组集群</td><td>交换机按规则把消息路由到队列，消费者处理后确认。</td>
+<td>
+         转码、通知等任务需要灵活路由和失败重投。
+        </td>
+<td>
+         可能重复投递；消费端必须幂等。
+         <a aria-label="RabbitMQ 限制的官方说明" href="https://www.rabbitmq.com/docs/reliability">
+          ↗
+         </a>
+</td>
+</tr>
+<tr id="entry-rocketmq">
+<td>
+<div>
+<a href="https://rocketmq.apache.org/docs/featureBehavior/04transactionmessage/">
+           RocketMQ
+          </a>
+
+</div>
+
+
+</td><td>独立服务集群</td><td>支持定时消息和事务消息，生产者可响应本地事务状态回查。</td>
+<td>
+         需要延迟消息或事务消息。
+        </td>
+<td>
+         生产者要支持事务回查；消费端仍须去重。
+        </td>
+</tr>
+<tr id="entry-pulsar">
+<td>
+<div>
+<a href="https://pulsar.apache.org/docs/4.0.x/concepts-architecture-overview/">
+           Pulsar
+          </a>
+
+</div>
+
+
+</td><td>分布式服务</td><td>支持持久订阅、多租户，Broker 与持久化存储可分别扩容。</td>
+<td>
+         多租户共享消息平台，计算与存储要独立扩容。
+        </td>
+<td>
+         组件多，小团队自建和升级成本高。
+        </td>
+</tr>
+<tr id="entry-nats-jetstream">
+<td>
+<div>
+<a href="https://docs.nats.io/nats-concepts/jetstream">
+           NATS JetStream
+          </a>
+
+</div>
+
+
+</td><td>NATS 服务内启用，可组集群</td><td>给 NATS 主题增加持久化、消费确认和回放。</td>
+<td>
+         已使用 NATS，又需要持久化和离线补读。
+        </td>
+<td>
+         离线超过保留窗口仍会缺数据。
+        </td>
+</tr>
+<tr id="entry-apache-activemq-classic">
+<td>
+<div>
+<a href="https://activemq.apache.org/components/classic/">
+           Apache ActiveMQ Classic
+          </a>
+
+</div>
+
+
+</td><td>独立 Broker，也可嵌入 JVM</td><td>提供 JMS 消息队列和主题，支持多种消息协议。</td>
+<td>
+         存量 Java 系统依赖 JMS 或多协议接入。
+        </td>
+<td>
+         跨协议时，JMS 语义要逐项核对。
+        </td>
+</tr>
+</tbody>
+<tbody>
+<tr id="entry-eclipse-mosquitto">
+<th rowspan="2" scope="rowgroup">
+         MQTT 消息代理
+        </th>
+<td>
+<div>
+<a href="https://mosquitto.org/">
+           Eclipse Mosquitto
+          </a>
+
+</div>
+
+
+</td><td>独立服务，可部署在网关</td><td>轻量 MQTT Broker，可部署在网关上，接收和转发本地发布订阅消息。</td>
+<td>
+         现场设备通过局域网进行轻量 MQTT 通信。
+        </td>
+<td>
+         桥接不会迁移客户端会话。
+        </td>
+</tr>
+<tr id="entry-hivemq">
+<td>
+<div>
+<a href="https://github.com/hivemq/hivemq-community-edition">
+           HiveMQ Community Edition
+          </a>
+
+</div>
+
+
+</td><td>独立 Java Broker，单节点</td><td>实现 MQTT 3.x 和 MQTT 5，可通过 Java 扩展处理认证和消息事件。</td>
+<td>
+         单站 MQTT 接入，并需要 Java 扩展认证。
+        </td>
+<td>
+         社区版仅单节点，故障时连接会中断。
+        </td>
+</tr>
+</tbody>
+</table>

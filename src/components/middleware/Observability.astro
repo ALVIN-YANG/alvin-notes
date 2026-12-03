@@ -1,0 +1,312 @@
+<table>
+<thead>
+<tr>
+<th scope="col">
+         类型
+        </th>
+<th scope="col">组件</th><th scope="col">运行形态</th><th scope="col">核心特点</th>
+<th scope="col">
+         适合场景
+        </th>
+<th scope="col">
+         主要限制
+        </th>
+</tr>
+</thead>
+<tbody>
+<tr id="entry-opentelemetry-collector">
+<th rowspan="3" scope="rowgroup">
+         遥测采集与转发
+        </th>
+<td>
+<div>
+<a href="https://opentelemetry.io/docs/collector/">
+           OpenTelemetry Collector
+          </a>
+
+</div>
+
+
+</td><td>采集代理或集中式网关</td><td>接收、加工并导出指标、日志和链路等遥测信号。</td>
+<td>
+         多语言遥测数据要统一采集、加工和分发。
+        </td>
+<td>
+         导出队列有上限。
+         <a aria-label="OpenTelemetry Collector 限制的官方说明" href="https://opentelemetry.io/docs/collector/resiliency/">
+          ↗
+         </a>
+</td>
+</tr>
+<tr id="entry-fluent-bit">
+<td>
+<div>
+<a href="https://docs.fluentbit.io/manual">
+           Fluent Bit
+          </a>
+
+</div>
+
+
+</td><td>节点代理或容器 DaemonSet</td><td>轻量采集代理，可读取节点与容器日志并转发。</td>
+<td>
+         每节点轻量采集并转发容器日志。
+        </td>
+<td>
+         后端变慢会造成积压。
+        </td>
+</tr>
+<tr id="entry-logstash">
+<td>
+<div>
+<a href="https://www.elastic.co/downloads/logstash-oss">
+           Logstash OSS
+          </a>
+
+</div>
+
+
+</td><td>独立采集处理进程</td><td>通过输入、过滤和输出插件构建服务端事件处理管道。</td>
+<td>
+         日志需要复杂解析、脱敏和管道处理。
+        </td>
+<td>
+         持久队列使用本地磁盘。
+         <a aria-label="Logstash 限制的官方说明" href="https://www.elastic.co/docs/reference/logstash/persistent-queues">
+          ↗
+         </a>
+</td>
+</tr>
+</tbody>
+<tbody>
+<tr id="entry-prometheus">
+<th rowspan="2" scope="rowgroup">
+         指标监控
+        </th>
+<td>
+<div>
+<a href="https://prometheus.io/docs/introduction/overview/">
+           Prometheus
+          </a>
+
+</div>
+
+
+</td><td>独立采集与时序服务</td><td>按时间序列采集指标，用 PromQL 查询并计算告警规则。</td>
+<td>
+         需要用指标和告警定位错误率、延迟异常。
+        </td>
+<td>
+         请求 ID 等高基数标签会迅速放大存储。
+         <a aria-label="Prometheus 限制的官方说明" href="https://prometheus.io/docs/practices/naming/">
+          ↗
+         </a>
+</td>
+</tr>
+<tr id="entry-zabbix">
+<td>
+<div>
+<a href="https://www.zabbix.com/features">
+           Zabbix
+          </a>
+
+</div>
+
+
+</td><td>监控服务＋数据库，可配采集代理</td><td>通过模板、代理与网络协议监控主机、设备和服务。</td>
+<td>
+         服务器、交换机和服务要统一模板监控。
+        </td>
+<td>
+         缩短大量采集项的采样间隔会同步放大采集和历史库写入压力，保留期也需随容量调整。
+        </td>
+</tr>
+</tbody>
+<tbody>
+<tr id="entry-victoriametrics">
+<th rowspan="2" scope="rowgroup">
+         长期指标存储
+        </th>
+<td>
+<div>
+<a href="https://docs.victoriametrics.com/victoriametrics/">
+           VictoriaMetrics Community
+          </a>
+
+</div>
+
+
+</td><td>单节点或集群</td><td>兼容 Prometheus 远程写入，可集中存储并查询多套采集系统的时间序列。</td>
+<td>
+         多套 Prometheus 要长期集中存储指标。
+        </td>
+<td>
+         时间序列的新增与变化速度也影响索引成本。
+        </td>
+</tr>
+<tr id="entry-thanos">
+<td>
+<div>
+<a href="https://thanos.io/tip/thanos/getting-started.md/">
+           Thanos
+          </a>
+
+</div>
+
+
+</td><td>分布式查询与存储组件，常配对象存储</td><td>为多套 Prometheus 提供统一查询，可将历史指标块存入对象存储并对高可用副本去重。</td>
+<td>
+         已有 Prometheus，需要跨集群查询和对象存储。
+        </td>
+<td>
+         副本去重依赖正确的外部标签和副本标签配置，配错会导致重复计数或合并不同序列。
+        </td>
+</tr>
+</tbody>
+<tbody>
+<tr id="entry-grafana">
+<th rowspan="2" scope="rowgroup">
+         可视化看板
+        </th>
+<td>
+<div>
+<a href="https://grafana.com/oss/grafana/">
+           Grafana OSS
+          </a>
+
+</div>
+
+
+</td><td>独立 Web 服务</td><td>连接 Prometheus、SQL 等数据源，将查询结果组织为可交互仪表盘。</td>
+<td>
+         要把多种数据源做成统一交互看板。
+        </td>
+<td>
+         仪表盘刷新会触发数据源查询。
+        </td>
+</tr>
+<tr id="entry-kibana">
+<td>
+<div>
+<a href="https://www.elastic.co/docs/explore-analyze/dashboards">
+           Kibana（开源源码部分）
+          </a>
+
+</div>
+
+
+</td><td>按文件许可构建的 Web 服务</td><td>基于可选 AGPLv3 的 Dashboard 源码组织看板，并查询 Elasticsearch 中的数据。</td>
+<td>
+         Elasticsearch 用户需要日志探索和可视化。
+        </td>
+<td>
+         默认发行包采用 ELv2。
+        </td>
+</tr>
+</tbody>
+<tbody>
+<tr id="entry-alertmanager">
+<th rowspan="1" scope="rowgroup">
+         告警通知
+        </th>
+<td>
+<div>
+<a href="https://prometheus.io/docs/alerting/latest/alertmanager/">
+           Alertmanager
+          </a>
+
+</div>
+
+
+</td><td>独立告警服务，可组集群</td><td>对收到的告警分组、去重、抑制和静默，再按路由发送给接收人。</td>
+<td>
+         告警需要分组、去重、静默和路由。
+        </td>
+<td>
+         它处理上游发来的告警，规则求值由 Prometheus 等系统承担。
+        </td>
+</tr>
+</tbody>
+<tbody>
+<tr id="entry-loki">
+<th rowspan="1" scope="rowgroup">
+         日志检索
+        </th>
+<td>
+<div>
+<a href="https://grafana.com/docs/loki/latest/get-started/labels/">
+           Loki
+          </a>
+
+</div>
+
+
+</td><td>日志服务或分布式集群</td><td>按标签索引日志流，再在选定的流与时间范围中查询内容。</td>
+<td>
+         已知服务和时间段，要按标签检索日志。
+        </td>
+<td>
+         高基数字段作为标签会产生大量小日志流。
+        </td>
+</tr>
+</tbody>
+<tbody>
+<tr id="entry-jaeger">
+<th rowspan="3" scope="rowgroup">
+         分布式链路追踪
+        </th>
+<td>
+<div>
+<a href="https://www.jaegertracing.io/docs/latest/">
+           Jaeger
+          </a>
+
+</div>
+
+
+</td><td>独立追踪服务＋存储后端</td><td>按追踪标识还原一次跨服务调用，提供查询界面。</td>
+<td>
+         需要按 Trace 还原跨服务调用链。
+        </td>
+<td>
+         采样时丢弃的请求无法事后找回完整链路。
+        </td>
+</tr>
+<tr id="entry-tempo">
+<td>
+<div>
+<a href="https://grafana.com/docs/tempo/latest/introduction/">
+           Tempo
+          </a>
+
+</div>
+
+
+</td><td>追踪服务，可分布式部署</td><td>面向对象存储保存追踪数据，可与 Grafana 查询界面集成。</td>
+<td>
+         已用 Grafana，需要追踪存储和关联查询。
+        </td>
+<td>
+         仅按服务名跨全天搜索，比按 trace ID 或较窄时间窗口查询要扫描更多数据。
+        </td>
+</tr>
+<tr id="entry-apache-skywalking">
+<td>
+<div>
+<a href="https://skywalking.apache.org/">
+           Apache SkyWalking
+          </a>
+
+</div>
+
+
+</td><td>探针＋分析服务＋存储</td><td>通过探针等方式采集调用链，将追踪数据、服务拓扑和性能指标关联起来。</td>
+<td>
+         Java 微服务需要探针、拓扑、链路和指标联动。
+        </td>
+<td>
+         自动探针的覆盖范围依赖语言、框架和插件版本。
+        </td>
+</tr>
+</tbody>
+</table>

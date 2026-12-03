@@ -1,0 +1,449 @@
+<table>
+<thead>
+<tr>
+<th scope="col">
+         类型
+        </th>
+<th scope="col">组件</th><th scope="col">运行形态</th><th scope="col">核心特点</th>
+<th scope="col">
+         适合场景
+        </th>
+<th scope="col">
+         主要限制
+        </th>
+</tr>
+</thead>
+<tbody>
+<tr id="entry-debezium">
+<th rowspan="3" scope="rowgroup">
+         变更数据捕获（CDC）
+        </th>
+<td>
+<div>
+<a href="https://debezium.io/documentation/reference/stable/architecture.html">
+           Debezium
+          </a>
+
+</div>
+
+
+</td><td>连接器，常运行于 Kafka Connect，也可独立部署</td><td>用连接器从源数据库日志产生行级变更事件。</td>
+<td>
+         要把多种数据库日志变更实时送到下游。
+        </td>
+<td>
+         断点恢复依赖源库仍保留相应事务日志。
+        </td>
+</tr>
+<tr id="entry-canal">
+<td>
+<div>
+<a href="https://github.com/alibaba/canal">
+           Canal
+          </a>
+
+</div>
+
+
+</td><td>独立同步服务＋订阅客户端</td><td>解析 MySQL binlog，向订阅端输出数据变更。</td>
+<td>
+         MySQL binlog 变更要用于缓存或搜索更新。
+        </td>
+<td>
+         依赖可解析的 MySQL binlog。
+        </td>
+</tr>
+<tr id="entry-flink-cdc">
+<td>
+<div>
+<a href="https://nightlies.apache.org/flink/flink-cdc-docs-stable/docs/get-started/introduction/">
+           Flink CDC
+          </a>
+
+</div>
+
+
+</td><td>Flink 作业或独立同步管道</td><td>在 Flink 中衔接全量快照与增量变更，可声明源表到目标表的同步管道。</td>
+<td>
+         要在 Flink 中组合全量快照和增量同步。
+        </td>
+<td>
+         全量快照和增量追赶都会消耗源库资源。
+        </td>
+</tr>
+</tbody>
+<tbody>
+<tr id="entry-kafka-connect">
+<th rowspan="2" scope="rowgroup">
+         数据连接与同步
+        </th>
+<td>
+<div>
+<a href="https://kafka.apache.org/41/kafka-connect/overview/">
+           Kafka Connect
+          </a>
+
+</div>
+
+
+</td><td>独立 worker 服务，可分布式运行</td><td>运行源和目标连接器，跟踪进出 Kafka 的任务与位点。</td>
+<td>
+         要用现成连接器让 Kafka 对接外部系统。
+        </td>
+<td>
+         交付语义取决于具体连接器和下游。
+        </td>
+</tr>
+<tr id="entry-apache-seatunnel">
+<td>
+<div>
+<a href="https://github.com/apache/seatunnel">
+           Apache SeaTunnel
+          </a>
+
+</div>
+
+
+</td><td>独立同步引擎或集群作业</td><td>用源端、转换和目标端连接器配置同步任务，支持批量和流式执行。</td>
+<td>
+         要统一维护多源批量和流式同步任务。
+        </td>
+<td>
+         一致性取决于源端能否按位点重放、目标端能否事务提交或幂等写入，需要成对核对连接器。
+        </td>
+</tr>
+</tbody>
+<tbody>
+<tr id="entry-flink">
+<th rowspan="3" scope="rowgroup">
+         流计算
+        </th>
+<td>
+<div>
+<a href="https://flink.apache.org/what-is-flink/flink-architecture/">
+           Flink
+          </a>
+
+</div>
+
+
+</td><td>计算集群</td><td>支持有状态算子、事件时间窗口和检查点恢复。</td>
+<td>
+         需要事件时间、有状态计算和故障恢复。
+        </td>
+<td>
+         检查点能恢复算子状态。
+         <a aria-label="Flink 限制的官方说明" href="https://nightlies.apache.org/flink/flink-docs-stable/docs/learn-flink/fault_tolerance/">
+          ↗
+         </a>
+</td>
+</tr>
+<tr id="entry-spark-structured-streaming">
+<td>
+<div>
+<a href="https://spark.apache.org/docs/latest/streaming/index.html">
+           Spark Structured Streaming
+          </a>
+
+</div>
+
+
+</td><td>运行在 Spark 上的流作业</td><td>用 Spark 的结构化查询接口持续处理增量数据。</td>
+<td>
+         已有 Spark SQL，要持续处理增量数据。
+        </td>
+<td>
+         水位线决定迟到容忍范围和状态保留成本。
+        </td>
+</tr>
+<tr id="entry-kafka-streams">
+<td>
+<div>
+<a href="https://kafka.apache.org/41/streams/">
+           Kafka Streams
+          </a>
+
+</div>
+
+
+</td><td>嵌入 JVM，依赖 Kafka 集群</td><td>以 Java 库嵌入应用，在 Kafka 主题之间进行过滤、连接和有状态聚合。</td>
+<td>
+         JVM 应用只需处理 Kafka 内的流数据。
+        </td>
+<td>
+         分组和连接可能触发重分区。
+        </td>
+</tr>
+</tbody>
+<tbody>
+<tr id="entry-apache-spark">
+<th rowspan="2" scope="rowgroup">
+         分布式批处理
+        </th>
+<td>
+<div>
+<a href="https://spark.apache.org/">
+           Apache Spark
+          </a>
+
+</div>
+
+
+</td><td>分布式计算引擎</td><td>把文件扫描、连接、聚合分布到多台机器执行，支持 SQL 和 DataFrame 接口。</td>
+<td>
+         单机装不下的大规模离线连接和聚合。
+        </td>
+<td>
+         大表连接会触发跨节点数据交换。
+        </td>
+</tr>
+<tr id="entry-apache-hive">
+<td>
+<div>
+<a href="https://hive.apache.org/">
+           Apache Hive
+          </a>
+
+</div>
+
+
+</td><td>SQL 服务＋元数据服务＋计算与存储后端</td><td>以 SQL 查询和转换分布式存储中的数据，用元数据服务管理表和分区。</td>
+<td>
+         存量 Hadoop 数仓需要 SQL 批处理。
+        </td>
+<td>
+         小文件和过细的分区会增加元数据与调度开销，频繁执行短查询时尤其明显。
+        </td>
+</tr>
+</tbody>
+<tbody>
+<tr id="entry-clickhouse">
+<th rowspan="6" scope="rowgroup">
+         分析型数据库
+        </th>
+<td>
+<div>
+<a href="https://clickhouse.com/docs/intro">
+           ClickHouse
+          </a>
+
+</div>
+
+
+</td><td>独立分析库，可组集群</td><td>采用列式存储，支持对大量明细快速过滤和聚合。</td>
+<td>
+         大量明细持续写入，需要交互式聚合。
+        </td>
+<td>
+         高频小批写入会增加合并压力。
+         <a aria-label="ClickHouse 限制的官方说明" href="https://clickhouse.com/docs/best-practices/selecting-an-insert-strategy">
+          ↗
+         </a>
+</td>
+</tr>
+<tr id="entry-apache-doris">
+<td>
+<div>
+<a href="https://doris.apache.org/docs/table-design/data-model/unique/">
+           Apache Doris
+          </a>
+
+</div>
+
+
+</td><td>分布式分析库</td><td>支持交互式分析，Unique Key 表可按主键更新记录。</td>
+<td>
+         实时报表还需要按主键更新记录。
+        </td>
+<td>
+         Unique Key 表的键决定了覆盖更新的粒度。
+        </td>
+</tr>
+<tr id="entry-starrocks">
+<td>
+<div>
+<a href="https://docs.starrocks.io/docs/using_starrocks/async_mv/use_cases/query_rewrite_with_materialized_views/">
+           StarRocks
+          </a>
+
+</div>
+
+
+</td><td>分布式分析库</td><td>支持多表关联。查询满足条件时，可自动复用异步物化视图的预计算结果。</td>
+<td>
+         多表关联分析需要物化视图加速。
+        </td>
+<td>
+         异步物化视图按策略刷新。
+         <a aria-label="StarRocks 限制的官方说明" href="https://docs.starrocks.io/docs/using_starrocks/async_mv/use_cases/query_rewrite_with_materialized_views/">
+          ↗
+         </a>
+</td>
+</tr>
+<tr id="entry-duckdb">
+<td>
+<div>
+<a href="https://duckdb.org/docs/stable/data/parquet/overview">
+           DuckDB
+          </a>
+
+</div>
+
+
+</td><td>嵌入进程或本地 CLI</td><td>嵌入单进程，可直接用 SQL 查询本地或远端 Parquet。</td>
+<td>
+         在本地直接分析 Parquet、CSV 等文件。
+        </td>
+<td>
+         本地文件不适合多个服务同时写入。
+        </td>
+</tr>
+<tr id="entry-apache-druid">
+<td>
+<div>
+<a href="https://druid.apache.org/docs/latest/design/">
+           Apache Druid
+          </a>
+
+</div>
+
+
+</td><td>分布式分析服务</td><td>按时间切分数据段，支持流式摄入，以及按维度筛选、聚合事件。</td>
+<td>
+         点击流持续写入，需要低延迟切片聚合。
+        </td>
+<td>
+         摄入时若做了预聚合，原始事件细节会被合并，之后无法从该数据源还原逐条明细。
+         <a aria-label="Apache Druid 限制的官方说明" href="https://druid.apache.org/docs/latest/ingestion/rollup/">
+          ↗
+         </a>
+</td>
+</tr>
+<tr id="entry-apache-pinot">
+<td>
+<div>
+<a href="https://pinot.apache.org/use-cases/">
+           Apache Pinot
+          </a>
+
+</div>
+
+
+</td><td>分布式分析服务</td><td>可同时摄入实时流和历史批次，为面向用户的筛选与聚合查询建立索引。</td>
+<td>
+         面向用户的高并发实时指标查询。
+        </td>
+<td>
+         索引随数据段维护。
+        </td>
+</tr>
+</tbody>
+<tbody>
+<tr id="entry-trino">
+<th rowspan="1" scope="rowgroup">
+         跨源 SQL 查询
+        </th>
+<td>
+<div>
+<a href="https://trino.io/docs/current/overview/concepts.html">
+           Trino
+          </a>
+
+</div>
+
+
+</td><td>分布式查询服务</td><td>通过连接器把不同数据源映射为目录，一条 SQL 可以跨目录查询。</td>
+<td>
+         要用一条 SQL 跨多个数据源查询。
+        </td>
+<td>
+         过滤或聚合能否下推取决于连接器。
+        </td>
+</tr>
+</tbody>
+<tbody>
+<tr id="entry-dbt-core">
+<th rowspan="1" scope="rowgroup">
+         数仓 SQL 转换
+        </th>
+<td>
+<div>
+<a href="https://docs.getdbt.com/docs/build/models">
+           dbt Core
+          </a>
+
+</div>
+
+
+</td><td>命令行工具，使用目标数据库计算</td><td>将 SQL 组织成有依赖关系的模型，在数据平台内执行，支持测试和版本管理。</td>
+<td>
+         数据已入仓，要管理 SQL 模型、测试和依赖。
+        </td>
+<td>
+         增量模型只重算筛选范围内的数据。
+         <a aria-label="dbt 限制的官方说明" href="https://docs.getdbt.com/docs/build/incremental-models">
+          ↗
+         </a>
+</td>
+</tr>
+</tbody>
+<tbody>
+<tr id="entry-iceberg">
+<th rowspan="3" scope="rowgroup">
+         数据湖表格式
+        </th>
+<td>
+<div>
+<a href="https://iceberg.apache.org/docs/latest/evolution/">
+           Iceberg
+          </a>
+
+</div>
+
+
+</td><td>表格式＋目录与存储，由计算引擎读写</td><td>用快照管理表，支持字段与分区规则演进。</td>
+<td>
+         多引擎共享湖表，需要快照和分区演进。
+        </td>
+<td>
+         快照和小文件需要维护。
+        </td>
+</tr>
+<tr id="entry-delta-lake">
+<td>
+<div>
+<a href="https://docs.delta.io/">
+           Delta Lake
+          </a>
+
+</div>
+
+
+</td><td>表格式＋事务日志，由计算引擎读写</td><td>以事务日志记录湖表的写入、更新与版本。</td>
+<td>
+         Spark 湖表需要 ACID、更新和版本回溯。
+        </td>
+<td>
+         清理旧数据文件后，对应版本的时间旅行可能失效。
+        </td>
+</tr>
+<tr id="entry-apache-hudi">
+<td>
+<div>
+<a href="https://hudi.apache.org/docs/overview/">
+           Apache Hudi
+          </a>
+
+</div>
+
+
+</td><td>表格式＋表服务，由计算引擎读写</td><td>支持按记录键更新、删除及增量读取，提供写时复制和读时合并两种表类型。</td>
+<td>
+         湖表需要频繁更新、删除和增量读取。
+        </td>
+<td>
+         读时合并模式会把一部分成本留给查询和后台压缩，压缩落后时读延迟会上升。
+        </td>
+</tr>
+</tbody>
+</table>

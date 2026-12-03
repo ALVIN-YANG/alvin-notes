@@ -1,0 +1,453 @@
+<table>
+<thead>
+<tr>
+<th scope="col">
+         类型
+        </th>
+<th scope="col">组件</th><th scope="col">运行形态</th><th scope="col">核心特点</th>
+<th scope="col">
+         适合场景
+        </th>
+<th scope="col">
+         主要限制
+        </th>
+</tr>
+</thead>
+<tbody>
+<tr id="entry-postgresql">
+<th rowspan="4" scope="rowgroup">
+         关系数据库
+        </th>
+<td>
+<div>
+<a href="https://www.postgresql.org/about/">
+           PostgreSQL
+          </a>
+
+</div>
+
+
+</td><td>独立数据库服务</td><td>提供事务、关系约束、复杂 SQL 和可扩展类型。</td>
+<td>
+         需要事务、复杂 SQL 和多表关联。
+        </td>
+<td>
+         长事务会阻碍清理，导致表和索引膨胀。
+         <a aria-label="PostgreSQL 限制的官方说明" href="https://www.postgresql.org/docs/current/routine-vacuuming.html">
+          ↗
+         </a>
+</td>
+</tr>
+<tr id="entry-mysql">
+<td>
+<div>
+<a href="https://dev.mysql.com/doc/refman/8.4/en/innodb-introduction.html">
+           MySQL Community Server
+          </a>
+
+</div>
+
+
+</td><td>独立数据库服务</td><td>InnoDB 提供事务、行级锁和故障恢复。</td>
+<td>
+         沿用 MySQL 生态，处理在线事务。
+        </td>
+<td>
+         事务可能死锁；重试要防重复副作用。
+         <a aria-label="MySQL 限制的官方说明" href="https://dev.mysql.com/doc/refman/8.4/en/innodb-deadlocks.html">
+          ↗
+         </a>
+</td>
+</tr>
+<tr id="entry-sqlite">
+<td>
+<div>
+<a href="https://www.sqlite.org/whentouse.html">
+           SQLite
+          </a>
+
+</div>
+
+
+</td><td>嵌入应用，使用本地文件</td><td>以库的形式嵌入应用，在本地文件中保存事务数据。</td>
+<td>
+         桌面、设备或单机应用需要本地事务存储。
+        </td>
+<td>
+         同一数据库同时只有一个写事务。
+        </td>
+</tr>
+<tr id="entry-mariadb-server">
+<td>
+<div>
+<a href="https://mariadb.org/about/">
+           MariaDB Server
+          </a>
+
+</div>
+
+
+</td><td>独立数据库服务</td><td>源自 MySQL，沿用其客户端协议并独立演进，SQL 与特性兼容范围随版本而异。</td>
+<td>
+         存量 Linux 与运维工具已适配 MariaDB。
+        </td>
+<td>
+         MySQL 与 MariaDB 独立演进。
+        </td>
+</tr>
+</tbody>
+<tbody>
+<tr id="entry-tidb">
+<th rowspan="1" scope="rowgroup">
+         分布式 SQL
+        </th>
+<td>
+<div>
+<a href="https://docs.pingcap.com/tidb/stable/mysql-compatibility/">
+           TiDB
+          </a>
+
+</div>
+
+
+</td><td>分布式 SQL 集群</td><td>提供 MySQL 兼容接口，将 SQL 处理与分布式存储分层。</td>
+<td>
+         MySQL 风格业务要水平扩展并保留事务。
+        </td>
+<td>
+         MySQL 兼容范围有边界。
+        </td>
+</tr>
+</tbody>
+<tbody>
+<tr id="entry-apache-couchdb">
+<th rowspan="1" scope="rowgroup">
+         文档数据库
+        </th>
+<td>
+<div>
+<a href="https://docs.couchdb.org/en/stable/replication/intro.html">
+           Apache CouchDB
+          </a>
+
+</div>
+
+
+</td><td>独立文档数据库，可按分片组集群</td><td>通过 HTTP 读写 JSON 文档，可在数据库之间增量复制并保留冲突版本。</td>
+<td>
+         离线分支机构要双向同步 JSON 文档。
+        </td>
+<td>
+         双向复制时，同一文档可能产生多个冲突版本；应用需要定义合并规则。
+        </td>
+</tr>
+</tbody>
+<tbody>
+<tr id="entry-cassandra">
+<th rowspan="2" scope="rowgroup">
+         宽列数据库
+        </th>
+<td>
+<div>
+<a href="https://cassandra.apache.org/doc/latest/cassandra/developing/data-modeling/intro.html">
+           Cassandra
+          </a>
+
+</div>
+
+
+</td><td>分布式宽列数据库</td><td>按分区键分布数据，用聚簇列组织同一分区内的记录。</td>
+<td>
+         高写入设备数据按分区和时间查询。
+        </td>
+<td>
+         查询方式受分区键与聚簇列约束。
+        </td>
+</tr>
+<tr id="entry-apache-hbase">
+<td>
+<div>
+<a href="https://hbase.apache.org/">
+           Apache HBase
+          </a>
+
+</div>
+
+
+</td><td>分布式数据库，依赖文件系统等服务</td><td>基于 Hadoop 生态，按行键排序存储，支持按键随机读写及连续范围扫描。</td>
+<td>
+         已有 Hadoop，需要按行键随机读写和范围扫描。
+        </td>
+<td>
+         以递增时间戳作为行键前缀会把新写入持续推向少数 Region，形成写热点。
+        </td>
+</tr>
+</tbody>
+<tbody>
+<tr id="entry-timescaledb">
+<th rowspan="3" scope="rowgroup">
+         时序数据库
+        </th>
+<td>
+<div>
+<a href="https://www.tigerdata.com/docs/get-started/choose-your-path/timescaledb-editions">
+           TimescaleDB Apache 2 Edition
+          </a>
+
+</div>
+
+
+</td><td>PostgreSQL 扩展（Apache-only 构建）</td><td>使用开源 hypertable 和 chunk 按时间分块，保留 PostgreSQL 的关系查询。</td>
+<td>
+         时序数据还要与 PostgreSQL 业务表关联。
+        </td>
+<td>
+         部署时选 Apache-only 构建并核对扩展实际许可模式。
+        </td>
+</tr>
+<tr id="entry-influxdb">
+<td>
+<div>
+<a href="https://docs.influxdata.com/influxdb3/core/">
+           InfluxDB 3 Core
+          </a>
+
+</div>
+
+
+</td><td>独立时序服务，单节点</td><td>按时间戳、标签和字段组织测量数据。</td>
+<td>
+         单节点采集设备指标并按时间窗口查询。
+        </td>
+<td>
+         2.x 与 3.x 的引擎和查询语言不同，依赖 Flux 的旧查询不能直接搬到 3.x。
+        </td>
+</tr>
+<tr id="entry-apache-iotdb">
+<td>
+<div>
+<a href="https://iotdb.apache.org/UserGuide/latest-Table/IoTDB-Introduction/Scenario.html">
+           Apache IoTDB
+          </a>
+
+</div>
+
+
+</td><td>时序数据库服务或集群</td><td>围绕设备和测点组织时序数据，支持按设备和时间范围写入、查询与聚合。</td>
+<td>
+         大量工业设备测点需要专门模型和聚合。
+        </td>
+<td>
+         树模型与表模型的路径、查询方式不同。
+        </td>
+</tr>
+</tbody>
+<tbody>
+<tr id="entry-neo4j">
+<th rowspan="1" scope="rowgroup">
+         图数据库
+        </th>
+<td>
+<div>
+<a href="https://neo4j.com/docs/getting-started/appendix/graphdb-concepts/">
+           Neo4j Community Edition
+          </a>
+
+</div>
+
+
+</td><td>独立图数据库，单实例</td><td>以节点和关系建模，用 Cypher 表达遍历与路径查询。</td>
+<td>
+         需要多跳关系、路径和图遍历。
+        </td>
+<td>
+         在高连接度节点上做无界多跳遍历，候选路径会急剧增加，查询需要限制深度或关系类型。
+        </td>
+</tr>
+</tbody>
+<tbody>
+<tr id="entry-ceph-object-gateway">
+<th rowspan="1" scope="rowgroup">
+         对象存储
+        </th>
+<td>
+<div>
+<a href="https://docs.ceph.com/en/latest/radosgw/">
+           Ceph Object Gateway
+          </a>
+
+</div>
+
+
+</td><td>网关＋Ceph 存储集群</td><td>为自建 Ceph 存储集群提供 S3 兼容对象接口。</td>
+<td>
+         自建存储集群需要提供 S3 兼容接口。
+        </td>
+<td>
+         S3 接口只覆盖相应的兼容功能。
+        </td>
+</tr>
+</tbody>
+<tbody>
+<tr id="entry-hdfs">
+<th rowspan="1" scope="rowgroup">
+         分布式文件系统
+        </th>
+<td>
+<div>
+<a href="https://hadoop.apache.org/docs/stable/hadoop-project-dist/hadoop-hdfs/HdfsDesign.html">
+           HDFS
+          </a>
+
+</div>
+
+
+</td><td>分布式文件系统集群</td><td>把大文件切成块分布到多个节点，通过副本或纠删码提供容错。</td>
+<td>
+         Hadoop 计算节点要并行读取大文件。
+        </td>
+<td>
+         大量小文件会占用 NameNode 元数据内存。
+        </td>
+</tr>
+</tbody>
+<tbody>
+<tr id="entry-elasticsearch">
+<th rowspan="2" scope="rowgroup">
+         全文搜索
+        </th>
+<td>
+<div>
+<a href="https://www.elastic.co/docs/solutions/search">
+           Elasticsearch（开源源码部分）
+          </a>
+
+</div>
+
+
+</td><td>按文件许可构建的搜索服务，可组集群</td><td>为文本和结构化字段建索引，支持分词、相关性排序与聚合。</td>
+<td>
+         需要分词、相关性排序、筛选和聚合。
+        </td>
+<td>
+         默认发行包不等于开源源码；改字段类型常需重建索引。
+        </td>
+</tr>
+<tr id="entry-opensearch">
+<td>
+<div>
+<a href="https://docs.opensearch.org/latest/observing-your-data/">
+           OpenSearch
+          </a>
+
+</div>
+
+
+</td><td>搜索服务或集群</td><td>提供全文索引和聚合接口，可配合 OpenSearch Dashboards 探索数据。</td>
+<td>
+         已采用 OpenSearch 生态做搜索和聚合。
+        </td>
+<td>
+         动态映射若把任意用户字段都建成新字段，容易触及字段数量上限并增加集群元数据负担。
+        </td>
+</tr>
+</tbody>
+<tbody>
+<tr id="entry-pgvector">
+<th rowspan="5" scope="rowgroup">
+         向量检索
+        </th>
+<td>
+<div>
+<a href="https://github.com/pgvector/pgvector">
+           pgvector
+          </a>
+
+</div>
+
+
+</td><td>PostgreSQL 扩展</td><td>为 PostgreSQL 增加向量类型和近似最近邻索引。</td>
+<td>
+         业务数据已在 PostgreSQL，希望同库检索向量。
+        </td>
+<td>
+         严格过滤可能降低近似检索的召回数。
+        </td>
+</tr>
+<tr id="entry-qdrant">
+<td>
+<div>
+<a href="https://qdrant.tech/documentation/concepts/filtering/">
+           Qdrant
+          </a>
+
+</div>
+
+
+</td><td>向量数据库服务</td><td>把向量相似度检索与结构化属性过滤结合。</td>
+<td>
+         向量检索必须同时按租户或标签过滤。
+        </td>
+<td>
+         过滤字段也要建索引，并占用内存和磁盘。
+        </td>
+</tr>
+<tr id="entry-milvus">
+<td>
+<div>
+<a href="https://milvus.io/docs/architecture_overview.md">
+           Milvus
+          </a>
+
+</div>
+
+
+</td><td>嵌入式或独立服务、集群</td><td>支持分布式部署，索引构建和在线查询可分别扩展。</td>
+<td>
+         大规模向量入库、建索引和在线查询要分别扩展。
+        </td>
+<td>
+         写完能否立刻检索取决于一致性级别。
+         <a aria-label="Milvus 限制的官方说明" href="https://milvus.io/docs/consistency.md">
+          ↗
+         </a>
+</td>
+</tr>
+<tr id="entry-weaviate">
+<td>
+<div>
+<a href="https://docs.weaviate.io/weaviate/search/hybrid">
+           Weaviate（开源核心）
+          </a>
+
+</div>
+
+
+</td><td>BSD 核心构建的向量数据库，可组集群</td><td>支持向量检索与 BM25 关键词检索，并能融合两类结果。</td>
+<td>
+         需要融合语义向量和 BM25 关键词检索。
+        </td>
+<td>
+         混合检索的关键词和向量得分依赖融合策略。
+        </td>
+</tr>
+<tr id="entry-faiss">
+<td>
+<div>
+<a href="https://faiss.ai/">
+           Faiss
+          </a>
+
+</div>
+
+
+</td><td>嵌入进程的检索库，可使用 GPU</td><td>作为库嵌入进程，提供多种稠密向量索引，部分索引支持 GPU。</td>
+<td>
+         离线批处理需要嵌入式向量索引。
+        </td>
+<td>
+         索引只解决向量检索，权限过滤、元数据、在线更新协调和故障恢复由应用负责。
+        </td>
+</tr>
+</tbody>
+</table>
