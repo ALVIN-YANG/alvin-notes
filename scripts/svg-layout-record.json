@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "checkerHash": "04153843762c06b1ad555e924a386834dd4a1b14115c837c1ff1935974eda7aa",
+  "checkerHash": "61a96e025b542114267dcaac21e49d4fe6ce97bf7ccd7648a54f6de1e43bc101",
   "files": {
     "public/images/ai/agent-memory-landscape/02-claude-code.svg": {
       "sha256": "84015405faf04e2bbc59ef3824c3e9778ee14872b7ea150b85421545252e3239",
@@ -137,6 +137,50 @@
     "public/images/ai/rag-with-vs-without.svg": {
       "sha256": "c1350094d94c9251774b3cdfb10964dbae160b47218da50fc386e0e8368100f2",
       "mode": "legacy"
+    },
+    "public/images/architecture/big-data-processing-flow/01-overview.svg": {
+      "sha256": "dc99a8f63fff8304a3fbb1b80b186d0f3253653a9c5bdaf175baa66967832481",
+      "mode": "checked"
+    },
+    "public/images/architecture/big-data-processing-flow/02-database-to-warehouse.svg": {
+      "sha256": "2e032339cfb855326cdbd23c04637241ba7d1906db1e426b2a417709e7867dde",
+      "mode": "checked"
+    },
+    "public/images/architecture/big-data-processing-flow/03-etl.svg": {
+      "sha256": "eb90bd4cfc51d273f19d7c54e52e8669f47eb92de99cfeca115701c0f26f11e7",
+      "mode": "checked"
+    },
+    "public/images/architecture/big-data-processing-flow/04-storage.svg": {
+      "sha256": "7a356e4a895074871ca5b27dd5a5eb73ecd9adb774854ff4d012891ae048ddf4",
+      "mode": "checked"
+    },
+    "public/images/architecture/big-data-processing-flow/05-hdfs.svg": {
+      "sha256": "1b9d5b403640daa030af97d1a862bac356695106414427362586c3e1b50ff702",
+      "mode": "checked"
+    },
+    "public/images/architecture/big-data-processing-flow/06-mapreduce.svg": {
+      "sha256": "b9481dcf6ade2062064fca45ca1d46e7c1808dbc2ddffd2e0433bd2dcff75bf2",
+      "mode": "checked"
+    },
+    "public/images/architecture/big-data-processing-flow/07-hive-yarn.svg": {
+      "sha256": "e43908424bf32a48677ea4520bb4b204b660910008c463e06bce5c0e6cff69bf",
+      "mode": "checked"
+    },
+    "public/images/architecture/big-data-processing-flow/08-compute-serving.svg": {
+      "sha256": "f916dbce231c1c476f2ff677d80fd2b7f85e683c08f023535a3e9e2054267ec0",
+      "mode": "checked"
+    },
+    "public/images/architecture/big-data-processing-flow/09-governance.svg": {
+      "sha256": "90743be8cc38c0d1b1559d699ff22ded2f2a5642852202a56747befe1a53ebfe",
+      "mode": "checked"
+    },
+    "public/images/architecture/big-data-processing-flow/10-data-platform.svg": {
+      "sha256": "7fdd2e54f6ae26b0a6c5fb3788c073955505a270153d4082bfc9d4132135018b",
+      "mode": "checked"
+    },
+    "public/images/architecture/big-data-processing-flow/11-end-to-end.svg": {
+      "sha256": "a92200b62164633ef0530cd4d47e7bbba882e119175796bf4a018ffd02478236",
+      "mode": "checked"
     },
     "public/images/architecture/ipc-decision-tree.svg": {
       "sha256": "5e5fe3295bd7de02754b284727dad09389713160fdba39ecd91c2ad4d3d5b7e4",
