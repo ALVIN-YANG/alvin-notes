@@ -1,12 +1,12 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 1050" role="img">
-  <title>UPDATE 先保存 undo 并修改 Buffer Pool，再通过 redo prepare、binlog 和 redo commit 协调两份日志</title>
+  <title>UPDATE 先保存 undo 并修改 Buffer Pool，再通过 redo prepare、binlog 和 redo commit 两阶段提交保证一致</title>
   <defs>
     <marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#d97745"/></marker>
     <style>
       text { font-family: system-ui, -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; fill: #24282f; }
-      .head { font-size: 27px; font-weight: 600; }
-      .body { font-size: 24px; }
-      .note { font-size: 24px; fill: #6b6f76; }
+      .head { font-size: 26px; font-weight: 600; }
+      .body { font-size: 23px; }
+      .note { font-size: 22px; fill: #6b6f76; }
       .box { fill: #fffef9; stroke: #c9c2b2; stroke-width: 2; }
       .blue { fill: #e7edf3; stroke: #b9c6d4; }
       .orange { fill: #f9ecdf; stroke: #e0b48f; }
@@ -16,62 +16,69 @@
     </style>
   </defs>
   <rect width="1440" height="1050" fill="#fbfaf6"/>
-  <text x="60" y="68" font-size="38" font-weight="700" data-svg-label="">UPDATE：脏页可以晚写，日志决定必须一致</text>
-  <text x="60" y="112" class="note" data-svg-label="">UPDATE orders SET status = 2 WHERE id = 1001 · 提交协调的简化链路</text>
+  <text x="60" y="66" font-size="36" font-weight="700" data-svg-label="">UPDATE：脏页可以晚写，日志决定必须一致</text>
+  <text x="60" y="108" class="note" data-svg-label="">UPDATE orders SET status = 2 WHERE id = 1001 · 执行与两阶段提交链路</text>
 
-  <rect x="60" y="165" width="300" height="195" rx="12" class="box blue" id="node-read" data-svg-box="" data-svg-padding="12"/>
-  <text x="84" y="210" class="head" data-svg-container="node-read">① 读取当前记录</text>
-  <text x="84" y="254" class="body" data-svg-container="node-read">按主键定位 id=1001</text>
-  <text x="84" y="294" class="body" data-svg-container="node-read">取得更新所需锁</text>
-  <text x="84" y="329" class="note" data-svg-container="node-read">当前读，不是旧快照</text>
+  <rect x="60" y="160" width="290" height="190" rx="12" class="box blue" id="node-read" data-svg-box="" data-svg-padding="12"/>
+  <text x="84" y="204" class="head" data-svg-container="node-read">① 读取当前记录</text>
+  <text x="84" y="246" class="body" data-svg-container="node-read">按主键定位 id=1001</text>
+  <text x="84" y="284" class="body" data-svg-container="node-read">取得行排他锁 X</text>
+  <text x="84" y="322" class="note" data-svg-container="node-read">当前读，不是旧快照</text>
 
-  <rect x="420" y="165" width="300" height="195" rx="12" class="box purple" id="node-undo" data-svg-box="" data-svg-padding="12"/>
-  <text x="444" y="210" class="head" data-svg-container="node-undo">② 保存 undo</text>
-  <text x="444" y="254" class="body" data-svg-container="node-undo">支持事务回滚</text>
-  <text x="444" y="294" class="body" data-svg-container="node-undo">支持构造历史版本</text>
-  <text x="444" y="329" class="note" data-svg-container="node-undo">供 Read View 读取</text>
+  <rect x="410" y="160" width="290" height="190" rx="12" class="box purple" id="node-undo" data-svg-box="" data-svg-padding="12"/>
+  <text x="434" y="204" class="head" data-svg-container="node-undo">② 写入 undo log</text>
+  <text x="434" y="246" class="body" data-svg-container="node-undo">支持事务回滚</text>
+  <text x="434" y="284" class="body" data-svg-container="node-undo">构造 MVCC 版本链</text>
+  <text x="434" y="322" class="note" data-svg-container="node-undo">供其他事务快照读</text>
 
-  <rect x="780" y="165" width="300" height="195" rx="12" class="box orange" id="node-page" data-svg-box="" data-svg-padding="12"/>
-  <text x="804" y="210" class="head" data-svg-container="node-page">③ 修改内存页</text>
-  <text x="804" y="254" class="body" data-svg-container="node-page">页不在内存则先读入</text>
-  <text x="804" y="294" class="body" data-svg-container="node-page">更新后标记为脏页</text>
-  <text x="804" y="329" class="note" data-svg-container="node-page">数据文件稍后再写</text>
+  <rect x="760" y="160" width="290" height="190" rx="12" class="box orange" id="node-page" data-svg-box="" data-svg-padding="12"/>
+  <text x="784" y="204" class="head" data-svg-container="node-page">③ 修改内存页</text>
+  <text x="784" y="246" class="body" data-svg-container="node-page">页不在内存则先读入</text>
+  <text x="784" y="284" class="body" data-svg-container="node-page">修改行并标记脏页</text>
+  <text x="784" y="322" class="note" data-svg-container="node-page">表空间文件稍后刷回</text>
 
-  <rect x="1140" y="165" width="240" height="195" rx="12" class="box purple" id="node-prepare" data-svg-box="" data-svg-padding="12"/>
-  <text x="1164" y="210" class="head" data-svg-container="node-prepare">④ redo</text>
-  <text x="1164" y="254" class="body" data-svg-container="node-prepare">prepare</text>
-  <text x="1164" y="294" class="body" data-svg-container="node-prepare">按策略刷盘</text>
-  <text x="1164" y="329" class="note" data-svg-container="node-prepare">第一阶段</text>
+  <rect x="1110" y="160" width="270" height="190" rx="12" class="box purple" id="node-prepare" data-svg-box="" data-svg-padding="12"/>
+  <text x="1134" y="204" class="head" data-svg-container="node-prepare">④ redo prepare</text>
+  <text x="1134" y="246" class="body" data-svg-container="node-prepare">记录数据页变更</text>
+  <text x="1134" y="284" class="body" data-svg-container="node-prepare">标记 prepare 并刷盘</text>
+  <text x="1134" y="322" class="note" data-svg-container="node-prepare">两阶段提交 · 阶段 1</text>
 
-  <path d="M360 255 H420" class="arrow"/><path d="M720 255 H780" class="arrow"/>
-  <path d="M1080 255 H1140" class="arrow"/>
+  <path d="M350 255 H410" class="arrow"/>
+  <path d="M700 255 H760" class="arrow"/>
+  <path d="M1050 255 H1110" class="arrow"/>
 
-  <rect x="420" y="445" width="300" height="195" rx="12" class="box green" id="node-binlog" data-svg-box="" data-svg-padding="12"/>
-  <text x="444" y="490" class="head" data-svg-container="node-binlog">⑤ 写完整 binlog</text>
-  <text x="444" y="534" class="body" data-svg-container="node-binlog">Server 层事务事件</text>
-  <text x="444" y="574" class="body" data-svg-container="node-binlog">复制与增量恢复</text>
-  <text x="444" y="609" class="note" data-svg-container="node-binlog">sync_binlog 控制同步</text>
+  <rect x="1020" y="450" width="360" height="190" rx="12" class="box green" id="node-binlog" data-svg-box="" data-svg-padding="12"/>
+  <text x="1044" y="494" class="head" data-svg-container="node-binlog">⑤ 写完整 binlog 并刷盘</text>
+  <text x="1044" y="536" class="body" data-svg-container="node-binlog">Server 层记录事务变更事件</text>
+  <text x="1044" y="574" class="body" data-svg-container="node-binlog">主从复制与时间点恢复依据</text>
+  <text x="1044" y="612" class="note" data-svg-container="node-binlog">sync_binlog=1 确保落盘</text>
 
-  <rect x="780" y="445" width="300" height="195" rx="12" class="box green" id="node-commit" data-svg-box="" data-svg-padding="12"/>
-  <text x="804" y="490" class="head" data-svg-container="node-commit">⑥ redo commit</text>
-  <text x="804" y="534" class="body" data-svg-container="node-commit">InnoDB 完成提交</text>
-  <text x="804" y="574" class="body" data-svg-container="node-commit">向客户端返回结果</text>
-  <text x="804" y="609" class="note" data-svg-container="node-commit">第二阶段</text>
+  <rect x="570" y="450" width="360" height="190" rx="12" class="box green" id="node-commit" data-svg-box="" data-svg-padding="12"/>
+  <text x="594" y="494" class="head" data-svg-container="node-commit">⑥ redo commit</text>
+  <text x="594" y="536" class="body" data-svg-container="node-commit">InnoDB 将 redo 标为 commit</text>
+  <text x="594" y="574" class="body" data-svg-container="node-commit">释放行锁并向客户端返回成功</text>
+  <text x="594" y="612" class="note" data-svg-container="node-commit">两阶段提交 · 阶段 2</text>
 
-  <path d="M1260 360 V535 H720" class="arrow"/>
-  <path d="M720 535 H780" class="arrow"/>
-  <text x="1150" y="514" class="note" data-svg-label="">进入第二阶段</text>
+  <rect x="60" y="450" width="420" height="190" rx="12" class="box" id="node-dw" data-svg-box="" data-svg-padding="12"/>
+  <text x="84" y="494" class="head" data-svg-container="node-dw">后台刷脏：Doublewrite 保护</text>
+  <text x="84" y="536" class="body" data-svg-container="node-dw">16KB 脏页先写双写缓冲，再写 .ibd</text>
+  <text x="84" y="574" class="body" data-svg-container="node-dw">防止写半页断电造成页损坏</text>
+  <text x="84" y="612" class="note" data-svg-container="node-dw">先修完整页，再由 redo 重做</text>
 
-  <path d="M60 715 H1380 V960 H60 Z" fill="none" stroke="#e0b48f" stroke-width="2" stroke-dasharray="8 6"/>
-  <text x="88" y="760" class="head" data-svg-label="">崩溃恢复怎样避免两份日志各说各话</text>
+  <path d="M1245 350 V450" class="arrow"/>
+  <text x="1264" y="408" class="note" data-svg-label="">进入阶段 2</text>
+  <path d="M1020 545 H930" class="arrow"/>
 
-  <rect x="90" y="795" width="590" height="125" rx="12" class="box" id="node-crash-before" data-svg-box="" data-svg-padding="12"/>
-  <text x="114" y="838" class="head" data-svg-container="node-crash-before">只有 redo prepare，没有完整 binlog</text>
-  <text x="114" y="882" class="body" data-svg-container="node-crash-before">恢复回滚 prepared 事务，binlog 不产生副本变更</text>
+  <path d="M60 710 H1380 V955 H60 Z" fill="none" stroke="#e0b48f" stroke-width="2" stroke-dasharray="8 6"/>
+  <text x="88" y="754" class="head" data-svg-label="">崩溃恢复怎样避免本机与从库各说各话</text>
 
-  <rect x="750" y="795" width="600" height="125" rx="12" class="box" id="node-crash-after" data-svg-box="" data-svg-padding="12"/>
-  <text x="774" y="838" class="head" data-svg-container="node-crash-after">已有完整 binlog，尚无 redo commit</text>
-  <text x="774" y="882" class="body" data-svg-container="node-crash-after">恢复根据事务标识完成提交，本机与复制流一致</text>
+  <rect x="90" y="790" width="600" height="130" rx="12" class="box" id="node-crash-before" data-svg-box="" data-svg-padding="12"/>
+  <text x="114" y="834" class="head" data-svg-container="node-crash-before">只有 redo prepare，无完整 binlog</text>
+  <text x="114" y="880" class="body" data-svg-container="node-crash-before">恢复时回滚该 prepared 事务，本机与从库都未生效</text>
 
-  <text x="60" y="1005" class="note" data-svg-label="">redo 在修改过程中就会产生并可能提前刷盘；图中只展开 COMMIT 附近的协调步骤</text>
+  <rect x="750" y="790" width="600" height="130" rx="12" class="box" id="node-crash-after" data-svg-box="" data-svg-padding="12"/>
+  <text x="774" y="834" class="head" data-svg-container="node-crash-after">已有完整 binlog，尚无 redo commit</text>
+  <text x="774" y="880" class="body" data-svg-container="node-crash-after">恢复时按 XID 自动提交，本机数据与从库保持一致</text>
+
+  <text x="60" y="1002" class="note" data-svg-label="">redo 在修改过程中就会生成并可能提前刷盘；图中展开的是 COMMIT 附近的协调顺序</text>
 </svg>

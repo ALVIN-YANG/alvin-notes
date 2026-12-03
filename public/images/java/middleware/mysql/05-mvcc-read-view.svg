@@ -1,12 +1,12 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 1050" role="img">
-  <title>MVCC 用 Read View 检查记录版本事务 ID，不可见时沿 undo 回滚指针寻找更早版本</title>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 1060" role="img">
+  <title>MVCC 用 Read View 检查记录版本事务 ID，不可见时沿 undo 回滚指针寻找更早版本，命中首个可见版本即停止</title>
   <defs>
     <marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#d97745"/></marker>
     <style>
       text { font-family: system-ui, -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; fill: #24282f; }
-      .head { font-size: 27px; font-weight: 600; }
-      .body { font-size: 24px; }
-      .note { font-size: 24px; fill: #6b6f76; }
+      .head { font-size: 26px; font-weight: 600; }
+      .body { font-size: 23px; }
+      .note { font-size: 22px; fill: #6b6f76; }
       .box { fill: #fffef9; stroke: #c9c2b2; stroke-width: 2; }
       .blue { fill: #e7edf3; stroke: #b9c6d4; }
       .orange { fill: #f9ecdf; stroke: #e0b48f; }
@@ -15,55 +15,56 @@
       .arrow { fill: none; stroke: #d97745; stroke-width: 3; marker-end: url(#arrow); }
     </style>
   </defs>
-  <rect width="1440" height="1050" fill="#fbfaf6"/>
-  <text x="60" y="68" font-size="38" font-weight="700" data-svg-label="">Read View 决定版本链上哪一份记录可见</text>
-  <text x="60" y="112" class="note" data-svg-label="">示例：creator=70 · 最小活跃 ID=60 · 活跃集合 {60,70,80} · 高水位=100</text>
+  <rect width="1440" height="1060" fill="#fbfaf6"/>
+  <text x="60" y="66" font-size="36" font-weight="700" data-svg-label="">Read View 决定版本链上哪一份记录可见</text>
+  <text x="60" y="108" class="note" data-svg-label="">示例：查询事务 creator=70 · 创建视图时活跃集合 {60, 70, 80} · 最小活跃 ID=60 · 高水位=100</text>
 
-  <rect x="60" y="160" width="460" height="145" rx="12" class="box purple" id="node-current" data-svg-box="" data-svg-padding="12"/>
-  <text x="84" y="204" class="head" data-svg-container="node-current">当前聚簇记录</text>
-  <text x="84" y="248" class="body" data-svg-container="node-current">trx_id=80 · status=2</text>
-  <text x="84" y="280" class="note" data-svg-container="node-current">DB_ROLL_PTR 指向 undo</text>
+  <rect x="60" y="155" width="470" height="148" rx="12" class="box purple" id="node-current" data-svg-box="" data-svg-padding="12"/>
+  <text x="84" y="199" class="head" data-svg-container="node-current">当前聚簇记录（最新行）</text>
+  <text x="84" y="241" class="body" data-svg-container="node-current">trx_id=80 · status=2</text>
+  <text x="84" y="279" class="note" data-svg-container="node-current">80 在活跃集合中 → 不可见</text>
 
-  <rect x="60" y="365" width="460" height="145" rx="12" class="box orange" id="node-old1" data-svg-box="" data-svg-padding="12"/>
+  <rect x="60" y="365" width="470" height="148" rx="12" class="box orange" id="node-old1" data-svg-box="" data-svg-padding="12"/>
   <text x="84" y="409" class="head" data-svg-container="node-old1">undo 构造的历史版本</text>
-  <text x="84" y="453" class="body" data-svg-container="node-old1">trx_id=70 · status=1</text>
-  <text x="84" y="485" class="note" data-svg-container="node-old1">自己的修改可见</text>
+  <text x="84" y="451" class="body" data-svg-container="node-old1">trx_id=60 · status=1</text>
+  <text x="84" y="489" class="note" data-svg-container="node-old1">创建视图时 60 活跃 → 不可见</text>
 
-  <rect x="60" y="570" width="460" height="145" rx="12" class="box green" id="node-old2" data-svg-box="" data-svg-padding="12"/>
-  <text x="84" y="614" class="head" data-svg-container="node-old2">更早的历史版本</text>
-  <text x="84" y="658" class="body" data-svg-container="node-old2">trx_id=55 · status=0</text>
-  <text x="84" y="690" class="note" data-svg-container="node-old2">低于最小活跃 ID，可见</text>
+  <rect x="60" y="575" width="470" height="148" rx="12" class="box green" id="node-old2" data-svg-box="" data-svg-padding="12"/>
+  <text x="84" y="619" class="head" data-svg-container="node-old2">更早的历史版本（命中返回）</text>
+  <text x="84" y="661" class="body" data-svg-container="node-old2">trx_id=55 · status=0</text>
+  <text x="84" y="699" class="note" data-svg-container="node-old2">55 &lt; 60 → 可见，返回并停止遍历</text>
 
-  <path d="M290 305 V365" class="arrow"/><path d="M290 510 V570" class="arrow"/>
-  <text x="315" y="342" class="note" data-svg-label="">80 仍活跃，不可见</text>
-  <text x="315" y="548" class="note" data-svg-label="">继续沿版本链判断</text>
+  <path d="M295 303 V365" class="arrow"/>
+  <path d="M295 513 V575" class="arrow"/>
+  <text x="318" y="341" class="note" data-svg-label="">沿 DB_ROLL_PTR 找旧版</text>
+  <text x="318" y="551" class="note" data-svg-label="">仍不可见，继续回溯</text>
 
-  <path d="M600 160 H1380 V700 H600 Z" fill="none" stroke="#b9c6d4" stroke-width="2"/>
-  <text x="628" y="207" class="head" data-svg-label="">可见性判断按事务 ID 的范围进行</text>
+  <path d="M600 155 H1380 V723 H600 Z" fill="none" stroke="#b9c6d4" stroke-width="2"/>
+  <text x="628" y="202" class="head" data-svg-label="">可见性判断按事务 ID 的四条规则进行</text>
 
-  <rect x="635" y="245" width="710" height="75" rx="12" class="box green" id="node-rule1" data-svg-box="" data-svg-padding="12"/>
-  <text x="659" y="292" class="body" data-svg-container="node-rule1">等于 creator：自己的修改，可见</text>
+  <rect x="635" y="240" width="710" height="80" rx="12" class="box green" id="node-rule1" data-svg-box="" data-svg-padding="12"/>
+  <text x="659" y="289" class="body" data-svg-container="node-rule1">等于 creator（70）：本事务自己的修改，直接可见</text>
 
-  <rect x="635" y="340" width="710" height="75" rx="12" class="box green" id="node-rule2" data-svg-box="" data-svg-padding="12"/>
-  <text x="659" y="387" class="body" data-svg-container="node-rule2">小于最小活跃 ID：可见</text>
+  <rect x="635" y="342" width="710" height="80" rx="12" class="box green" id="node-rule2" data-svg-box="" data-svg-padding="12"/>
+  <text x="659" y="391" class="body" data-svg-container="node-rule2">小于最小活跃 ID（&lt; 60）：创建视图前已提交，可见</text>
 
-  <rect x="635" y="435" width="710" height="75" rx="12" class="box orange" id="node-rule3" data-svg-box="" data-svg-padding="12"/>
-  <text x="659" y="482" class="body" data-svg-container="node-rule3">达到高水位：视图创建后的事务，不可见</text>
+  <rect x="635" y="444" width="710" height="80" rx="12" class="box orange" id="node-rule3" data-svg-box="" data-svg-padding="12"/>
+  <text x="659" y="493" class="body" data-svg-container="node-rule3">达到高水位（≥ 100）：创建视图后开启的事务，不可见</text>
 
-  <rect x="635" y="530" width="710" height="145" rx="12" class="box blue" id="node-rule4" data-svg-box="" data-svg-padding="12"/>
-  <text x="659" y="574" class="body" data-svg-container="node-rule4">位于两者之间：检查活跃集合</text>
-  <text x="659" y="614" class="body" data-svg-container="node-rule4">在集合中不可见；不在集合中且已提交则可见</text>
-  <text x="659" y="649" class="note" data-svg-container="node-rule4">例：60、80 不可见；90 已提交则可见</text>
+  <rect x="635" y="546" width="710" height="145" rx="12" class="box blue" id="node-rule4" data-svg-box="" data-svg-padding="12"/>
+  <text x="659" y="589" class="body" data-svg-container="node-rule4">落在 [60, 100) 区间内：检查是否在活跃集合</text>
+  <text x="659" y="629" class="body" data-svg-container="node-rule4">在集合中（60、80）不可见；不在集合中（如 90）已提交可见</text>
+  <text x="659" y="667" class="note" data-svg-container="node-rule4">注：60 提交释放锁后 80 才写入，行锁防同改一行</text>
 
   <rect x="60" y="790" width="630" height="160" rx="12" class="box blue" id="node-rc" data-svg-box="" data-svg-padding="12"/>
-  <text x="84" y="835" class="head" data-svg-container="node-rc">READ COMMITTED</text>
-  <text x="84" y="879" class="body" data-svg-container="node-rc">每条一致性读建立新 Read View</text>
-  <text x="84" y="919" class="body" data-svg-container="node-rc">同一事务后续查询可看到新提交修改</text>
+  <text x="84" y="834" class="head" data-svg-container="node-rc">READ COMMITTED</text>
+  <text x="84" y="878" class="body" data-svg-container="node-rc">每条普通 SELECT 都重新生成 Read View</text>
+  <text x="84" y="918" class="body" data-svg-container="node-rc">能读到其他事务刚刚提交的新数据</text>
 
   <rect x="750" y="790" width="630" height="160" rx="12" class="box purple" id="node-rr" data-svg-box="" data-svg-padding="12"/>
-  <text x="774" y="835" class="head" data-svg-container="node-rr">REPEATABLE READ</text>
-  <text x="774" y="879" class="body" data-svg-container="node-rr">通常复用第一次一致性读的 Read View</text>
-  <text x="774" y="919" class="body" data-svg-container="node-rr">当前读仍读取最新记录并加锁</text>
+  <text x="774" y="834" class="head" data-svg-container="node-rr">REPEATABLE READ</text>
+  <text x="774" y="878" class="body" data-svg-container="node-rr">整个事务复用首次普通 SELECT 的 Read View</text>
+  <text x="774" y="918" class="body" data-svg-container="node-rr">若本事务执行 UPDATE 改到新行，后续快照读会看到</text>
 
-  <text x="60" y="1005" class="note" data-svg-label="">长事务持续引用旧视图，会推迟 undo purge；普通快照读不加行锁，不代表 FOR UPDATE 也不加</text>
+  <text x="60" y="1008" class="note" data-svg-label="">长事务一直持有旧 Read View，会阻塞 undo purge 清理历史版本，导致 undo 表空间膨胀</text>
 </svg>

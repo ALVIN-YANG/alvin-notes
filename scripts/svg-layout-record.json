@@ -255,31 +255,31 @@
       "mode": "legacy"
     },
     "public/images/java/middleware/mysql/01-architecture.svg": {
-      "sha256": "293093072eb7b106d2c0beadeb1c090e249f1c189614a21ca3591bd1f0a27611",
+      "sha256": "a6f522deea741b4fbae918b555fc8a6bf3f5f6a8e000fe2116450034e61b9fe0",
       "mode": "checked"
     },
     "public/images/java/middleware/mysql/02-pages-btree.svg": {
-      "sha256": "7a40e70970d578456065572b7f5b7858f0433bb1d93b899807fe846b1cdd5b0e",
+      "sha256": "a268b56c9f561d5062b40fa2f33592e4782f373b0e6a59ab4038c43a5b74ae0c",
       "mode": "checked"
     },
     "public/images/java/middleware/mysql/03-memory.svg": {
-      "sha256": "ce4f1552aaeaf7924fa9bae9616e9abc86dc60ba5bd68d49496f1de4f3da2ce8",
+      "sha256": "2fcdd0e8af7412849651da986af5b3e28ab6dbf8d9d93227cb54a76f17251215",
       "mode": "checked"
     },
     "public/images/java/middleware/mysql/04-update-logs.svg": {
-      "sha256": "d23fc47a09ac1f19ad24793f2ffbbd888651ff0073bf9d5af7d1212cf7c4ca65",
+      "sha256": "319cd16b0770c688bc51ab549c95dee78a827754ced630431222013cee31c789",
       "mode": "checked"
     },
     "public/images/java/middleware/mysql/05-mvcc-read-view.svg": {
-      "sha256": "437dccc1787da3846fa9f5335d78dbc9d292ee11fc697f46dc773147c29306dc",
+      "sha256": "3b71abf42ea0c5c44ac7548d0eadee3698b2d9581af2c3b696f974b9d8024b4e",
       "mode": "checked"
     },
     "public/images/java/middleware/mysql/06-locks.svg": {
-      "sha256": "53f778dfba705d06a2625ff7cd7507c2f5a8602daff200a122fd9a5dc0a087bd",
+      "sha256": "a3e4bf81f9ee17713be160538bc5c5ee39baec6773368f4a9d0fafc36f279c97",
       "mode": "checked"
     },
     "public/images/java/middleware/mysql/07-replication-sharding.svg": {
-      "sha256": "a85339cfbb55fb0f0da48c0d00f5224413e15ad868d13da35e89b886fdbf8af4",
+      "sha256": "98ea2578fdd296b471636c95d277263465dcf897bbdb117b575d806194d95092",
       "mode": "checked"
     },
     "public/images/memory-projects/mem0/01-mem0-overview.svg": {
