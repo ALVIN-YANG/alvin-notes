@@ -30,7 +30,7 @@ CREATE TABLE orders (
 - **Server 层（大脑）**：负责建立连接、解析 SQL、制定执行计划、协调执行，以及记录面向全库的逻辑日志 **binlog**。
 - **存储引擎层（仓库）**：负责数据怎么落盘、索引怎么组织、内存页怎么缓存，以及事务、锁和崩溃恢复。MySQL 采用插件式引擎架构，但业务表几乎统一使用 **InnoDB**。
 
-![MySQL Server 与 InnoDB 的查询、更新链路](/images/java/middleware/mysql/01-architecture.svg)
+[![MySQL Server 与 InnoDB 的架构总览，包含 SQL 往返、页读写和两阶段提交](/images/java/middleware/mysql/01-architecture.svg)](/images/java/middleware/mysql/01-architecture.svg)
 
 ### 1.1 一条 SQL 怎样穿过 Server 层
 
