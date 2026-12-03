@@ -2561,6 +2561,7 @@ body:has(.reading-heading) .sl-markdown-content :is(h2, h3, h4, h5, h6)[id] { sc
   white-space: nowrap;
 }
 .article-panel-body { padding-block: .35rem; }
+.article-panel-nav .article-panel-label { font-size: 1rem; }
 .article-panel-nav .article-panel-body ul li { border: 0; }
 .article-panel-nav .article-panel-body li li { margin-inline-start: .9rem; padding-inline-start: 0; }
 .article-panel-nav .article-panel-body summary {
@@ -2577,6 +2578,7 @@ body:has(.reading-heading) .sl-markdown-content :is(h2, h3, h4, h5, h6)[id] { sc
 }
 .article-panel-nav .article-panel-body details[open] > summary::before { transform: rotate(90deg); }
 .article-panel-nav .article-panel-body a {
+  font-size: 1rem;
   padding: .35rem .25rem .35rem 1rem;
   line-height: 1.45;
 }
