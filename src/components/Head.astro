@@ -19,7 +19,8 @@ const enableAds = !isPhoenix && Boolean(articleJsonLd)
 <script is:inline>
   try {
     const size = localStorage.getItem('alvin-article-size');
-    if (['medium', 'large', 'xlarge'].includes(size)) document.documentElement.dataset.articleSize = size;
+    if (size === 'xlarge') document.documentElement.dataset.articleSize = 'large';
+    else if (['small', 'medium', 'large'].includes(size)) document.documentElement.dataset.articleSize = size;
   } catch { /* Use the default size if storage is unavailable. */ }
 </script>
 {!isPhoenix && <meta name="google-adsense-account" content="ca-pub-5340951184052106" />}

@@ -1,4 +1,5 @@
 ---
+import { hasArticleLayout } from '../lib/article-layout';
 import PageViewCount from './PageViewCount.astro';
 import ArticleReader from './ArticleReader.astro';
 import ArticleFontSize from './ArticleFontSize.astro';
@@ -20,8 +21,8 @@ const toPlainText = (value: string) => value
   .trim();
 
 const plainText = toPlainText(body);
-const showReader = slug !== '' && entry.data.template !== 'splash'
-  && !slug.startsWith('tools/') && Boolean(plainText);
+const readingPage = hasArticleLayout(Astro.locals.starlightRoute);
+const showReader = readingPage && Boolean(plainText);
 
 const chineseCharacters = (plainText.match(/[\u3400-\u9fff]/g) || []).length;
 const latinWords = (plainText.match(/[A-Za-z][A-Za-z'-]*/g) || []).length;
@@ -54,13 +55,13 @@ const formatDate = (date: Date) => new Intl.DateTimeFormat('zh-CN', {
   hidePageTitle ? (
     <span class="page-title-placeholder" aria-hidden="true"></span>
   ) : (
-    <header class:list={["article-heading", { "reading-heading": showReader, "primer-heading": isSystemDesign || isPhoenix, "phoenix-heading": isPhoenix }]}>
+    <header class:list={["article-heading", { "reading-heading": readingPage, "primer-heading": isSystemDesign || isPhoenix, "phoenix-heading": isPhoenix }]}>
       {isSystemDesign && <a class="primer-book-label" href="/system-design/">系统设计入门 · 中文文档</a>}
       {isPhoenix && <p class="phoenix-credit">周志明《凤凰架构》 · 免费阅读 · <a href="/phoenix/#协议">CC BY-NC-SA 4.0</a></p>}
       <h1 id="_top">{entry.data.title}</h1>
       {
-        (primaryDate || showReadingTime || showViewCount) && (
-          <p class="article-meta">
+        (primaryDate || showReadingTime || showViewCount || showReader) && (
+          <div class="article-meta">
             {
               dateItems.map((item, index) => (
                 <>
@@ -76,10 +77,10 @@ const formatDate = (date: Date) => new Intl.DateTimeFormat('zh-CN', {
                 <PageViewCount path={Astro.url.pathname} withSeparator={Boolean(primaryDate || showReadingTime)} />
               )
             }
-          </p>
+            {showReader && <div class="article-reading-controls"><ArticleReader /><ArticleFontSize /></div>}
+          </div>
         )
       }
-      {showReader && <div class="article-reading-controls"><ArticleReader /><ArticleFontSize /></div>}
     </header>
   )
 }
