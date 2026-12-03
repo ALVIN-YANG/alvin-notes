@@ -21,9 +21,42 @@ const { side, label } = Astro.props;
   if (nav) {
     // The mobile menu already controls visibility. Show its tree on first open.
     const desktop = matchMedia('(min-width: 50rem)');
-    const syncNav = () => { nav.open = !desktop.matches; };
+    const hover = matchMedia('(any-hover: hover)');
+    let hoverTimer: number | undefined;
+    let previewing = false;
+    const cancelPreview = () => {
+      window.clearTimeout(hoverTimer);
+      previewing = false;
+    };
+    const syncNav = () => {
+      cancelPreview();
+      nav.open = !desktop.matches;
+    };
     syncNav();
     desktop.addEventListener('change', syncNav);
+
+    nav.addEventListener('pointerenter', (event) => {
+      if (event.pointerType !== 'mouse' || !desktop.matches || !hover.matches || nav.open) return;
+      // Give a direct click time to activate the native disclosure.
+      hoverTimer = window.setTimeout(() => {
+        previewing = true;
+        nav.open = true;
+      }, 160);
+    });
+    nav.querySelector('summary')?.addEventListener('click', cancelPreview);
+    nav.addEventListener('pointerleave', () => {
+      window.clearTimeout(hoverTimer);
+      if (previewing && !nav.querySelector(':focus-visible')) {
+        previewing = false;
+        nav.open = false;
+      }
+    });
+    nav.addEventListener('focusout', (event) => {
+      if (previewing && !nav.matches(':hover') && !nav.contains(event.relatedTarget as Node | null)) {
+        previewing = false;
+        nav.open = false;
+      }
+    });
   }
   for (const panel of document.querySelectorAll<HTMLDetailsElement>('.article-panel')) {
     panel.addEventListener('keydown', (event) => {

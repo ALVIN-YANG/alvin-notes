@@ -1,19 +1,30 @@
 import assert from 'node:assert/strict';
-import test from 'node:test';
+import { after, before, test } from 'node:test';
 import { preview } from 'astro';
 import { chromium } from 'playwright';
 
 // Run after npm run build to exercise the CSS and HTML shipped to readers.
-test('文章两侧独立开合，正文不重排，当前文章只改变字色', async (t) => {
-  const site = await preview({ server: { host: '127.0.0.1', port: 0 }, logLevel: 'silent' });
-  t.after(() => site.stop());
-  const browser = await chromium.launch({ channel: process.env.PLAYWRIGHT_CHANNEL });
-  t.after(() => browser.close());
-  const page = await browser.newPage({ viewport: { width: 1440, height: 900 }, reducedMotion: 'reduce' });
-  await page.route(/^https:\/\//, route => route.abort());
-  await page.goto(`http://127.0.0.1:${site.server.address().port}/system-design/cache/`);
-  await page.evaluate(() => document.fonts.ready);
+let site, browser;
+before(async () => {
+  site = await preview({ server: { host: '127.0.0.1', port: 0 }, logLevel: 'silent' });
+  browser = await chromium.launch({ channel: process.env.PLAYWRIGHT_CHANNEL });
+});
+after(async () => {
+  await browser?.close();
+  await site?.stop();
+});
 
+async function visit(t, path, options = {}) {
+  const page = await browser.newPage({ viewport: { width: 1440, height: 900 }, reducedMotion: 'reduce', ...options });
+  t.after(() => page.close());
+  await page.route(/^https:\/\//, route => route.abort());
+  await page.goto(`http://127.0.0.1:${site.server.address().port}${path}`);
+  await page.evaluate(() => document.fonts.ready);
+  return page;
+}
+
+test('文章两侧独立开合，正文不重排，当前文章只改变字色', async (t) => {
+  const page = await visit(t, '/system-design/cache/');
   const article = page.locator('.sl-markdown-content');
   const nav = page.locator('.article-panel-nav');
   const outline = page.locator('.article-panel-outline');
@@ -44,4 +55,40 @@ test('文章两侧独立开合，正文不重排，当前文章只改变字色',
   assert.equal(await nav.evaluate(panel => panel.open), true);
   assert.equal(await outline.evaluate(panel => panel.open), false);
   assert.deepEqual(await article.boundingBox(), initial);
+});
+
+test('桌面悬停临时展开目录，点击和键盘仍可独立开合', async (t) => {
+  const page = await visit(t, '/middleware/');
+  const nav = page.locator('.article-panel-nav');
+  const summary = nav.locator(':scope > summary');
+  const selected = nav.getByRole('link', { name: '中间件选型总览' });
+  const article = page.locator('.sl-markdown-content');
+  const original = await article.boundingBox();
+
+  await summary.hover();
+  await selected.waitFor();
+  await selected.hover();
+  assert.equal(await selected.evaluate(link => getComputedStyle(link).fontSize), '16px');
+  assert.equal(await selected.evaluate(link => getComputedStyle(link).backgroundColor), 'rgba(0, 0, 0, 0)');
+  assert.deepEqual(await article.boundingBox(), original);
+  await page.mouse.move(750, 450);
+  await selected.waitFor({ state: 'hidden' });
+
+  await summary.click();
+  await page.mouse.move(750, 450);
+  assert.ok(await selected.isVisible());
+  await summary.press('Escape');
+  await selected.waitFor({ state: 'hidden' });
+  await summary.press('Enter');
+  await selected.waitFor();
+});
+
+test('触屏轻点双箭头可以打开和收起目录', async (t) => {
+  const page = await visit(t, '/middleware/', { hasTouch: true, isMobile: true, viewport: { width: 1024, height: 768 } });
+  const summary = page.locator('.article-panel-nav > summary');
+  const selected = page.locator('.article-panel-nav a[aria-current="page"]');
+  await summary.tap();
+  await selected.waitFor();
+  await summary.tap();
+  await selected.waitFor({ state: 'hidden' });
 });
