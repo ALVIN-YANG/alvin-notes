@@ -33,14 +33,6 @@
         {
           "question": "hybrid-retrieval",
           "prompt": "多种召回方式怎样判断并融合结果。"
-        },
-        {
-          "question": "mysql-bplus-tree",
-          "prompt": "回表"
-        },
-        {
-          "question": "mysql-index-plan",
-          "prompt": "对 MySQL 中的索引有什么了解"
         }
       ],
       "verifiedAt": "2026-10-16"
@@ -452,14 +444,6 @@
         {
           "question": "oom-cpu-diagnosis",
           "prompt": "突然报 OOM，且 CPU 飙高"
-        },
-        {
-          "question": "mysql-mvcc-isolation",
-          "prompt": "数据库的事务是什么"
-        },
-        {
-          "question": "mysql-bplus-tree",
-          "prompt": "MySQL 为什么用 B+ 树"
         }
       ],
       "verifiedAt": "2026-10-16"
@@ -694,10 +678,6 @@
         {
           "question": "go-gmp-scheduling",
           "prompt": "gmp调度原理"
-        },
-        {
-          "question": "mysql-mvcc-isolation",
-          "prompt": "事务隔离级别"
         }
       ],
       "verifiedAt": "2026-10-16"
@@ -1911,14 +1891,6 @@
       "verifiedAt": "2026-10-16",
       "observations": [
         {
-          "question": "mysql-bplus-tree",
-          "prompt": "MySQL中B+树索引特点"
-        },
-        {
-          "question": "mysql-locking",
-          "prompt": "MySQL 乐观锁、悲观锁的场景；什么情况下会加行锁"
-        },
-        {
           "question": "ai-coding-verification",
           "prompt": "总结一套AI Coding使用经验"
         },
@@ -1979,18 +1951,6 @@
       "kind": "candidate-report",
       "verifiedAt": "2026-10-16",
       "observations": [
-        {
-          "question": "mysql-mvcc-isolation",
-          "prompt": "事务的ACID特性；MVCC怎么做的"
-        },
-        {
-          "question": "mysql-bplus-tree",
-          "prompt": "MySQL数据结构为什么是B+树"
-        },
-        {
-          "question": "mysql-logs",
-          "prompt": "MySQL的三个日志的用途"
-        },
         {
           "question": "redis-cache-failures",
           "prompt": "redis的缓存击穿，缓存穿透，缓存雪崩"
@@ -2110,14 +2070,6 @@
         {
           "question": "java-hashmap",
           "prompt": "HashMap 是什么结构"
-        },
-        {
-          "question": "mysql-bplus-tree",
-          "prompt": "MySQL B+树索引结构"
-        },
-        {
-          "question": "mysql-index-plan",
-          "prompt": "联合索引什么时候用"
         },
         {
           "question": "agent-capacity-planning",
@@ -2312,14 +2264,6 @@
       "verifiedAt": "2026-10-16",
       "observations": [
         {
-          "question": "mysql-deep-pagination",
-          "prompt": "深度分页查询慢"
-        },
-        {
-          "question": "mysql-bplus-tree",
-          "prompt": "为什么是B+树，而不是红黑树"
-        },
-        {
           "question": "java-hashmap",
           "prompt": "HashMap的1.8和1.7相比"
         },
@@ -2483,14 +2427,6 @@
           "prompt": "消息积压问题如何处理"
         },
         {
-          "question": "mysql-index-plan",
-          "prompt": "索引失效的场景"
-        },
-        {
-          "question": "mysql-bplus-tree",
-          "prompt": "B+树范围查询的优势"
-        },
-        {
           "question": "mcp-transports",
           "prompt": "MCP底层协议是什么"
         },
@@ -2539,10 +2475,6 @@
         {
           "question": "java-locks",
           "prompt": "Synchronized关键字和ReentrantLock"
-        },
-        {
-          "question": "mysql-index-plan",
-          "prompt": "最左匹配前缀举例说明"
         }
       ],
       "verifiedAt": "2026-10-16"
@@ -2651,10 +2583,6 @@
         {
           "question": "nonlinear-runtime",
           "prompt": "一万个输入需 200ms，十万个却需 20s，怎样排查。"
-        },
-        {
-          "question": "mysql-index-plan",
-          "prompt": "WHERE 条件下联合索引不能有效使用的情况。"
         },
         {
           "question": "zero-copy",
@@ -2813,10 +2741,6 @@
         {
           "question": "tcp-handshake",
           "prompt": "TCP 建连与连接关闭。"
-        },
-        {
-          "question": "mysql-bplus-tree",
-          "prompt": "MySQL 的 B+ 树结构。"
         },
         {
           "question": "ai-coding-verification",

@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 1000" role="img">
+  <title>记录锁锁索引记录，间隙锁锁记录之间，next-key 锁是记录及前面间隙，插入意向锁用于并发插入不同位置</title>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#d97745"/></marker>
+    <style>
+      text { font-family: system-ui, -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; fill: #24282f; }
+      .head { font-size: 27px; font-weight: 600; }
+      .body { font-size: 24px; }
+      .note { font-size: 24px; fill: #6b6f76; }
+      .box { fill: #fffef9; stroke: #c9c2b2; stroke-width: 2; }
+      .blue { fill: #e7edf3; stroke: #b9c6d4; }
+      .orange { fill: #f9ecdf; stroke: #e0b48f; }
+      .purple { fill: #efe9f4; stroke: #c3b4d6; }
+      .green { fill: #e4ecdf; stroke: #a9c0a4; }
+      .arrow { fill: none; stroke: #d97745; stroke-width: 3; marker-end: url(#arrow); }
+    </style>
+  </defs>
+  <rect width="1440" height="1000" fill="#fbfaf6"/>
+  <text x="60" y="68" font-size="38" font-weight="700" data-svg-label="">InnoDB 的“行锁”落在索引记录与间隙上</text>
+  <text x="60" y="112" class="note" data-svg-label="">示例索引值：10、11、13、20 · 实际范围取决于访问路径、唯一性和隔离级别</text>
+
+  <line x1="140" y1="245" x2="1300" y2="245" stroke="#8a8f98" stroke-width="4"/>
+  <g font-size="26" font-weight="600">
+    <circle cx="260" cy="245" r="16" fill="#d97745"/><text x="246" y="205" data-svg-label="">10</text>
+    <circle cx="520" cy="245" r="16" fill="#d97745"/><text x="506" y="205" data-svg-label="">11</text>
+    <circle cx="780" cy="245" r="16" fill="#d97745"/><text x="766" y="205" data-svg-label="">13</text>
+    <circle cx="1040" cy="245" r="16" fill="#d97745"/><text x="1026" y="205" data-svg-label="">20</text>
+  </g>
+  <text x="1280" y="285" class="note" data-svg-label="">索引顺序</text>
+
+  <rect x="90" y="335" width="290" height="195" rx="12" class="box green" id="node-record" data-svg-box="" data-svg-padding="12"/>
+  <text x="114" y="379" class="head" data-svg-container="node-record">记录锁</text>
+  <text x="114" y="423" class="body" data-svg-container="node-record">只锁索引记录 11</text>
+  <text x="114" y="463" class="body" data-svg-container="node-record">唯一索引完整等值查</text>
+  <text x="114" y="498" class="note" data-svg-container="node-record">RR 下通常可不加间隙</text>
+  <path d="M235 335 L500 260" class="arrow"/>
+
+  <rect x="415" y="335" width="290" height="195" rx="12" class="box blue" id="node-gap" data-svg-box="" data-svg-padding="12"/>
+  <text x="439" y="379" class="head" data-svg-container="node-gap">间隙锁</text>
+  <text x="439" y="423" class="body" data-svg-container="node-gap">锁开区间 (11, 13)</text>
+  <text x="439" y="463" class="body" data-svg-container="node-gap">阻止插入索引值 12</text>
+  <text x="439" y="498" class="note" data-svg-container="node-gap">不修改已有的 11 或 13</text>
+  <path d="M560 335 L650 260" class="arrow"/>
+
+  <rect x="740" y="335" width="290" height="195" rx="12" class="box orange" id="node-next" data-svg-box="" data-svg-padding="12"/>
+  <text x="764" y="379" class="head" data-svg-container="node-next">Next-Key 锁</text>
+  <text x="764" y="423" class="body" data-svg-container="node-next">记录 + 前面的间隙</text>
+  <text x="764" y="463" class="body" data-svg-container="node-next">区间 (11, 13]</text>
+  <text x="764" y="498" class="note" data-svg-container="node-next">RR 当前读限制幻行</text>
+  <path d="M885 335 L800 260" class="arrow"/>
+
+  <rect x="1065" y="335" width="290" height="195" rx="12" class="box purple" id="node-insert" data-svg-box="" data-svg-padding="12"/>
+  <text x="1089" y="379" class="head" data-svg-container="node-insert">插入意向锁</text>
+  <text x="1089" y="423" class="body" data-svg-container="node-insert">插入前设置的间隙锁</text>
+  <text x="1089" y="463" class="body" data-svg-container="node-insert">不同位置可并存</text>
+  <text x="1089" y="498" class="note" data-svg-container="node-insert">已锁间隙则等待</text>
+
+  <rect x="60" y="605" width="640" height="285" rx="12" class="box" id="node-rules" data-svg-box="" data-svg-padding="12"/>
+  <text x="84" y="650" class="head" data-svg-container="node-rules">不要只背“有主键就只锁一行”</text>
+  <text x="84" y="695" class="body" data-svg-container="node-rules">普通快照 SELECT：通常不加记录锁</text>
+  <text x="84" y="738" class="body" data-svg-container="node-rules">FOR UPDATE / UPDATE：读取当前版本并加锁</text>
+  <text x="84" y="781" class="body" data-svg-container="node-rules">非唯一或范围条件：可能继续锁间隙</text>
+  <text x="84" y="824" class="body" data-svg-container="node-rules">无合适索引：扫描与锁定范围可能显著扩大</text>
+  <text x="84" y="859" class="note" data-svg-container="node-rules">RC 与 RR 对不匹配记录、间隙的处理也不同</text>
+
+  <rect x="750" y="605" width="630" height="285" rx="12" class="box" id="node-intention" data-svg-box="" data-svg-padding="12"/>
+  <text x="774" y="650" class="head" data-svg-container="node-intention">意向锁解决表锁与行锁的协调</text>
+  <text x="774" y="695" class="body" data-svg-container="node-intention">IS：准备在部分行上加 S 锁</text>
+  <text x="774" y="738" class="body" data-svg-container="node-intention">IX：准备在部分行上加 X 锁</text>
+  <text x="774" y="781" class="body" data-svg-container="node-intention">IS / IX 彼此兼容，不等于锁住全表</text>
+  <text x="774" y="824" class="body" data-svg-container="node-intention">它们主要与整表 S / X 请求判断冲突</text>
+  <text x="774" y="859" class="note" data-svg-container="node-intention">DDL 还需另外分析元数据锁 MDL</text>
+
+  <text x="60" y="945" class="note" data-svg-label="">排查时看 SHOW ENGINE INNODB STATUS 与 performance_schema.data_locks，而不是只看 SQL 的 WHERE 字段</text>
+</svg>

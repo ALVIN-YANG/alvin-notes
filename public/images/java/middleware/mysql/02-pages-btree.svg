@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 1050" role="img">
+  <title>InnoDB B+ 树内部页负责路由，聚簇索引叶子保存整行，二级索引叶子保存索引键与主键</title>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#d97745"/></marker>
+    <style>
+      text { font-family: system-ui, -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; fill: #24282f; }
+      .head { font-size: 27px; font-weight: 600; }
+      .body { font-size: 24px; }
+      .note { font-size: 24px; fill: #6b6f76; }
+      .box { fill: #fffef9; stroke: #c9c2b2; stroke-width: 2; }
+      .blue { fill: #e7edf3; stroke: #b9c6d4; }
+      .orange { fill: #f9ecdf; stroke: #e0b48f; }
+      .green { fill: #e4ecdf; stroke: #a9c0a4; }
+      .arrow { fill: none; stroke: #d97745; stroke-width: 3; marker-end: url(#arrow); }
+      .dash { fill: none; stroke: #8a8f98; stroke-width: 2; stroke-dasharray: 8 6; }
+    </style>
+  </defs>
+  <rect width="1440" height="1050" fill="#fbfaf6"/>
+  <text x="60" y="68" font-size="38" font-weight="700" data-svg-label="">页是缓存与 I/O 单位，B+ 树负责定位页</text>
+  <text x="60" y="112" class="note" data-svg-label="">默认 16KB；聚簇索引叶子是数据页，二级索引缺少查询列时按主键回表</text>
+
+  <rect x="60" y="150" width="800" height="65" rx="12" class="box blue" id="node-page" data-svg-box="" data-svg-padding="12"/>
+  <text x="84" y="192" class="body" data-svg-container="node-page">聚簇索引 PRIMARY(id)：内部页只保存路由键与子页指针</text>
+
+  <rect x="335" y="260" width="250" height="105" rx="12" class="box orange" id="node-root" data-svg-box="" data-svg-padding="12"/>
+  <text x="359" y="303" class="head" data-svg-container="node-root">根页 · 16KB</text>
+  <text x="359" y="342" class="body" data-svg-container="node-root">路由键：1000</text>
+
+  <rect x="95" y="440" width="300" height="125" rx="12" class="box green" id="node-left" data-svg-box="" data-svg-padding="12"/>
+  <text x="119" y="483" class="head" data-svg-container="node-left">叶子页 · id &lt; 1000</text>
+  <text x="119" y="526" class="body" data-svg-container="node-left">id=998 · status=1</text>
+
+  <rect x="525" y="440" width="300" height="125" rx="12" class="box green" id="node-right" data-svg-box="" data-svg-padding="12"/>
+  <text x="549" y="483" class="head" data-svg-container="node-right">叶子页 · id ≥ 1000</text>
+  <text x="549" y="526" class="body" data-svg-container="node-right">id=1001 · 完整订单行</text>
+
+  <path d="M400 365 L250 440" class="arrow"/><path d="M520 365 L675 440" class="arrow"/>
+  <path d="M395 502 H525" class="dash"/>
+  <text x="411" y="485" class="note" data-svg-label="">有序连接</text>
+
+  <rect x="95" y="640" width="730" height="100" rx="12" class="box" id="node-row" data-svg-box="" data-svg-padding="12"/>
+  <text x="119" y="681" class="body" data-svg-container="node-row">叶子记录：id + user_id + status + amount + ...</text>
+  <text x="119" y="720" class="note" data-svg-container="node-row">找到聚簇索引叶子，就找到整行，不需要另查数据文件地址</text>
+
+  <rect x="930" y="260" width="450" height="210" rx="12" class="box orange" id="node-secondary" data-svg-box="" data-svg-padding="12"/>
+  <text x="954" y="305" class="head" data-svg-container="node-secondary">二级索引叶子记录</text>
+  <text x="954" y="352" class="body" data-svg-container="node-secondary">user_id=42 · status=1</text>
+  <text x="954" y="394" class="body" data-svg-container="node-secondary">id=1001</text>
+  <text x="954" y="438" class="note" data-svg-container="node-secondary">索引键 + 主键，不含完整 amount</text>
+
+  <rect x="930" y="585" width="450" height="155" rx="12" class="box blue" id="node-cover" data-svg-box="" data-svg-padding="12"/>
+  <text x="954" y="629" class="head" data-svg-container="node-cover">两种结果</text>
+  <text x="954" y="672" class="body" data-svg-container="node-cover">只取 id、status：索引已覆盖</text>
+  <text x="954" y="713" class="body" data-svg-container="node-cover">还要 amount：按 id 回表</text>
+
+  <path d="M1155 470 V520 H825" class="arrow"/>
+  <text x="920" y="560" class="note" data-svg-label="">缺少 amount，按 id 回表</text>
+
+  <rect x="60" y="825" width="1320" height="160" rx="12" class="box" id="node-note" data-svg-box="" data-svg-padding="12"/>
+  <text x="84" y="870" class="head" data-svg-container="node-note">为什么范围查询也适合 B+ 树</text>
+  <text x="84" y="914" class="body" data-svg-container="node-note">内部页逐层缩小范围，叶子页按键有序连接；定位起点后可沿叶子层继续扫描</text>
+  <text x="84" y="953" class="note" data-svg-container="node-note">主键越长，所有二级索引叶子携带的主键也越宽；回表过多时优化器可能改选全表扫描</text>
+</svg>

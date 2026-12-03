@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 1000" role="img">
+  <title>Buffer Pool 缓存页，Change Buffer 延后合并非唯一二级索引变更，自适应哈希加速热点等值查找</title>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#d97745"/></marker>
+    <style>
+      text { font-family: system-ui, -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; fill: #24282f; }
+      .head { font-size: 27px; font-weight: 600; }
+      .body { font-size: 24px; }
+      .note { font-size: 24px; fill: #6b6f76; }
+      .box { fill: #fffef9; stroke: #c9c2b2; stroke-width: 2; }
+      .blue { fill: #e7edf3; stroke: #b9c6d4; }
+      .orange { fill: #f9ecdf; stroke: #e0b48f; }
+      .purple { fill: #efe9f4; stroke: #c3b4d6; }
+      .green { fill: #e4ecdf; stroke: #a9c0a4; }
+      .arrow { fill: none; stroke: #d97745; stroke-width: 3; marker-end: url(#arrow); }
+      .dash { fill: none; stroke: #8a8f98; stroke-width: 2; stroke-dasharray: 8 6; }
+    </style>
+  </defs>
+  <rect width="1440" height="1000" fill="#fbfaf6"/>
+  <text x="60" y="68" font-size="38" font-weight="700" data-svg-label="">三种内存机制，各自减少不同成本</text>
+  <text x="60" y="112" class="note" data-svg-label="">Buffer Pool 减少页读取；Change Buffer 减少二级索引随机读；AHI 缩短热点等值定位</text>
+
+  <path d="M60 160 H650 V770 H60 Z" fill="none" stroke="#b9c6d4" stroke-width="2"/>
+  <text x="88" y="198" class="head" data-svg-label="">① Buffer Pool：页缓存与脏页</text>
+
+  <rect x="95" y="250" width="250" height="160" rx="12" class="box green" id="node-young" data-svg-box="" data-svg-padding="12"/>
+  <text x="119" y="294" class="head" data-svg-container="node-young">young 区</text>
+  <text x="119" y="338" class="body" data-svg-container="node-young">近期反复访问</text>
+  <text x="119" y="379" class="body" data-svg-container="node-young">热点页更久保留</text>
+
+  <rect x="390" y="250" width="225" height="160" rx="12" class="box blue" id="node-old" data-svg-box="" data-svg-padding="12"/>
+  <text x="414" y="294" class="head" data-svg-container="node-old">old 区</text>
+  <text x="414" y="338" class="body" data-svg-container="node-old">新页先到这里</text>
+  <text x="414" y="379" class="body" data-svg-container="node-old">默认约占 3/8</text>
+
+  <path d="M390 330 H345" class="arrow"/>
+  <text x="315" y="237" class="note" data-svg-label="">满足再次访问条件才提升</text>
+
+  <rect x="95" y="475" width="250" height="145" rx="12" class="box orange" id="node-dirty" data-svg-box="" data-svg-padding="12"/>
+  <text x="119" y="519" class="head" data-svg-container="node-dirty">UPDATE</text>
+  <text x="119" y="561" class="body" data-svg-container="node-dirty">修改内存页</text>
+  <text x="119" y="600" class="body" data-svg-container="node-dirty">标记 dirty</text>
+
+  <rect x="390" y="475" width="225" height="145" rx="12" class="box purple" id="node-redo" data-svg-box="" data-svg-padding="12"/>
+  <text x="414" y="519" class="head" data-svg-container="node-redo">redo</text>
+  <text x="414" y="561" class="body" data-svg-container="node-redo">先保证可恢复</text>
+  <text x="414" y="600" class="body" data-svg-container="node-redo">脏页稍后刷回</text>
+
+  <path d="M345 548 H390" class="arrow"/>
+  <path d="M220 620 V685" class="arrow"/>
+  <text x="242" y="672" class="note" data-svg-label="">后台刷数据页</text>
+
+  <rect x="95" y="685" width="520" height="70" rx="12" class="box" id="node-disk" data-svg-box="" data-svg-padding="12"/>
+  <text x="119" y="728" class="body" data-svg-container="node-disk">表空间：数据页稍后刷回</text>
+
+  <path d="M700 160 H1020 V770 H700 Z" fill="none" stroke="#e0b48f" stroke-width="2"/>
+  <text x="724" y="207" class="head" data-svg-label="">② Change Buffer</text>
+  <rect x="730" y="250" width="260" height="185" rx="12" class="box orange" id="node-change" data-svg-box="" data-svg-padding="12"/>
+  <text x="754" y="294" class="head" data-svg-container="node-change">目标页不在内存</text>
+  <text x="754" y="338" class="body" data-svg-container="node-change">暂存非唯一</text>
+  <text x="754" y="378" class="body" data-svg-container="node-change">二级索引变更</text>
+  <text x="754" y="412" class="note" data-svg-container="node-change">不是暂存整行</text>
+  <rect x="730" y="500" width="260" height="165" rx="12" class="box green" id="node-merge" data-svg-box="" data-svg-padding="12"/>
+  <text x="754" y="544" class="head" data-svg-container="node-merge">以后读入目标页</text>
+  <text x="754" y="588" class="body" data-svg-container="node-merge">再合并变更</text>
+  <text x="754" y="628" class="body" data-svg-container="node-merge">减少随机读</text>
+  <path d="M860 435 V500" class="arrow"/>
+  <text x="728" y="716" class="note" data-svg-label="">唯一性检查不能延后；</text>
+  <text x="728" y="750" class="note" data-svg-label="">8.4 默认不启用缓冲</text>
+
+  <path d="M1070 160 H1380 V770 H1070 Z" fill="none" stroke="#c3b4d6" stroke-width="2"/>
+  <text x="1094" y="207" class="head" data-svg-label="">③ 自适应哈希</text>
+  <rect x="1100" y="250" width="250" height="155" rx="12" class="box purple" id="node-observe" data-svg-box="" data-svg-padding="12"/>
+  <text x="1124" y="294" class="head" data-svg-container="node-observe">观察访问模式</text>
+  <text x="1124" y="338" class="body" data-svg-container="node-observe">热点页 + 等值查</text>
+  <text x="1124" y="377" class="body" data-svg-container="node-observe">按需建立 Hash</text>
+  <rect x="1100" y="470" width="250" height="195" rx="12" class="box blue" id="node-hash" data-svg-box="" data-svg-padding="12"/>
+  <text x="1124" y="514" class="head" data-svg-container="node-hash">直接定位部分键</text>
+  <text x="1124" y="558" class="body" data-svg-container="node-hash">只存在内存中</text>
+  <text x="1124" y="598" class="body" data-svg-container="node-hash">不支持范围扫描</text>
+  <text x="1124" y="638" class="body" data-svg-container="node-hash">高争用时需评估</text>
+  <path d="M1225 405 V470" class="arrow"/>
+
+  <rect x="60" y="835" width="1320" height="110" rx="12" class="box" id="node-bottom" data-svg-box="" data-svg-padding="12"/>
+  <text x="84" y="878" class="body" data-svg-container="node-bottom">不要把三者混为一谈：Buffer Pool 缓存页，Change Buffer 缓存索引变更，AHI 缓存查找路径</text>
+  <text x="84" y="918" class="note" data-svg-container="node-bottom">它们都可能占用内存或引入争用；开关与容量必须结合真实读写负载验证</text>
+</svg>

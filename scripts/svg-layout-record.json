@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "checkerHash": "fd38b3d4243af074ef927c82b077e0b6b7496fd14d0273ead1225814d9ae0c04",
+  "checkerHash": "04153843762c06b1ad555e924a386834dd4a1b14115c837c1ff1935974eda7aa",
   "files": {
     "public/images/ai/agent-memory-landscape/02-claude-code.svg": {
       "sha256": "84015405faf04e2bbc59ef3824c3e9778ee14872b7ea150b85421545252e3239",
@@ -209,6 +209,34 @@
     "public/images/claw/vertex-ai-protocols.svg": {
       "sha256": "edbacc711ac01358a0b54070b1dea745fd3a6e1fae1073979a0b89b10915a2e9",
       "mode": "legacy"
+    },
+    "public/images/java/middleware/mysql/01-architecture.svg": {
+      "sha256": "293093072eb7b106d2c0beadeb1c090e249f1c189614a21ca3591bd1f0a27611",
+      "mode": "checked"
+    },
+    "public/images/java/middleware/mysql/02-pages-btree.svg": {
+      "sha256": "7a40e70970d578456065572b7f5b7858f0433bb1d93b899807fe846b1cdd5b0e",
+      "mode": "checked"
+    },
+    "public/images/java/middleware/mysql/03-memory.svg": {
+      "sha256": "ce4f1552aaeaf7924fa9bae9616e9abc86dc60ba5bd68d49496f1de4f3da2ce8",
+      "mode": "checked"
+    },
+    "public/images/java/middleware/mysql/04-update-logs.svg": {
+      "sha256": "d23fc47a09ac1f19ad24793f2ffbbd888651ff0073bf9d5af7d1212cf7c4ca65",
+      "mode": "checked"
+    },
+    "public/images/java/middleware/mysql/05-mvcc-read-view.svg": {
+      "sha256": "437dccc1787da3846fa9f5335d78dbc9d292ee11fc697f46dc773147c29306dc",
+      "mode": "checked"
+    },
+    "public/images/java/middleware/mysql/06-locks.svg": {
+      "sha256": "53f778dfba705d06a2625ff7cd7507c2f5a8602daff200a122fd9a5dc0a087bd",
+      "mode": "checked"
+    },
+    "public/images/java/middleware/mysql/07-replication-sharding.svg": {
+      "sha256": "a85339cfbb55fb0f0da48c0d00f5224413e15ad868d13da35e89b886fdbf8af4",
+      "mode": "checked"
     },
     "public/images/memory-projects/mem0/01-mem0-overview.svg": {
       "sha256": "75fb30c8f47591eae0f259f35be13a3e8a40bffd69ce02f0dd96bed96fb67adb",

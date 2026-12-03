@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 900" role="img">
+  <title>MySQL Server 负责解析、优化与执行协调，InnoDB 负责索引、内存页和事务日志</title>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#d97745"/></marker>
+    <style>
+      text { font-family: system-ui, -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; fill: #24282f; }
+      .head { font-size: 27px; font-weight: 600; }
+      .body { font-size: 24px; }
+      .note { font-size: 24px; fill: #6b6f76; }
+      .box { fill: #fffef9; stroke: #c9c2b2; stroke-width: 2; }
+      .blue { fill: #e7edf3; stroke: #b9c6d4; }
+      .orange { fill: #f9ecdf; stroke: #e0b48f; }
+      .purple { fill: #efe9f4; stroke: #c3b4d6; }
+      .green { fill: #e4ecdf; stroke: #a9c0a4; }
+      .arrow { fill: none; stroke: #d97745; stroke-width: 3; marker-end: url(#arrow); }
+    </style>
+  </defs>
+  <rect width="1440" height="900" fill="#fbfaf6"/>
+  <text x="60" y="68" font-size="38" font-weight="700" data-svg-label="">一条 SQL 穿过 Server 与 InnoDB</text>
+  <text x="60" y="112" class="note" data-svg-label="">查询向下取记录，结果逐级返回；更新还要进入 undo、redo 与 binlog 链路</text>
+
+  <rect x="60" y="155" width="200" height="120" rx="12" class="box blue" id="node-client" data-svg-box="" data-svg-padding="12"/>
+  <text x="84" y="199" class="head" data-svg-container="node-client">客户端</text>
+  <text x="84" y="239" class="body" data-svg-container="node-client">SQL 与参数</text>
+
+  <rect x="330" y="155" width="200" height="120" rx="12" class="box orange" id="node-connector" data-svg-box="" data-svg-padding="12"/>
+  <text x="354" y="199" class="head" data-svg-container="node-connector">连接器</text>
+  <text x="354" y="239" class="body" data-svg-container="node-connector">认证 · 会话</text>
+
+  <rect x="600" y="155" width="200" height="120" rx="12" class="box orange" id="node-parser" data-svg-box="" data-svg-padding="12"/>
+  <text x="624" y="199" class="head" data-svg-container="node-parser">分析器</text>
+  <text x="624" y="239" class="body" data-svg-container="node-parser">语法 · 对象</text>
+
+  <rect x="870" y="155" width="200" height="120" rx="12" class="box purple" id="node-optimizer" data-svg-box="" data-svg-padding="12"/>
+  <text x="894" y="199" class="head" data-svg-container="node-optimizer">优化器</text>
+  <text x="894" y="239" class="body" data-svg-container="node-optimizer">成本与计划</text>
+
+  <rect x="1140" y="155" width="240" height="120" rx="12" class="box green" id="node-executor" data-svg-box="" data-svg-padding="12"/>
+  <text x="1164" y="199" class="head" data-svg-container="node-executor">执行器</text>
+  <text x="1164" y="239" class="body" data-svg-container="node-executor">调用引擎接口</text>
+
+  <path d="M260 215 H330" class="arrow"/><path d="M530 215 H600" class="arrow"/>
+  <path d="M800 215 H870" class="arrow"/><path d="M1070 215 H1140" class="arrow"/>
+
+  <path d="M230 370 H1310 V740 H230 Z" fill="none" stroke="#e0b48f" stroke-width="2" stroke-dasharray="8 6"/>
+  <text x="260" y="414" class="head" data-svg-label="">InnoDB 存储引擎</text>
+
+  <rect x="270" y="455" width="285" height="205" rx="12" class="box blue" id="node-buffer" data-svg-box="" data-svg-padding="12"/>
+  <text x="294" y="499" class="head" data-svg-container="node-buffer">Buffer Pool</text>
+  <text x="294" y="543" class="body" data-svg-container="node-buffer">缓存数据页与索引页</text>
+  <text x="294" y="583" class="body" data-svg-container="node-buffer">命中内存，否则读盘</text>
+  <text x="294" y="623" class="body" data-svg-container="node-buffer">修改后形成脏页</text>
+
+  <rect x="610" y="455" width="285" height="205" rx="12" class="box green" id="node-index" data-svg-box="" data-svg-padding="12"/>
+  <text x="634" y="499" class="head" data-svg-container="node-index">B+ 树索引</text>
+  <text x="634" y="543" class="body" data-svg-container="node-index">二级索引先定位主键</text>
+  <text x="634" y="583" class="body" data-svg-container="node-index">缺字段则访问聚簇索引</text>
+  <text x="634" y="623" class="body" data-svg-container="node-index">过滤 · 回表 · 排序</text>
+
+  <rect x="950" y="455" width="320" height="205" rx="12" class="box purple" id="node-logs" data-svg-box="" data-svg-padding="12"/>
+  <text x="974" y="499" class="head" data-svg-container="node-logs">事务与日志</text>
+  <text x="974" y="543" class="body" data-svg-container="node-logs">undo：回滚与旧版本</text>
+  <text x="974" y="583" class="body" data-svg-container="node-logs">redo：崩溃恢复</text>
+  <text x="974" y="623" class="body" data-svg-container="node-logs">锁：保护当前记录与范围</text>
+
+  <path d="M1260 275 V330 H412 V455" class="arrow"/>
+  <path d="M555 558 H610" class="arrow"/>
+  <path d="M895 558 H950" class="arrow"/>
+  <text x="995" y="312" class="note" data-svg-label="">存储引擎读写请求</text>
+
+  <rect x="270" y="775" width="1000" height="72" rx="12" class="box" id="node-result" data-svg-box="" data-svg-padding="12"/>
+  <text x="294" y="820" class="body" data-svg-container="node-result">结果沿执行器返回；binlog 属于 Server 层，不能画成 InnoDB 的 redo 副本</text>
+</svg>

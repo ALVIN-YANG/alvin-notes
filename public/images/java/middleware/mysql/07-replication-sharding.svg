@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 1050" role="img">
+  <title>Replica 先接收 binlog 到 relay log 再由 Applier 重放；分片可按范围、Hash 或配置映射路由</title>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#d97745"/></marker>
+    <style>
+      text { font-family: system-ui, -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; fill: #24282f; }
+      .head { font-size: 27px; font-weight: 600; }
+      .body { font-size: 24px; }
+      .note { font-size: 24px; fill: #6b6f76; }
+      .box { fill: #fffef9; stroke: #c9c2b2; stroke-width: 2; }
+      .blue { fill: #e7edf3; stroke: #b9c6d4; }
+      .orange { fill: #f9ecdf; stroke: #e0b48f; }
+      .purple { fill: #efe9f4; stroke: #c3b4d6; }
+      .green { fill: #e4ecdf; stroke: #a9c0a4; }
+      .arrow { fill: none; stroke: #d97745; stroke-width: 3; marker-end: url(#arrow); }
+    </style>
+  </defs>
+  <rect width="1440" height="1050" fill="#fbfaf6"/>
+  <text x="60" y="68" font-size="38" font-weight="700" data-svg-label="">复制重放变更，分片拆分数据与流量</text>
+  <text x="60" y="112" class="note" data-svg-label="">收到 relay log 不等于已经应用；分片键均匀不等于查询不需要广播</text>
+
+  <rect x="60" y="160" width="280" height="230" rx="12" class="box orange" id="node-source" data-svg-box="" data-svg-padding="12"/>
+  <text x="84" y="205" class="head" data-svg-container="node-source">Source</text>
+  <text x="84" y="249" class="body" data-svg-container="node-source">事务提交</text>
+  <text x="84" y="289" class="body" data-svg-container="node-source">写入 binlog</text>
+  <text x="84" y="329" class="body" data-svg-container="node-source">Dump 线程发送事件</text>
+  <text x="84" y="369" class="note" data-svg-container="node-source">异步提交不等待副本</text>
+
+  <rect x="440" y="160" width="280" height="230" rx="12" class="box blue" id="node-relay" data-svg-box="" data-svg-padding="12"/>
+  <text x="464" y="205" class="head" data-svg-container="node-relay">Replica · I/O</text>
+  <text x="464" y="249" class="body" data-svg-container="node-relay">主动请求 binlog</text>
+  <text x="464" y="289" class="body" data-svg-container="node-relay">写入 relay log</text>
+  <text x="464" y="329" class="body" data-svg-container="node-relay">记录接收位点 / GTID</text>
+  <text x="464" y="369" class="note" data-svg-container="node-relay">半同步可在收到后确认</text>
+
+  <rect x="820" y="160" width="280" height="230" rx="12" class="box purple" id="node-apply" data-svg-box="" data-svg-padding="12"/>
+  <text x="844" y="205" class="head" data-svg-container="node-apply">Replica · Applier</text>
+  <text x="844" y="249" class="body" data-svg-container="node-apply">读取 relay log</text>
+  <text x="844" y="289" class="body" data-svg-container="node-apply">重放事务变更</text>
+  <text x="844" y="329" class="body" data-svg-container="node-apply">可配置并行应用</text>
+  <text x="844" y="369" class="note" data-svg-container="node-apply">应用进度决定能否读到</text>
+
+  <rect x="1200" y="160" width="180" height="230" rx="12" class="box green" id="node-data" data-svg-box="" data-svg-padding="12"/>
+  <text x="1224" y="205" class="head" data-svg-container="node-data">副本数据</text>
+  <text x="1224" y="249" class="body" data-svg-container="node-data">承接读流量</text>
+  <text x="1224" y="289" class="body" data-svg-container="node-data">可能短暂落后</text>
+  <text x="1224" y="329" class="body" data-svg-container="node-data">读己之写需</text>
+  <text x="1224" y="369" class="body" data-svg-container="node-data">等待或读主</text>
+
+  <path d="M340 275 H440" class="arrow"/><path d="M720 275 H820" class="arrow"/>
+  <path d="M1100 275 H1200" class="arrow"/>
+  <text x="346" y="145" class="note" data-svg-label="">binlog 事件</text>
+  <text x="731" y="145" class="note" data-svg-label="">本地事件</text>
+
+  <text x="60" y="485" class="head" data-svg-label="">水平分片的三种路由</text>
+
+  <rect x="60" y="530" width="400" height="340" rx="12" class="box blue" id="node-range" data-svg-box="" data-svg-padding="12"/>
+  <text x="84" y="575" class="head" data-svg-container="node-range">范围路由</text>
+  <text x="84" y="619" class="body" data-svg-container="node-range">id 1—100 万 → 分片 A</text>
+  <text x="84" y="659" class="body" data-svg-container="node-range">id 100—200 万 → 分片 B</text>
+  <text x="84" y="703" class="body" data-svg-container="node-range">范围查询与归档方便</text>
+  <text x="84" y="747" class="body" data-svg-container="node-range">新区间可能成为写入热点</text>
+  <text x="84" y="791" class="body" data-svg-container="node-range">区间数据量可能不均</text>
+  <text x="84" y="835" class="note" data-svg-container="node-range">适合时间和连续 ID 数据</text>
+
+  <rect x="520" y="530" width="400" height="340" rx="12" class="box orange" id="node-hash" data-svg-box="" data-svg-padding="12"/>
+  <text x="544" y="575" class="head" data-svg-container="node-hash">Hash 路由</text>
+  <text x="544" y="619" class="body" data-svg-container="node-hash">hash(user_id) → 目标分片</text>
+  <text x="544" y="659" class="body" data-svg-container="node-hash">点查直接，数据通常较均匀</text>
+  <text x="544" y="703" class="body" data-svg-container="node-hash">普通取模扩容可能大量搬迁</text>
+  <text x="544" y="747" class="body" data-svg-container="node-hash">一致性哈希 / 虚拟桶可减少迁移</text>
+  <text x="544" y="791" class="body" data-svg-container="node-hash">跨用户范围查询容易广播</text>
+  <text x="544" y="835" class="note" data-svg-container="node-hash">路由键必须来自主要访问模式</text>
+
+  <rect x="980" y="530" width="400" height="340" rx="12" class="box purple" id="node-config" data-svg-box="" data-svg-padding="12"/>
+  <text x="1004" y="575" class="head" data-svg-container="node-config">配置路由</text>
+  <text x="1004" y="619" class="body" data-svg-container="node-config">tenant_id → 映射表 → 分片</text>
+  <text x="1004" y="659" class="body" data-svg-container="node-config">租户与分片关系可灵活调整</text>
+  <text x="1004" y="703" class="body" data-svg-container="node-config">映射服务必须高可用</text>
+  <text x="1004" y="747" class="body" data-svg-container="node-config">缓存与迁移要控制映射版本</text>
+  <text x="1004" y="791" class="body" data-svg-container="node-config">错误映射会直接查错分片</text>
+  <text x="1004" y="835" class="note" data-svg-container="node-config">映射表需备份与审计</text>
+
+  <rect x="60" y="920" width="1320" height="80" rx="12" class="box" id="node-bottom" data-svg-box="" data-svg-padding="12"/>
+  <text x="84" y="969" class="body" data-svg-container="node-bottom">跨分片事务、全局 ID、唯一约束、Join、排序分页与扩容校验，都是分片后的新增成本</text>
+</svg>
