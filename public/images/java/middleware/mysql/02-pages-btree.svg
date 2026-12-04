@@ -20,18 +20,18 @@
   <text x="60" y="108" class="note" data-svg-label="">默认 16KB；聚簇索引叶子存整行，二级索引缺少查询列时拿主键从聚簇索引根页重新查找</text>
 
   <rect x="60" y="148" width="760" height="64" rx="12" class="box blue" id="node-page" data-svg-box="" data-svg-padding="12"/>
-  <text x="84" y="188" class="body" data-svg-container="node-page">聚簇索引 PRIMARY(id)：内部页存路由键与子页指针，叶子页存整行</text>
+  <text x="84" y="188" class="body" data-svg-container="node-page">聚簇索引 PRIMARY(id)：目录页存键与页号，叶子数据页存整行</text>
 
   <rect x="305" y="255" width="260" height="108" rx="12" class="box orange" id="node-root" data-svg-box="" data-svg-padding="12"/>
-  <text x="329" y="299" class="head" data-svg-container="node-root">聚簇根页 · 16KB</text>
-  <text x="329" y="338" class="body" data-svg-container="node-root">路由键：1000</text>
+  <text x="329" y="299" class="head" data-svg-container="node-root">目录根页 · 16KB</text>
+  <text x="329" y="338" class="body" data-svg-container="node-root">分界键：id=1000</text>
 
   <rect x="85" y="445" width="300" height="125" rx="12" class="box green" id="node-left" data-svg-box="" data-svg-padding="12"/>
-  <text x="109" y="489" class="head" data-svg-container="node-left">叶子页 · id &lt; 1000</text>
+  <text x="109" y="489" class="head" data-svg-container="node-left">数据页 · id &lt; 1000</text>
   <text x="109" y="532" class="body" data-svg-container="node-left">id=998 · 完整订单行</text>
 
   <rect x="505" y="445" width="315" height="125" rx="12" class="box green" id="node-right" data-svg-box="" data-svg-padding="12"/>
-  <text x="529" y="489" class="head" data-svg-container="node-right">叶子页 · id ≥ 1000</text>
+  <text x="529" y="489" class="head" data-svg-container="node-right">数据页 · id ≥ 1000</text>
   <text x="529" y="532" class="body" data-svg-container="node-right">id=1001 · 完整订单行</text>
 
   <path d="M380 363 L235 445" class="arrow"/>
