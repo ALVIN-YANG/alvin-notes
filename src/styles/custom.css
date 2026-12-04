@@ -2535,7 +2535,7 @@ body:has(#entry-kafka) mobile-starlight-toc .dropdown {
 
 /* Article navigation uses the margin as an anchor. Its open state never sizes the prose. */
 /* Starlight already offsets anchor jumps on the document scroll container. */
-body:has(.reading-heading) .sl-markdown-content :is(h2, h3, h4, h5, h6)[id] { scroll-margin-top: 0; }
+body:has(.reading-heading, .article-panel-outline) .sl-markdown-content :is(h2, h3, h4, h5, h6)[id] { scroll-margin-top: 0; }
 .article-panel > summary {
   display: flex;
   align-items: center;
@@ -2590,14 +2590,14 @@ body:has(.reading-heading) .sl-markdown-content :is(h2, h3, h4, h5, h6)[id] { sc
 }
 
 @media (min-width: 50rem) {
-  body:has(.reading-heading) {
+  body:has(.reading-heading, .article-panel-outline) {
     --article-gutter: clamp(4.5rem, 9vw, 8rem);
     --sl-content-width: 68rem;
     --sl-content-inline-start: 0rem;
   }
-  body:has(.reading-heading) .content-panel { padding-inline: var(--article-gutter); }
-  body:has(.reading-heading) .content-panel > .sl-container { margin-inline: auto; }
-  body:has(.reading-heading) .sidebar-pane {
+  body:has(.reading-heading, .article-panel-outline) .content-panel { padding-inline: var(--article-gutter); }
+  body:has(.reading-heading, .article-panel-outline) .content-panel > .sl-container { margin-inline: auto; }
+  body:has(.reading-heading, .article-panel-outline) .sidebar-pane {
     inset: calc(var(--sl-nav-height) + var(--sl-mobile-toc-height) + 1rem) auto auto 1rem;
     width: fit-content;
     max-width: min(22.5rem, calc(100vw - 2rem));
@@ -2608,9 +2608,9 @@ body:has(.reading-heading) .sl-markdown-content :is(h2, h3, h4, h5, h6)[id] { sc
     box-shadow: var(--sl-shadow-md);
     scrollbar-width: thin;
   }
-  body:has(.reading-heading) .sidebar-content { padding: 0; height: auto; gap: 0; }
-  body:has(.reading-heading) .sidebar-content::after { content: none; }
-  body:has(.reading-heading) .sidebar-pane:not(:has(.article-panel-nav)) { display: none; }
+  body:has(.reading-heading, .article-panel-outline) .sidebar-content { padding: 0; height: auto; gap: 0; }
+  body:has(.reading-heading, .article-panel-outline) .sidebar-content::after { content: none; }
+  body:has(.reading-heading, .article-panel-outline) .sidebar-pane:not(:has(.article-panel-nav)) { display: none; }
   .article-panel-nav {
     padding: 2px;
     border: 1px solid var(--sl-color-gray-5);
@@ -2622,9 +2622,17 @@ body:has(.reading-heading) .sl-markdown-content :is(h2, h3, h4, h5, h6)[id] { sc
 }
 
 @media (min-width: 72rem) {
-  body:has(.reading-heading) {
+  :root { --article-outline-width: clamp(12.5rem, calc(100vw / 6), 16rem); }
+
+  .content-panel > .sl-container:has(.weekly-shell) {
+    max-width: calc(var(--sl-content-width) + var(--article-outline-width) - 12.5rem);
+  }
+  .co-profile-layout {
+    grid-template-columns: var(--article-outline-width) minmax(0, 1fr);
+    margin-inline: calc((10rem - var(--article-outline-width)) / 2);
+  }
+  body:has(.reading-heading, .article-panel-outline) {
     --article-gutter: clamp(11.5rem, 15vw, 16rem);
-    --article-outline-width: clamp(12.5rem, calc(100vw / 6), 16rem);
   }
   /* Borrow from the left margin only when the centered article leaves too little room on the right. */
   body:has(.article-panel-outline) .content-panel {
@@ -2632,9 +2640,9 @@ body:has(.reading-heading) .sl-markdown-content :is(h2, h3, h4, h5, h6)[id] { sc
     --right-margin: max(var(--centered-margin), calc(var(--article-outline-width) + 2rem));
     padding-inline: calc(2 * var(--centered-margin) - var(--right-margin)) var(--right-margin);
   }
-  body:has(.reading-heading) .main-pane { width: 100%; min-width: 0; }
-  body:has(.reading-heading) .right-sidebar-container { width: 0; }
-  body:has(.reading-heading) .right-sidebar {
+  body:has(.reading-heading, .article-panel-outline) .main-pane { width: 100%; min-width: 0; }
+  body:has(.reading-heading, .article-panel-outline) .right-sidebar-container { width: 0; }
+  body:has(.reading-heading, .article-panel-outline) .right-sidebar {
     inset: calc(var(--sl-nav-height) + 1rem) 1rem auto auto;
     z-index: var(--sl-z-index-toc);
     width: var(--article-outline-width);

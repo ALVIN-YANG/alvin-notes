@@ -2,9 +2,11 @@ import { getCollection } from 'astro:content';
 import { dirname, basename } from 'node:path';
 import type { StarlightRouteData } from '@astrojs/starlight/route-data';
 
-export function hasArticleLayout({ slug, entry }: StarlightRouteData) {
-  return Boolean(slug && entry.body?.trim()) && entry.data.template !== 'splash'
-    && !entry.data.hidePageTitle && !slug.startsWith('tools/');
+export function hasArticleLayout({ slug, entry, toc }: StarlightRouteData) {
+  if (!slug || entry.data.template === 'splash' || slug.startsWith('tools/')) return false;
+  // Custom document routes can supply their own title and section list.
+  return Boolean(entry.body?.trim() && !entry.data.hidePageTitle) ||
+    Boolean(toc?.items.some(item => item.slug !== '_top' || item.children.length > 0));
 }
 
 type SidebarGroup = Extract<StarlightRouteData['sidebar'][number], { type: 'group' }>;

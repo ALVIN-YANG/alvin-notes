@@ -3,10 +3,10 @@ import { workflowMeta, workflowScenarios, workflowSteps, thinkingPrompts, testEn
 const initialScenario = workflowScenarios[0];
 const initialStep = workflowSteps.find(step => step.id === initialScenario.steps[0])!;
 ---
-<development-workflow class="workflow-page not-content" aria-labelledby="workflow-title">
-  <header class="workflow-intro">
+<development-workflow class="workflow-page not-content" aria-labelledby="_top">
+  <header class="workflow-intro" id="workflow-title">
     <div>
-      <h1 id="workflow-title">管理 AI 开发</h1>
+      <h1 id="_top">管理 AI 开发</h1>
       <a href="/ai-workflow/chapters/">实践文章 →</a>
       <p>{workflowMeta.summary}</p>
     </div>

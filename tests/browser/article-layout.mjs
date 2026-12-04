@@ -93,3 +93,26 @@ test('触屏轻点双箭头可以打开和收起目录', async (t) => {
   await summary.tap();
   await selected.waitFor({ state: 'hidden' });
 });
+
+test('自定义文章的章节目录使用相同的桌面宽度，所有目录链接可跳转', async (t) => {
+  const cases = [
+    ['/ai-workflow/', '.article-panel-outline'],
+    ['/ai-news/2026-11-23-weekly/', '.toc-rail'],
+    ['/companies/harvey/', '.co-outline'],
+  ];
+  for (const [path, selector] of cases) {
+    const page = await visit(t, path);
+    const outline = page.locator(selector);
+    await outline.evaluate(element => {
+      for (let ancestor = element.parentElement; ancestor; ancestor = ancestor.parentElement) {
+        if (ancestor instanceof HTMLDetailsElement) ancestor.open = true;
+      }
+    });
+    assert.equal((await outline.boundingBox()).width, 240, path);
+    const anchors = outline.locator('a[href^="#"]');
+    assert.ok(await anchors.count() > 1, path);
+    assert.ok(await anchors.evaluateAll(links =>
+      links.every(link => document.getElementById(decodeURIComponent(link.hash.slice(1))))
+    ), path);
+  }
+});
