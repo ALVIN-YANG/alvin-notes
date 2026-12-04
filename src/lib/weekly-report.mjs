@@ -36,6 +36,8 @@ export function parseSourceMeta(markdown = '') {
 }
 
 export function parseWeeklyReport(markdown = '', data = {}) {
+  // Older translated release summaries lost the closing > of the publication marker.
+  markdown = markdown.replace(/<!--\s*openclaw-release-publication:[\w.-]+\s*--(?:>|(?=\s))/gi, '');
   const prefaceEnd = markdown.search(H2_PATTERN);
   H2_PATTERN.lastIndex = 0;
   const preface = prefaceEnd > 0 ? markdown.slice(0, prefaceEnd).trim() : '';

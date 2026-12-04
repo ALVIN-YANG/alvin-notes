@@ -295,7 +295,7 @@ async function fetchReleasesFromList(repos) {
 
       if (recent.length > 0) {
         const latest = recent[0];
-        const body = (latest.body || '').slice(0, 500);
+        const body = (latest.body || '').replace(/<!--[\s\S]*?(?:-->|$)/g, '').trim().slice(0, 500);
         const release = {
           alias,
           repo,
