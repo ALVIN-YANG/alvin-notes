@@ -73,7 +73,7 @@ npm run news:weekly   # node scripts/fetch-ai-news.mjs --weekly
 - **Components**: override Starlight components via `astro.config.mjs` `components` map; custom Astro files live in `src/components/`.
 - **Mermaid**: keep authoring fenced `mermaid` blocks, but compile them to static SVG at build time. Do not ship the Mermaid rendering runtime to readers; `scripts/verify-build-output.mjs` enforces this.
 - **Gitignore**: never commit `dist/`, `.astro/`, `node_modules/`, `.env*`, `.idea/`, `.opencode/`, `run.log`, `dev.log`, or `/docs/` (root-local docs only; site content is `src/content/docs/`).
-- **Deployment**: push to `main` on GitHub. `.github/workflows/deploy-ecs.yml` builds and publishes the static site to ECS, including updates from the scheduled content workflows. Nginx serves `/var/www/blog.mlxb.cc/site/current` and forwards the APIs and analytics to `blog-origin.mlxb.cc` on Vercel. The Vercel deployment is also available for DNS rollback.
+- **Deployment**: 每次修改完成并通过校验（涉及 SVG 时跑 `npm run svg:check -- --update`，内容变更跑 `npm run content:dates`，并执行 `npm run build`）后，直接提交并 `git push` 到 `main`，触发 `.github/workflows/deploy-ecs.yml` 自动部署到阿里云 ECS，并确认发布 workflow 执行成功，不要等用户再提醒部署。Nginx serves `/var/www/blog.mlxb.cc/site/current` and forwards the APIs and analytics to `blog-origin.mlxb.cc` on Vercel. The Vercel deployment is also available for DNS rollback.
 
 ## Notes
 

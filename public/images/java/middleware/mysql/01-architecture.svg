@@ -44,7 +44,7 @@
 
   <rect x="60" y="66" width="1320" height="58" rx="10" class="card" id="client" data-svg-box="" data-svg-padding="12"/>
   <text x="82" y="102" class="head" data-svg-container="client">应用客户端</text>
-  <text x="208" y="102" class="body" data-svg-container="client">驱动或连接池 · 发送 SQL 并接收查询结果或执行状态</text>
+  <text x="218" y="102" class="body" data-svg-container="client">驱动或连接池 · 发送 SQL 并接收查询结果或执行状态</text>
 
   <rect x="36" y="160" width="1368" height="294" rx="14" class="server-layer" id="server-layer" data-svg-box="" data-svg-padding="12"/>
   <text x="60" y="198" class="layer blue-text" data-svg-container="server-layer">MySQL Server 层</text>
@@ -96,7 +96,7 @@
 
   <rect x="60" y="484" width="1320" height="58" rx="10" class="card" id="handler" data-svg-box="" data-svg-padding="12"/>
   <text x="82" y="520" class="head" data-svg-container="handler">存储引擎接口（handler）</text>
-  <text x="330" y="520" class="body" data-svg-container="handler">插件式接口，将 Server 执行计划下发给底层存储引擎（默认 InnoDB）</text>
+  <text x="360" y="520" class="body" data-svg-container="handler">插件式接口，将 Server 执行计划下发给底层存储引擎（默认 InnoDB）</text>
 
   <path d="M1092 306V484" class="flow"/>
   <text x="1046" y="474" class="label blue-text" data-svg-label="">读写</text>
@@ -108,8 +108,8 @@
 
   <rect x="60" y="624" width="1320" height="74" rx="10" class="card engine" id="row-access" data-svg-box="" data-svg-padding="12"/>
   <text x="82" y="660" class="head" data-svg-container="row-access">B+ 树索引与行访问</text>
-  <text x="278" y="655" class="body" data-svg-container="row-access">聚簇索引叶子存整行，二级索引叶子带主键</text>
-  <text x="278" y="681" class="small" data-svg-container="row-access">支持索引下推（ICP）过滤，缺列时按主键回表</text>
+  <text x="312" y="655" class="body" data-svg-container="row-access">聚簇索引叶子存整行，二级索引叶子带主键</text>
+  <text x="312" y="681" class="small" data-svg-container="row-access">支持索引下推（ICP）过滤，缺列时按主键回表</text>
 
   <path d="M1092 542V624" class="flow"/>
   <path d="M1126 624V542" class="return"/>
@@ -163,19 +163,19 @@
 
   <rect x="36" y="970" width="1368" height="120" rx="14" class="commit-panel" id="commit-panel" data-svg-box="" data-svg-padding="12"/>
   <text x="60" y="1008" class="layer log-text" data-svg-container="commit-panel">两阶段提交（binlog 已开启）</text>
-  <text x="348" y="1008" class="small log-text" data-svg-container="commit-panel">确保 InnoDB redo 与 Server binlog 一致，刷盘时机取决于双 1 配置</text>
+  <text x="410" y="1008" class="small log-text" data-svg-container="commit-panel">确保 InnoDB redo 与 Server binlog 一致，刷盘时机取决于双 1 配置</text>
 
   <rect x="60" y="1020" width="404" height="54" rx="10" class="card engine" id="prepare" data-svg-box="" data-svg-padding="12"/>
   <text x="78" y="1053" class="head green-text" data-svg-container="prepare">InnoDB</text>
-  <text x="164" y="1053" class="small" data-svg-container="prepare">1. 准备事务，记录 redo prepare</text>
+  <text x="170" y="1053" class="small" data-svg-container="prepare">1. 准备事务，记录 redo prepare</text>
 
   <rect x="518" y="1020" width="404" height="54" rx="10" class="card" id="write-binlog" data-svg-box="" data-svg-padding="12"/>
   <text x="536" y="1053" class="head blue-text" data-svg-container="write-binlog">Server</text>
-  <text x="614" y="1053" class="small" data-svg-container="write-binlog">2. 将事务变更事件写入 binlog</text>
+  <text x="622" y="1053" class="small" data-svg-container="write-binlog">2. 将事务变更事件写入 binlog</text>
 
   <rect x="976" y="1020" width="404" height="54" rx="10" class="card engine" id="commit" data-svg-box="" data-svg-padding="12"/>
   <text x="994" y="1053" class="head green-text" data-svg-container="commit">InnoDB</text>
-  <text x="1080" y="1053" class="small" data-svg-container="commit">3. 完成提交，释放事务锁</text>
+  <text x="1086" y="1053" class="small" data-svg-container="commit">3. 完成提交，释放事务锁</text>
 
   <path d="M464 1047H518" class="write"/>
   <path d="M922 1047H976" class="write"/>

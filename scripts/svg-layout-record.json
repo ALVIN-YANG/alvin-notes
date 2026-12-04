@@ -255,7 +255,7 @@
       "mode": "legacy"
     },
     "public/images/java/middleware/mysql/01-architecture.svg": {
-      "sha256": "2de76684e16ebe9e6b11c50bc4a55544fe23b62793fd3676e4dc539f9b7e199a",
+      "sha256": "7329ebb0ab94e014638c9f727d397c01ee14e2a8b0e5dfae4ca47da31f060fca",
       "mode": "checked"
     },
     "public/images/java/middleware/mysql/02-pages-btree.svg": {
