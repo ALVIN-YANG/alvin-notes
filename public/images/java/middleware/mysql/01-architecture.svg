@@ -1,24 +1,24 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="640" height="2210" viewBox="0 0 640 2210" role="img" aria-labelledby="title description">
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="1110" viewBox="0 0 1440 1110" role="img" aria-labelledby="title description">
   <title id="title">MySQL 8.4 两层架构</title>
-  <desc id="description">客户端将 SQL 发给 Server。Server 管理连接和会话，解析 SQL、检查权限、生成执行计划，再通过存储引擎接口读写，并向客户端返回结果或状态。InnoDB 通过 B+ 树定位记录，从 Buffer Pool 或磁盘取得页，用锁与 MVCC 控制并发。undo log 用于回滚和构造旧版本，redo log 用于崩溃恢复。redo 先于对应脏页落盘，开启 Doublewrite 时，刷脏先写完整页副本，再写入表空间。开启 binlog 时，两阶段提交依次准备 InnoDB 事务、写入 Server 的 binlog、完成 InnoDB 提交。</desc>
+  <desc id="description">客户端将 SQL 发给 Server。Server 管理连接和会话，解析 SQL、检查权限、生成执行计划，再通过存储引擎接口读写，并向客户端返回结果或状态。InnoDB 通过 B+ 树定位记录，从 Buffer Pool 或磁盘取得页，用锁与 MVCC 控制并发。undo log 用于回滚和构造旧版本，redo log 用于崩溃恢复。开启 Doublewrite 时，刷脏先写完整页副本再写表空间。开启 binlog 时，两阶段提交依次准备 InnoDB 事务、写入 Server 的 binlog、完成 InnoDB 提交。</desc>
   <defs>
-    <marker id="arrow" viewBox="0 0 10 10" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" refX="10" refY="5" orient="auto">
+    <marker id="arrow" viewBox="0 0 10 10" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" refX="9" refY="5" orient="auto">
       <path d="M0 0 10 5 0 10Z" fill="#315780"/>
     </marker>
-    <marker id="return-arrow" viewBox="0 0 10 10" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" refX="10" refY="5" orient="auto">
+    <marker id="return-arrow" viewBox="0 0 10 10" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" refX="9" refY="5" orient="auto">
       <path d="M0 0 10 5 0 10Z" fill="#21735f"/>
     </marker>
-    <marker id="write-arrow" viewBox="0 0 10 10" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" refX="10" refY="5" orient="auto">
+    <marker id="write-arrow" viewBox="0 0 10 10" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" refX="9" refY="5" orient="auto">
       <path d="M0 0 10 5 0 10Z" fill="#995122"/>
     </marker>
     <style>
       text { font-family: system-ui, -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; fill: #25364a; }
-      .title { font-size: 36px; font-weight: 700; }
-      .layer { font-size: 28px; font-weight: 700; }
-      .head { font-size: 25px; font-weight: 650; }
-      .body { font-size: 23px; }
-      .small { font-size: 22px; }
-      .label { font-size: 21px; font-weight: 550; }
+      .title { font-size: 28px; font-weight: 700; }
+      .layer { font-size: 21px; font-weight: 700; }
+      .head { font-size: 19px; font-weight: 650; }
+      .body { font-size: 17px; }
+      .small { font-size: 16px; }
+      .label { font-size: 15px; font-weight: 550; }
       .blue-text { fill: #315780; }
       .green-text { fill: #176150; }
       .log-text { fill: #85451e; }
@@ -31,7 +31,7 @@
       .engine { stroke: #a9cbbc; }
       .disk { fill: #e4f1e9; stroke: #a3c6b4; }
       .log { fill: #fff8ee; stroke: #dcbda3; }
-      .flow, .return, .write { fill: none; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+      .flow, .return, .write { fill: none; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
       .flow { stroke: #315780; marker-end: url(#arrow); }
       .return { stroke: #21735f; marker-end: url(#return-arrow); }
       .write { stroke: #995122; marker-end: url(#write-arrow); }
@@ -39,148 +39,144 @@
     </style>
   </defs>
 
-  <rect width="640" height="2210" rx="20" fill="#faf9f6"/>
-  <text x="24" y="56" class="title" data-svg-label="">MySQL 8.4 两层架构</text>
+  <rect width="1440" height="1110" rx="18" fill="#faf9f6"/>
+  <text x="36" y="46" class="title" data-svg-label="">MySQL 8.4 两层架构</text>
 
-  <rect x="50" y="84" width="544" height="68" rx="12" class="card" id="client" data-svg-box=""/>
-  <text x="68" y="126" class="head" data-svg-container="client">应用客户端</text>
-  <text x="230" y="126" class="body" data-svg-container="client">驱动或连接池</text>
+  <rect x="60" y="66" width="1320" height="58" rx="10" class="card" id="client" data-svg-box="" data-svg-padding="12"/>
+  <text x="82" y="102" class="head" data-svg-container="client">应用客户端</text>
+  <text x="208" y="102" class="body" data-svg-container="client">驱动或连接池 · 发送 SQL 并接收查询结果或执行状态</text>
 
-  <rect x="24" y="212" width="592" height="597" rx="16" class="server-layer" id="server-layer" data-svg-box=""/>
-  <text x="362" y="257" class="layer blue-text" data-svg-container="server-layer">MySQL Server 层</text>
+  <rect x="36" y="160" width="1368" height="294" rx="14" class="server-layer" id="server-layer" data-svg-box="" data-svg-padding="12"/>
+  <text x="60" y="198" class="layer blue-text" data-svg-container="server-layer">MySQL Server 层</text>
 
-  <rect x="50" y="261" width="298" height="91" rx="10" class="card" id="connector" data-svg-box="" data-svg-padding="12"/>
-  <text x="68" y="301" class="head" data-svg-container="connector">连接器</text>
-  <text x="68" y="333" class="body" data-svg-container="connector">握手、认证、管理会话</text>
+  <rect x="60" y="216" width="295" height="90" rx="10" class="card" id="connector" data-svg-box="" data-svg-padding="12"/>
+  <text x="78" y="252" class="head" data-svg-container="connector">连接器</text>
+  <text x="78" y="284" class="body" data-svg-container="connector">握手、认证、管理会话</text>
 
-  <rect x="50" y="379" width="298" height="118" rx="10" class="card" id="parser" data-svg-box="" data-svg-padding="12"/>
-  <text x="68" y="418" class="head" data-svg-container="parser">解析与预处理</text>
-  <text x="68" y="449" class="body" data-svg-container="parser">词法、语法分析</text>
-  <text x="68" y="479" class="body" data-svg-container="parser">解析表和列，校验权限</text>
+  <rect x="395" y="216" width="295" height="90" rx="10" class="card" id="parser" data-svg-box="" data-svg-padding="12"/>
+  <text x="413" y="252" class="head" data-svg-container="parser">解析与预处理</text>
+  <text x="413" y="284" class="body" data-svg-container="parser">词法语法分析，校验表列权限</text>
 
-  <rect x="50" y="524" width="298" height="118" rx="10" class="card" id="optimizer" data-svg-box="" data-svg-padding="12"/>
-  <text x="68" y="563" class="head" data-svg-container="optimizer">优化器</text>
-  <text x="68" y="594" class="body" data-svg-container="optimizer">用统计信息估算成本</text>
-  <text x="68" y="624" class="body" data-svg-container="optimizer">选访问路径与 JOIN 顺序</text>
+  <rect x="730" y="216" width="295" height="90" rx="10" class="card" id="optimizer" data-svg-box="" data-svg-padding="12"/>
+  <text x="748" y="252" class="head" data-svg-container="optimizer">优化器</text>
+  <text x="748" y="284" class="body" data-svg-container="optimizer">按成本选索引与 JOIN 顺序</text>
 
-  <rect x="50" y="669" width="298" height="118" rx="10" class="card" id="executor" data-svg-box="" data-svg-padding="12"/>
-  <text x="68" y="708" class="head" data-svg-container="executor">执行器</text>
-  <text x="68" y="739" class="body" data-svg-container="executor">按计划调引擎取行或写行</text>
-  <text x="68" y="769" class="body" data-svg-container="executor">按需过滤、排序、聚合</text>
+  <rect x="1065" y="216" width="315" height="90" rx="10" class="card" id="executor" data-svg-box="" data-svg-padding="12"/>
+  <text x="1083" y="252" class="head" data-svg-container="executor">执行器</text>
+  <text x="1083" y="284" class="body" data-svg-container="executor">调引擎读写，按需过滤排序聚合</text>
 
-  <rect x="372" y="261" width="222" height="91" rx="10" class="card support" id="diagnostics" data-svg-box="" data-svg-padding="12"/>
-  <text x="388" y="301" class="head blue-text" data-svg-container="diagnostics">运行诊断</text>
-  <text x="388" y="333" class="small" data-svg-container="diagnostics">慢日志、错误日志</text>
+  <rect x="60" y="342" width="295" height="90" rx="10" class="card support" id="diagnostics" data-svg-box="" data-svg-padding="12"/>
+  <text x="78" y="378" class="head blue-text" data-svg-container="diagnostics">运行诊断</text>
+  <text x="78" y="410" class="small" data-svg-container="diagnostics">慢查询日志、错误日志</text>
 
-  <rect x="372" y="379" width="222" height="118" rx="10" class="card support" id="dictionary" data-svg-box="" data-svg-padding="12"/>
-  <text x="388" y="418" class="head blue-text" data-svg-container="dictionary">数据字典</text>
-  <text x="388" y="449" class="body" data-svg-container="dictionary">表、列、索引定义</text>
-  <text x="388" y="479" class="small" data-svg-container="dictionary">由 InnoDB 持久化</text>
+  <rect x="395" y="342" width="295" height="90" rx="10" class="card support" id="dictionary" data-svg-box="" data-svg-padding="12"/>
+  <text x="413" y="378" class="head blue-text" data-svg-container="dictionary">数据字典</text>
+  <text x="413" y="410" class="small" data-svg-container="dictionary">表/列/索引定义 · InnoDB 持久化</text>
 
-  <rect x="372" y="524" width="222" height="118" rx="10" class="card support" id="statistics" data-svg-box="" data-svg-padding="12"/>
-  <text x="388" y="563" class="head blue-text" data-svg-container="statistics">统计信息</text>
-  <text x="388" y="594" class="body" data-svg-container="statistics">索引基数、直方图</text>
-  <text x="388" y="624" class="body" data-svg-container="statistics">用于估算扫描行数</text>
+  <rect x="730" y="342" width="295" height="90" rx="10" class="card support" id="statistics" data-svg-box="" data-svg-padding="12"/>
+  <text x="748" y="378" class="head blue-text" data-svg-container="statistics">统计信息</text>
+  <text x="748" y="410" class="small" data-svg-container="statistics">索引基数、直方图，估算扫描行</text>
 
-  <rect x="372" y="669" width="222" height="118" rx="10" class="card log" id="binlog" data-svg-box="" data-svg-padding="12"/>
-  <text x="388" y="708" class="head log-text" data-svg-container="binlog">binlog</text>
-  <text x="388" y="739" class="body" data-svg-container="binlog">记录逻辑变更事件</text>
-  <text x="388" y="769" class="body" data-svg-container="binlog">复制、时间点恢复</text>
+  <rect x="1160" y="342" width="220" height="90" rx="10" class="card log" id="binlog" data-svg-box="" data-svg-padding="12"/>
+  <text x="1178" y="378" class="head log-text" data-svg-container="binlog">binlog</text>
+  <text x="1178" y="410" class="small" data-svg-container="binlog">逻辑变更 · 复制与恢复</text>
 
-  <path d="M190 152V261" class="flow"/>
-  <text x="204" y="193" class="label blue-text" data-svg-label="">发送 SQL</text>
-  <path d="M50 731H36V172H74V152" class="return"/>
-  <text x="49" y="198" class="label green-text" data-svg-label="">结果或状态</text>
-  <path d="M190 352V379" class="flow"/>
-  <path d="M190 497V524" class="flow"/>
-  <path d="M190 642V669" class="flow"/>
-  <path d="M372 435H348" class="flow reference"/>
-  <path d="M372 585H348" class="flow reference"/>
-  <path d="M348 731H372" class="write"/>
+  <path d="M285 124V216" class="flow"/>
+  <text x="297" y="148" class="label blue-text" data-svg-label="">发送 SQL</text>
+  <path d="M1260 216V124" class="return"/>
+  <text x="1142" y="148" class="label green-text" data-svg-label="">返回结果或状态</text>
 
-  <rect x="50" y="873" width="544" height="96" rx="10" class="card" id="handler" data-svg-box="" data-svg-padding="12"/>
-  <text x="68" y="911" class="head" data-svg-container="handler">存储引擎接口（handler）</text>
-  <text x="68" y="944" class="body" data-svg-container="handler">按表调用引擎，也可接 MyISAM / MEMORY</text>
-  <path d="M164 787V873" class="flow"/>
-  <text x="102" y="849" class="label blue-text" data-svg-label="">读写</text>
-  <path d="M206 873V787" class="return"/>
-  <text x="220" y="849" class="label green-text" data-svg-label="">返回行或状态</text>
+  <path d="M355 261H395" class="flow"/>
+  <path d="M690 261H730" class="flow"/>
+  <path d="M1025 261H1065" class="flow"/>
+  <path d="M542 342V306" class="flow reference"/>
+  <path d="M877 342V306" class="flow reference"/>
+  <path d="M1260 306V342" class="write"/>
+  <text x="1272" y="329" class="label log-text" data-svg-container="server-layer">提交写入</text>
 
-  <rect x="24" y="994" width="592" height="843" rx="16" class="engine-layer" id="engine-layer" data-svg-box=""/>
-  <text x="302" y="1040" class="layer green-text" data-svg-container="engine-layer">InnoDB（默认引擎）</text>
+  <rect x="60" y="484" width="1320" height="58" rx="10" class="card" id="handler" data-svg-box="" data-svg-padding="12"/>
+  <text x="82" y="520" class="head" data-svg-container="handler">存储引擎接口（handler）</text>
+  <text x="330" y="520" class="body" data-svg-container="handler">插件式接口，将 Server 执行计划下发给底层存储引擎（默认 InnoDB）</text>
 
-  <rect x="50" y="1049" width="544" height="132" rx="10" class="card engine" id="row-access" data-svg-box=""/>
-  <text x="68" y="1092" class="head" data-svg-container="row-access">B+ 树索引与行访问</text>
-  <text x="68" y="1125" class="body" data-svg-container="row-access">聚簇索引叶子存整行，二级索引叶子带主键</text>
-  <text x="68" y="1157" class="body" data-svg-container="row-access">条件可下推到索引，缺列时按主键回表</text>
-  <path d="M164 969V1049" class="flow"/>
-  <path d="M206 1049V969" class="return"/>
-  <path d="M164 1181V1235" class="flow"/>
-  <path d="M206 1235V1181" class="return"/>
-  <text x="219" y="1219" class="label blue-text" data-svg-container="engine-layer">按页访问</text>
-  <path d="M474 1181V1235" class="flow"/>
-  <text x="489" y="1219" class="label blue-text" data-svg-container="engine-layer">按需</text>
+  <path d="M1092 306V484" class="flow"/>
+  <text x="1046" y="474" class="label blue-text" data-svg-label="">读写</text>
+  <path d="M1126 484V306" class="return"/>
+  <text x="1138" y="474" class="label green-text" data-svg-label="">返回行或状态</text>
 
-  <rect x="50" y="1235" width="260" height="131" rx="10" class="card engine" id="buffer-pool" data-svg-box=""/>
-  <text x="68" y="1278" class="head" data-svg-container="buffer-pool">Buffer Pool</text>
-  <text x="68" y="1310" class="small" data-svg-container="buffer-pool">命中用缓存，缺页读盘</text>
-  <text x="68" y="1342" class="body" data-svg-container="buffer-pool">写入修改页并标脏</text>
+  <rect x="36" y="570" width="1368" height="378" rx="14" class="engine-layer" id="engine-layer" data-svg-box="" data-svg-padding="12"/>
+  <text x="60" y="608" class="layer green-text" data-svg-container="engine-layer">InnoDB（默认存储引擎）</text>
 
-  <rect x="350" y="1235" width="244" height="131" rx="10" class="card engine" id="concurrency" data-svg-box=""/>
-  <text x="368" y="1278" class="head" data-svg-container="concurrency">事务、锁与 MVCC</text>
-  <text x="368" y="1310" class="body" data-svg-container="concurrency">记录锁、间隙锁</text>
-  <text x="368" y="1342" class="small" data-svg-container="concurrency">快照读用 Read View</text>
+  <rect x="60" y="624" width="1320" height="74" rx="10" class="card engine" id="row-access" data-svg-box="" data-svg-padding="12"/>
+  <text x="82" y="660" class="head" data-svg-container="row-access">B+ 树索引与行访问</text>
+  <text x="278" y="655" class="body" data-svg-container="row-access">聚簇索引叶子存整行，二级索引叶子带主键</text>
+  <text x="278" y="681" class="small" data-svg-container="row-access">支持索引下推（ICP）过滤，缺列时按主键回表</text>
 
-  <rect x="104" y="1423" width="206" height="95" rx="10" class="card log" id="doublewrite" data-svg-box="" data-svg-padding="12"/>
-  <text x="120" y="1463" class="head log-text" data-svg-container="doublewrite">Doublewrite</text>
-  <text x="120" y="1497" class="small" data-svg-container="doublewrite">保留完整页副本</text>
+  <path d="M1092 542V624" class="flow"/>
+  <path d="M1126 624V542" class="return"/>
 
-  <rect x="50" y="1553" width="260" height="105" rx="10" class="card disk" id="tablespace" data-svg-box=""/>
-  <text x="68" y="1595" class="head" data-svg-container="tablespace">表空间（磁盘）</text>
-  <text x="68" y="1628" class="body" data-svg-container="tablespace">存放数据页与索引页</text>
+  <rect x="60" y="734" width="410" height="84" rx="10" class="card engine" id="buffer-pool" data-svg-box="" data-svg-padding="12"/>
+  <text x="78" y="770" class="head" data-svg-container="buffer-pool">Buffer Pool</text>
+  <text x="78" y="798" class="small" data-svg-container="buffer-pool">命中用缓存，缺页读盘，写入改页标脏</text>
 
-  <rect x="350" y="1423" width="244" height="95" rx="10" class="card log" id="undo" data-svg-box="" data-svg-padding="12"/>
-  <text x="368" y="1463" class="head log-text" data-svg-container="undo">undo log</text>
-  <text x="368" y="1497" class="body" data-svg-container="undo">回滚、构造旧版本</text>
+  <rect x="60" y="844" width="192" height="84" rx="10" class="card log" id="doublewrite" data-svg-box="" data-svg-padding="12"/>
+  <text x="78" y="880" class="head log-text" data-svg-container="doublewrite">Doublewrite</text>
+  <text x="78" y="908" class="small" data-svg-container="doublewrite">保留完整页副本</text>
 
-  <rect x="350" y="1553" width="244" height="149" rx="10" class="card log" id="redo" data-svg-box="" data-svg-padding="12"/>
-  <text x="368" y="1592" class="head log-text" data-svg-container="redo">redo log · WAL</text>
-  <text x="368" y="1621" class="small" data-svg-container="redo">缓冲区 → redo 文件</text>
-  <text x="368" y="1651" class="small" data-svg-container="redo">记录页修改，供恢复</text>
-  <text x="368" y="1681" class="small" data-svg-container="redo">先于对应脏页落盘</text>
+  <rect x="278" y="844" width="192" height="84" rx="10" class="card disk" id="tablespace" data-svg-box="" data-svg-padding="12"/>
+  <text x="296" y="880" class="head" data-svg-container="tablespace">表空间（磁盘）</text>
+  <text x="296" y="908" class="small" data-svg-container="tablespace">存数据页与索引页</text>
 
-  <path d="M72 1553V1366" class="return"/>
-  <text x="83" y="1406" class="label green-text" data-svg-container="engine-layer">缺页读入</text>
-  <path d="M207 1366V1423" class="write"/>
-  <text x="220" y="1406" class="label log-text" data-svg-container="engine-layer">后台刷脏</text>
-  <path d="M207 1518V1553" class="write"/>
-  <path d="M474 1366V1423" class="flow"/>
-  <path d="M310 1321H330V1598H350" class="write"/>
+  <rect x="510" y="734" width="445" height="84" rx="10" class="card engine" id="concurrency" data-svg-box="" data-svg-padding="12"/>
+  <text x="528" y="770" class="head" data-svg-container="concurrency">事务、锁与 MVCC</text>
+  <text x="528" y="798" class="small" data-svg-container="concurrency">记录锁与间隙锁控写并发，快照读用 Read View</text>
 
-  <rect x="50" y="1717" width="260" height="98" rx="10" class="card engine" id="background-tasks" data-svg-box="" data-svg-padding="12"/>
-  <text x="68" y="1756" class="head" data-svg-container="background-tasks">后台任务</text>
-  <text x="68" y="1789" class="body" data-svg-container="background-tasks">预读、刷脏、Purge</text>
+  <rect x="510" y="844" width="208" height="84" rx="10" class="card log" id="undo" data-svg-box="" data-svg-padding="12"/>
+  <text x="528" y="880" class="head log-text" data-svg-container="undo">undo log</text>
+  <text x="528" y="908" class="small" data-svg-container="undo">回滚、构造旧版本</text>
 
-  <rect x="350" y="1717" width="244" height="98" rx="10" class="card engine" id="optional-structures" data-svg-box="" data-svg-padding="12"/>
-  <text x="368" y="1756" class="head" data-svg-container="optional-structures">可选加速</text>
-  <text x="368" y="1789" class="small" data-svg-container="optional-structures">AHI、Change Buffer</text>
+  <rect x="742" y="844" width="213" height="84" rx="10" class="card log" id="redo" data-svg-box="" data-svg-padding="12"/>
+  <text x="760" y="880" class="head log-text" data-svg-container="redo">redo log · WAL</text>
+  <text x="760" y="908" class="small" data-svg-container="redo">页修改先于脏页落盘</text>
 
-  <rect x="24" y="1859" width="592" height="338" rx="16" class="commit-panel" id="commit-panel" data-svg-box=""/>
-  <text x="50" y="1905" class="layer log-text" data-svg-container="commit-panel">两阶段提交（binlog 已开启）</text>
+  <rect x="995" y="734" width="385" height="84" rx="10" class="card engine" id="background-tasks" data-svg-box="" data-svg-padding="12"/>
+  <text x="1013" y="770" class="head" data-svg-container="background-tasks">后台任务</text>
+  <text x="1013" y="798" class="small" data-svg-container="background-tasks">预读、异步刷脏（Checkpoint）、Purge 清理</text>
 
-  <rect x="50" y="1923" width="544" height="62" rx="10" class="card engine" id="prepare" data-svg-box="" data-svg-padding="12"/>
-  <text x="68" y="1962" class="head green-text" data-svg-container="prepare">InnoDB</text>
-  <text x="212" y="1962" class="body" data-svg-container="prepare">1. 准备事务，记录 redo prepare</text>
+  <rect x="995" y="844" width="385" height="84" rx="10" class="card engine" id="optional-structures" data-svg-box="" data-svg-padding="12"/>
+  <text x="1013" y="880" class="head" data-svg-container="optional-structures">可选加速结构</text>
+  <text x="1013" y="908" class="small" data-svg-container="optional-structures">AHI、Change Buffer（8.4 默认关闭）</text>
 
-  <rect x="50" y="2005" width="544" height="62" rx="10" class="card" id="write-binlog" data-svg-box="" data-svg-padding="12"/>
-  <text x="68" y="2044" class="head blue-text" data-svg-container="write-binlog">Server</text>
-  <text x="212" y="2044" class="body" data-svg-container="write-binlog">2. 将事务的变更事件写入 binlog</text>
+  <path d="M242 698V734" class="flow"/>
+  <path d="M276 734V698" class="return"/>
+  <text x="288" y="722" class="label blue-text" data-svg-container="engine-layer">按页访问</text>
 
-  <rect x="50" y="2087" width="544" height="62" rx="10" class="card engine" id="commit" data-svg-box="" data-svg-padding="12"/>
-  <text x="68" y="2126" class="head green-text" data-svg-container="commit">InnoDB</text>
-  <text x="212" y="2126" class="body" data-svg-container="commit">3. 完成提交，释放事务锁</text>
+  <path d="M156 818V844" class="write"/>
+  <text x="168" y="837" class="label log-text" data-svg-container="engine-layer">刷脏</text>
+  <path d="M252 886H278" class="write"/>
+  <path d="M374 844V818" class="return"/>
+  <text x="386" y="837" class="label green-text" data-svg-container="engine-layer">缺页读入</text>
 
-  <path d="M164 1985V2005" class="write"/>
-  <path d="M164 2067V2087" class="write"/>
-  <text x="50" y="2175" class="small log-text" data-svg-container="commit-panel">日志刷盘时机取决于配置</text>
+  <path d="M732 698V734" class="flow"/>
+  <text x="744" y="722" class="label blue-text" data-svg-container="engine-layer">按需加锁 / 视图</text>
+  <path d="M614 818V844" class="flow"/>
+  <path d="M848 818V844" class="write"/>
+
+  <rect x="36" y="970" width="1368" height="120" rx="14" class="commit-panel" id="commit-panel" data-svg-box="" data-svg-padding="12"/>
+  <text x="60" y="1008" class="layer log-text" data-svg-container="commit-panel">两阶段提交（binlog 已开启）</text>
+  <text x="348" y="1008" class="small log-text" data-svg-container="commit-panel">确保 InnoDB redo 与 Server binlog 一致，刷盘时机取决于双 1 配置</text>
+
+  <rect x="60" y="1020" width="404" height="54" rx="10" class="card engine" id="prepare" data-svg-box="" data-svg-padding="12"/>
+  <text x="78" y="1053" class="head green-text" data-svg-container="prepare">InnoDB</text>
+  <text x="164" y="1053" class="small" data-svg-container="prepare">1. 准备事务，记录 redo prepare</text>
+
+  <rect x="518" y="1020" width="404" height="54" rx="10" class="card" id="write-binlog" data-svg-box="" data-svg-padding="12"/>
+  <text x="536" y="1053" class="head blue-text" data-svg-container="write-binlog">Server</text>
+  <text x="614" y="1053" class="small" data-svg-container="write-binlog">2. 将事务变更事件写入 binlog</text>
+
+  <rect x="976" y="1020" width="404" height="54" rx="10" class="card engine" id="commit" data-svg-box="" data-svg-padding="12"/>
+  <text x="994" y="1053" class="head green-text" data-svg-container="commit">InnoDB</text>
+  <text x="1080" y="1053" class="small" data-svg-container="commit">3. 完成提交，释放事务锁</text>
+
+  <path d="M464 1047H518" class="write"/>
+  <path d="M922 1047H976" class="write"/>
 </svg>

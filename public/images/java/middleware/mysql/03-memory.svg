@@ -4,9 +4,9 @@
     <marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#d97745"/></marker>
     <style>
       text { font-family: system-ui, -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; fill: #24282f; }
-      .head { font-size: 26px; font-weight: 600; }
-      .body { font-size: 22px; }
-      .note { font-size: 21px; fill: #6b6f76; }
+      .head { font-size: 22px; font-weight: 600; }
+      .body { font-size: 19px; }
+      .note { font-size: 18px; fill: #6b6f76; }
       .box { fill: #fffef9; stroke: #c9c2b2; stroke-width: 2; }
       .blue { fill: #e7edf3; stroke: #b9c6d4; }
       .orange { fill: #f9ecdf; stroke: #e0b48f; }
@@ -16,7 +16,7 @@
     </style>
   </defs>
   <rect width="1440" height="1020" fill="#fbfaf6"/>
-  <text x="60" y="64" font-size="36" font-weight="700" data-svg-label="">Buffer Pool 内部结构与刷盘边界</text>
+  <text x="60" y="64" font-size="30" font-weight="700" data-svg-label="">Buffer Pool 内部结构与刷盘边界</text>
   <text x="60" y="104" class="note" data-svg-label="">页缓存、Change Buffer 与自适应哈希都在 Buffer Pool 内存内；持久化靠 redo 与后台刷脏</text>
 
   <path d="M60 140 H1380 V695 H60 Z" fill="none" stroke="#b9c6d4" stroke-width="2" stroke-dasharray="8 6"/>
