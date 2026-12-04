@@ -30,8 +30,9 @@ test('文章两侧独立开合，正文不重排，当前文章只改变字色',
   const outline = page.locator('.article-panel-outline');
   const initial = await article.boundingBox();
   const outlineBox = await outline.boundingBox();
-  assert.ok(initial.width > 900);
-  assert.ok(outlineBox.x > initial.x + initial.width);
+  assert.ok(initial.width >= 1000);
+  assert.ok(outlineBox.width >= 230);
+  assert.ok(outlineBox.x - initial.x - initial.width >= 15);
   assert.equal(await nav.evaluate(panel => panel.open), false);
   assert.equal(await outline.evaluate(panel => panel.open), true);
 

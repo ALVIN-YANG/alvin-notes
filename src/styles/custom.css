@@ -2622,13 +2622,22 @@ body:has(.reading-heading) .sl-markdown-content :is(h2, h3, h4, h5, h6)[id] { sc
 }
 
 @media (min-width: 72rem) {
-  body:has(.reading-heading) { --article-gutter: clamp(11.5rem, 15vw, 16rem); }
+  body:has(.reading-heading) {
+    --article-gutter: clamp(11.5rem, 15vw, 16rem);
+    --article-outline-width: clamp(12.5rem, calc(100vw / 6), 16rem);
+  }
+  /* Borrow from the left margin only when the centered article leaves too little room on the right. */
+  body:has(.article-panel-outline) .content-panel {
+    --centered-margin: max(var(--article-gutter), calc((100% - var(--sl-content-width)) / 2));
+    --right-margin: max(var(--centered-margin), calc(var(--article-outline-width) + 2rem));
+    padding-inline: calc(2 * var(--centered-margin) - var(--right-margin)) var(--right-margin);
+  }
   body:has(.reading-heading) .main-pane { width: 100%; min-width: 0; }
   body:has(.reading-heading) .right-sidebar-container { width: 0; }
   body:has(.reading-heading) .right-sidebar {
     inset: calc(var(--sl-nav-height) + 1rem) 1rem auto auto;
     z-index: var(--sl-z-index-toc);
-    width: min(13rem, calc(var(--article-gutter) - 2rem));
+    width: var(--article-outline-width);
     height: auto;
     max-height: calc(100dvh - var(--sl-nav-height) - 2rem);
     padding: 0;
