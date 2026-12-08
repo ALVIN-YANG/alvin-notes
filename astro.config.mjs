@@ -190,7 +190,7 @@ export default defineConfig({
           label: '中间件',
           items: [
             { label: '中间件选型总览', link: '/middleware/' },
-            { label: '中间件实践', collapsed: true, autogenerate: { directory: 'java/03-middleware' } },
+            { label: '中间件实践', collapsed: false, autogenerate: { directory: 'java/03-middleware' } },
           ],
         },
         {
