@@ -1,0 +1,15 @@
+---
+import { formatZhDate, toDateOnly } from '../lib/content-date.mjs';
+
+const { lastUpdated } = Astro.locals.starlightRoute;
+const day = toDateOnly(lastUpdated);
+---
+
+{
+  day && (
+    <p>
+      {Astro.locals.t('page.lastUpdated')}{' '}
+      <time datetime={day}>{formatZhDate(day)}</time>
+    </p>
+  )
+}
