@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "checkerHash": "67234b93be38db2c596c240eec895800e05894ffb4a76ff831af4be7c731b27e",
+  "checkerHash": "cc9fa061499c13a119d856353f8ad749cf116b6941c3f1d3fbfc1f056b270723",
   "files": {
     "public/images/ai/agent-memory-landscape/02-claude-code.svg": {
       "sha256": "84015405faf04e2bbc59ef3824c3e9778ee14872b7ea150b85421545252e3239",
@@ -133,6 +133,30 @@
     "public/images/ai/prompt-few-shot-pattern.svg": {
       "sha256": "4e55f43dd1b9886a9d1b53193c6976a70a13ed048d4256caa46c2c64ae300224",
       "mode": "legacy"
+    },
+    "public/images/ai/rag-chunking/01-overview.svg": {
+      "sha256": "b81755b6a658f9fbe5e218ae1dc95922e603975d8306f0fa8513b0cdd648c292",
+      "mode": "checked"
+    },
+    "public/images/ai/rag-chunking/02-four-boundaries.svg": {
+      "sha256": "7c70f17087cbe9f62d6491d3299dac9f9d1e28e65f00b2521a8a70ac84e504e9",
+      "mode": "checked"
+    },
+    "public/images/ai/rag-chunking/03-table-row.svg": {
+      "sha256": "bf1c636fe958d946c52115b15141fb69ea5c551b84e40fd3f5014949f41098ee",
+      "mode": "checked"
+    },
+    "public/images/ai/rag-chunking/04-overlap.svg": {
+      "sha256": "be5b6302233b5df4e6593b650c95cf1c3b7714816f26f34ae994b8a9ac24e6b0",
+      "mode": "checked"
+    },
+    "public/images/ai/rag-chunking/05-parent-child.svg": {
+      "sha256": "92df1ea0bf05d1b8d0d590ac33f5b095b7c6029f8cfe5677751356c89998e6b5",
+      "mode": "checked"
+    },
+    "public/images/ai/rag-chunking/06-eval-loop.svg": {
+      "sha256": "624be07d89e93fb49849d57aeb0cda97b369697cb5d4adb64fa42386a9694cfd",
+      "mode": "checked"
     },
     "public/images/ai/rag-with-vs-without.svg": {
       "sha256": "c1350094d94c9251774b3cdfb10964dbae160b47218da50fc386e0e8368100f2",
