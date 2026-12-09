@@ -1,5 +1,6 @@
 ---
 import { isHandbookDocument } from '../lib/content-placement.mjs';
+import { toDateOnly } from '../lib/content-date.mjs';
 import { getCollection } from 'astro:content';
 import { careerLibrary } from '../data/career-library';
 import CareerBookCover from './CareerBookCover.astro';
@@ -186,7 +187,7 @@ function formatDate(doc: typeof allDocs[number]) {
                 <li class="section-item">
                   <a href={href} class="section-link">
                     <span class="section-link-title">{doc.data.title}</span>
-                    <time datetime={new Date(doc.data.lastUpdated || doc.data.date || 0).toISOString()}>{formatDate(doc)}</time>
+                    <time datetime={toDateOnly(doc.data.lastUpdated || doc.data.date)}>{formatDate(doc)}</time>
                   </a>
                 </li>
               );

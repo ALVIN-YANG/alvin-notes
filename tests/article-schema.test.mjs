@@ -21,8 +21,8 @@ test('article metadata uses its canonical URL and real publication and update da
   const schema = JSON.parse(createArticleJsonLd(route, canonical));
   assert.equal(schema.mainEntityOfPage, canonical);
   assert.equal(schema.headline, route.entry.data.title);
-  assert.equal(schema.datePublished, '2026-09-07T00:00:00.000Z');
-  assert.equal(schema.dateModified, '2026-10-12T00:00:00.000Z');
+  assert.equal(schema.datePublished, '2026-09-07');
+  assert.equal(schema.dateModified, '2026-10-12');
   assert.deepEqual(schema.author, {
     '@type': 'Person', name: 'Alvin Yang', url: 'https://blog.mlxb.cc/about/',
   });
