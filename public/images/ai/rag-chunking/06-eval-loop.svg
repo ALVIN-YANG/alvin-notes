@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 980" role="img" aria-labelledby="svgTitle">
+  <title id="svgTitle">先固定问题与检索配置，再单独改变切片变量</title>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#d97745"/>
+    </marker>
+    <style>
+      text { font-family: system-ui, -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; fill: #24282f; }
+      .title { font-size: 38px; font-weight: 700; }
+      .sub { font-size: 24px; fill: #6b6f76; }
+      .head { font-size: 26px; font-weight: 600; }
+      .body { font-size: 24px; }
+      .note { font-size: 24px; fill: #6b6f76; }
+      .box { stroke-width: 2; rx: 12; }
+    </style>
+  </defs>
+  <rect width="1440" height="980" fill="#fbfaf6"/>
+
+  <text data-svg-label="" class="title" x="60" y="68">用固定问题集调 Chunk Size 与 Overlap</text>
+  <text data-svg-label="" class="sub" x="60" y="112">一次只改切片变量；查询、Embedding、Top-K 预算先锁住</text>
+
+  <rect id="node-1" data-svg-box="" class="box" x="60" y="170" width="400" height="260" fill="#e7edf3" stroke="#b9c6d4"/>
+  <text data-svg-container="node-1" class="head" x="260" y="240" text-anchor="middle">① 标定问题集</text>
+  <text data-svg-container="node-1" class="body" x="260" y="300" text-anchor="middle">A102 审完要多久</text>
+  <text data-svg-container="node-1" class="body" x="260" y="350" text-anchor="middle">超时怎么办</text>
+  <text data-svg-container="node-1" class="body" x="260" y="400" text-anchor="middle">银行卡多久到账</text>
+
+  <line x1="460" y1="300" x2="530" y2="300" stroke="#d97745" stroke-width="3" marker-end="url(#arrow)"/>
+
+  <rect id="node-2" data-svg-box="" class="box" x="540" y="170" width="400" height="260" fill="#f9ecdf" stroke="#e0b48f"/>
+  <text data-svg-container="node-2" class="head" x="740" y="240" text-anchor="middle">② 第一轮只改块大小</text>
+  <text data-svg-container="node-2" class="body" x="740" y="310" text-anchor="middle">看 Top-K 是否覆盖</text>
+  <text data-svg-container="node-2" class="body" x="740" y="360" text-anchor="middle">所需证据条款</text>
+
+  <line x1="940" y1="300" x2="1010" y2="300" stroke="#d97745" stroke-width="3" marker-end="url(#arrow)"/>
+
+  <rect id="node-3" data-svg-box="" class="box" x="1020" y="170" width="360" height="260" fill="#efe9f4" stroke="#c3b4d6"/>
+  <text data-svg-container="node-3" class="head" x="1200" y="240" text-anchor="middle">③ 第二轮调重叠</text>
+  <text data-svg-container="node-3" class="body" x="1200" y="310" text-anchor="middle">或对照父子块</text>
+  <text data-svg-container="node-3" class="body" x="1200" y="360" text-anchor="middle">记 Token 与重复</text>
+
+  <rect id="node-4" data-svg-box="" class="box" x="60" y="500" width="640" height="300" fill="#e4ecdf" stroke="#a9c0a4"/>
+  <text data-svg-container="node-4" class="head" x="380" y="570" text-anchor="middle">记录什么</text>
+  <text data-svg-container="node-4" class="body" x="380" y="640" text-anchor="middle">召回证据是否齐全</text>
+  <text data-svg-container="node-4" class="body" x="380" y="690" text-anchor="middle">送进模型的 Token 量</text>
+  <text data-svg-container="node-4" class="body" x="380" y="740" text-anchor="middle">答案、引用、重复片段</text>
+
+  <rect id="node-5" data-svg-box="" class="box" x="740" y="500" width="640" height="300" fill="#fffef9" stroke="#c9c2b2"/>
+  <text data-svg-container="node-5" class="head" x="1060" y="570" text-anchor="middle">A102 验收标准</text>
+  <text data-svg-container="node-5" class="body" x="1060" y="640" text-anchor="middle">同时答出时限与催办</text>
+  <text data-svg-container="node-5" class="body" x="1060" y="690" text-anchor="middle">两句都指回 v2 第 3 节</text>
+  <text data-svg-container="node-5" class="body" x="1060" y="740" text-anchor="middle">不把第 4 节到账规则混入</text>
+
+  <text data-svg-label="" class="note" x="60" y="880">没有问题集标定的 chunk_size，只是未经验证的默认值。</text>
+  <text data-svg-label="" class="note" x="60" y="920">改大切片找回完整条件却挤掉地区例外时，先检查模型实际收到了哪些片段。</text>
+</svg>

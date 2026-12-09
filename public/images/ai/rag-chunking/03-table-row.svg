@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 920" role="img" aria-labelledby="svgTitle">
+  <title id="svgTitle">表格按行切块时，列名和适用条件必须跟着每一行走</title>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#d97745"/>
+    </marker>
+    <style>
+      text { font-family: system-ui, -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; fill: #24282f; }
+      .title { font-size: 38px; font-weight: 700; }
+      .sub { font-size: 24px; fill: #6b6f76; }
+      .head { font-size: 26px; font-weight: 600; }
+      .body { font-size: 24px; }
+      .note { font-size: 24px; fill: #6b6f76; }
+      .box { stroke-width: 2; rx: 12; }
+    </style>
+  </defs>
+  <rect width="1440" height="920" fill="#fbfaf6"/>
+
+  <text data-svg-label="" class="title" x="60" y="68">表格切片：按行保存，列名不能丢</text>
+  <text data-svg-label="" class="sub" x="60" y="112">《退款政策》v2 · 退款时限表 · 商城订单这一行</text>
+
+  <rect id="node-1" data-svg-box="" class="box" x="60" y="170" width="1320" height="220" fill="#e7edf3" stroke="#b9c6d4"/>
+  <text data-svg-container="node-1" class="head" x="720" y="230" text-anchor="middle">原表一行</text>
+  <text data-svg-container="node-1" class="body" x="720" y="290" text-anchor="middle">适用渠道＝商城订单　环节＝退款审核</text>
+  <text data-svg-container="node-1" class="body" x="720" y="340" text-anchor="middle">时限＝通常 2 个工作日　例外＝超时可催办</text>
+
+  <line x1="720" y1="390" x2="720" y2="450" stroke="#d97745" stroke-width="3" marker-end="url(#arrow)"/>
+  <text data-svg-label="" class="note" x="740" y="430">整理成完整断言</text>
+
+  <rect id="node-2" data-svg-box="" class="box" x="60" y="460" width="640" height="300" fill="#e4ecdf" stroke="#a9c0a4"/>
+  <text data-svg-container="node-2" class="head" x="380" y="520" text-anchor="middle">正确入库文本</text>
+  <text data-svg-container="node-2" class="body" x="380" y="580" text-anchor="middle">表：退款时限 · v2</text>
+  <text data-svg-container="node-2" class="body" x="380" y="630" text-anchor="middle">适用渠道＝商城订单</text>
+  <text data-svg-container="node-2" class="body" x="380" y="680" text-anchor="middle">环节＝退款审核；时限＝2 日</text>
+  <text data-svg-container="node-2" class="body" x="380" y="730" text-anchor="middle">例外＝超时可催办</text>
+
+  <rect id="node-3" data-svg-box="" class="box" x="740" y="460" width="640" height="300" fill="#fffef9" stroke="#c9c2b2"/>
+  <text data-svg-container="node-3" class="head" x="1060" y="520" text-anchor="middle" fill="#b35c2e">错误：只剩单元格</text>
+  <text data-svg-container="node-3" class="body" x="1060" y="590" text-anchor="middle">块内容：「2 个工作日」</text>
+  <text data-svg-container="node-3" class="body" x="1060" y="650" text-anchor="middle">分不清审核还是到账</text>
+  <text data-svg-container="node-3" class="body" x="1060" y="710" text-anchor="middle">也无法引用原表行</text>
+
+  <text data-svg-label="" class="note" x="60" y="840">跨行合并单元格时，把被合并的适用条件下沉到每一行；长表可一行一块，组内仍要还原列名。</text>
+  <text data-svg-label="" class="note" x="60" y="880">不要先把表格压成纯文本再等长切片，结构一旦丢掉很难补回。</text>
+</svg>

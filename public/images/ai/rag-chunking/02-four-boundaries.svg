@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 1080" role="img" aria-labelledby="svgTitle">
+  <title id="svgTitle">固定长度、递归、语义、结构感知四种切口对照</title>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#d97745"/>
+    </marker>
+    <style>
+      text { font-family: system-ui, -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; fill: #24282f; }
+      .title { font-size: 38px; font-weight: 700; }
+      .sub { font-size: 24px; fill: #6b6f76; }
+      .head { font-size: 26px; font-weight: 600; }
+      .body { font-size: 22px; }
+      .note { font-size: 24px; fill: #6b6f76; }
+      .box { stroke-width: 2; rx: 12; }
+    </style>
+  </defs>
+  <rect width="1440" height="1080" fill="#fbfaf6"/>
+
+  <text data-svg-label="" class="title" x="60" y="68">同一份政策，四种方法会在哪里切开</text>
+  <text data-svg-label="" class="sub" x="60" y="112">六个内容单元：①商城订单 ②退款审核 ③时限 ④催办 ⑤银行卡 ⑥到账</text>
+
+  <rect id="node-units" data-svg-box="" class="box" x="60" y="150" width="1320" height="110" fill="#e7edf3" stroke="#b9c6d4"/>
+  <text data-svg-container="node-units" class="body" x="720" y="215" text-anchor="middle">① 商城订单 · ② 退款审核 · ③ 通常 2 个工作日 · ④ 超时可催办 · ⑤ 银行卡退款 · ⑥ 到账时限</text>
+
+  <rect id="node-1" data-svg-box="" class="box" x="60" y="300" width="640" height="300" fill="#fffef9" stroke="#c9c2b2"/>
+  <text data-svg-container="node-1" class="head" x="380" y="360" text-anchor="middle">固定长度</text>
+  <text data-svg-container="node-1" class="body" x="380" y="420" text-anchor="middle">到设定长度就换块</text>
+  <text data-svg-container="node-1" class="body" x="380" y="470" text-anchor="middle">示例切口：①② | ③④ | ⑤⑥</text>
+  <text data-svg-container="node-1" class="body" x="380" y="520" text-anchor="middle" fill="#b35c2e">风险：适用渠道与时限分离</text>
+  <text data-svg-container="node-1" class="note" x="380" y="565" text-anchor="middle">适合基线，资料再乱也能切</text>
+
+  <rect id="node-2" data-svg-box="" class="box" x="740" y="300" width="640" height="300" fill="#f9ecdf" stroke="#e0b48f"/>
+  <text data-svg-container="node-2" class="head" x="1060" y="360" text-anchor="middle">递归切分</text>
+  <text data-svg-container="node-2" class="body" x="1060" y="420" text-anchor="middle">先段落，再句号与换行</text>
+  <text data-svg-container="node-2" class="body" x="1060" y="470" text-anchor="middle">示例：①②③ 同段可合并</text>
+  <text data-svg-container="node-2" class="body" x="1060" y="520" text-anchor="middle" fill="#b35c2e">风险：④ 仍可能落在下一段</text>
+  <text data-svg-container="node-2" class="note" x="1060" y="565" text-anchor="middle">中文需配置句末标点分隔符</text>
+
+  <rect id="node-3" data-svg-box="" class="box" x="60" y="640" width="640" height="300" fill="#efe9f4" stroke="#c3b4d6"/>
+  <text data-svg-container="node-3" class="head" x="380" y="700" text-anchor="middle">语义切分</text>
+  <text data-svg-container="node-3" class="body" x="380" y="760" text-anchor="middle">相邻相似度下降处切开</text>
+  <text data-svg-container="node-3" class="body" x="380" y="810" text-anchor="middle">示例切口：④ | ⑤ 话题切换</text>
+  <text data-svg-container="node-3" class="body" x="380" y="860" text-anchor="middle" fill="#b35c2e">代价：入库多一轮向量计算</text>
+  <text data-svg-container="node-3" class="note" x="380" y="905" text-anchor="middle">缺结构长文再对照实验引入</text>
+
+  <rect id="node-4" data-svg-box="" class="box" x="740" y="640" width="640" height="300" fill="#e4ecdf" stroke="#a9c0a4"/>
+  <text data-svg-container="node-4" class="head" x="1060" y="700" text-anchor="middle">结构感知</text>
+  <text data-svg-container="node-4" class="body" x="1060" y="760" text-anchor="middle">沿第 3 / 第 4 节标题拆开</text>
+  <text data-svg-container="node-4" class="body" x="1060" y="810" text-anchor="middle">元数据保留：v2 · 第 3 节</text>
+  <text data-svg-container="node-4" class="body" x="1060" y="860" text-anchor="middle" fill="#b35c2e">节内过长再递归或定长</text>
+  <text data-svg-container="node-4" class="note" x="1060" y="905" text-anchor="middle">制度与手册的默认主策略</text>
+
+  <text data-svg-label="" class="note" x="60" y="1010">默认顺序：有结构先走结构 → 节内过长再递归 → 固定长度兜底 → 语义切分按对照实验决定。</text>
+  <text data-svg-label="" class="note" x="60" y="1050">四种方法可以组合，不是互斥选型。</text>
+</svg>

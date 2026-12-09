@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 900" role="img" aria-labelledby="svgTitle">
+  <title id="svgTitle">结论、适用范围和催办条件必须一起进入检索结果</title>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#d97745"/>
+    </marker>
+    <style>
+      text { font-family: system-ui, -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; fill: #24282f; }
+      .title { font-size: 38px; font-weight: 700; }
+      .sub { font-size: 24px; fill: #6b6f76; }
+      .head { font-size: 26px; font-weight: 600; }
+      .body { font-size: 24px; }
+      .note { font-size: 24px; fill: #6b6f76; }
+      .box { stroke-width: 2; rx: 12; }
+    </style>
+  </defs>
+  <rect width="1440" height="900" fill="#fbfaf6"/>
+
+  <text data-svg-label="" class="title" x="60" y="68">切片目标：一次拿回能独立支撑回答的证据</text>
+  <text data-svg-label="" class="sub" x="60" y="112">假设场景 · 《退款政策》v2 第 3 节 · 客服问题 A102</text>
+
+  <rect id="node-1" data-svg-box="" class="box" x="60" y="170" width="400" height="280" fill="#e7edf3" stroke="#b9c6d4"/>
+  <text data-svg-container="node-1" class="head" x="260" y="220" text-anchor="middle">客服提问 A102</text>
+  <text data-svg-container="node-1" class="body" x="260" y="280" text-anchor="middle">商城订单退款</text>
+  <text data-svg-container="node-1" class="body" x="260" y="330" text-anchor="middle">审核通常要多久？</text>
+  <text data-svg-container="node-1" class="body" x="260" y="380" text-anchor="middle">超时怎么办？</text>
+
+  <line x1="460" y1="310" x2="530" y2="310" stroke="#d97745" stroke-width="3" marker-end="url(#arrow)"/>
+
+  <rect id="node-2" data-svg-box="" class="box" x="540" y="170" width="360" height="280" fill="#f9ecdf" stroke="#e0b48f"/>
+  <text data-svg-container="node-2" class="head" x="720" y="220" text-anchor="middle">第 3 节所需证据</text>
+  <text data-svg-container="node-2" class="body" x="720" y="280" text-anchor="middle">适用：商城订单</text>
+  <text data-svg-container="node-2" class="body" x="720" y="330" text-anchor="middle">时限：通常 2 个工作日</text>
+  <text data-svg-container="node-2" class="body" x="720" y="380" text-anchor="middle">例外：超时可催办</text>
+
+  <line x1="900" y1="310" x2="970" y2="310" stroke="#d97745" stroke-width="3" marker-end="url(#arrow)"/>
+
+  <rect id="node-3" data-svg-box="" class="box" x="980" y="170" width="400" height="280" fill="#e4ecdf" stroke="#a9c0a4"/>
+  <text data-svg-container="node-3" class="head" x="1180" y="220" text-anchor="middle">可落地的回答</text>
+  <text data-svg-container="node-3" class="body" x="1180" y="280" text-anchor="middle">通常 2 个工作日</text>
+  <text data-svg-container="node-3" class="body" x="1180" y="330" text-anchor="middle">超时可催办</text>
+  <text data-svg-container="node-3" class="body" x="1180" y="380" text-anchor="middle">引用：v2 第 3 节</text>
+
+  <rect id="node-4" data-svg-box="" x="60" y="500" width="640" height="280" rx="14" fill="none" stroke="#d97745" stroke-width="2.5" stroke-dasharray="10 8"/>
+  <text data-svg-container="node-4" class="head" x="380" y="560" text-anchor="middle" fill="#b35c2e">错误切法：证据被拆开</text>
+  <rect id="node-5" data-svg-box="" class="box" x="100" y="590" width="260" height="140" fill="#fffef9" stroke="#c9c2b2"/>
+  <text data-svg-container="node-5" class="body" x="230" y="650" text-anchor="middle">块 A</text>
+  <text data-svg-container="node-5" class="body" x="230" y="700" text-anchor="middle">商城订单退款审核</text>
+  <rect id="node-6" data-svg-box="" class="box" x="400" y="590" width="260" height="140" fill="#fffef9" stroke="#c9c2b2"/>
+  <text data-svg-container="node-6" class="body" x="530" y="650" text-anchor="middle">块 B</text>
+  <text data-svg-container="node-6" class="body" x="530" y="700" text-anchor="middle">通常需 2 个工作日</text>
+
+  <rect id="node-7" data-svg-box="" class="box" x="760" y="520" width="620" height="260" fill="#efe9f4" stroke="#c3b4d6"/>
+  <text data-svg-container="node-7" class="head" x="1070" y="590" text-anchor="middle">后果</text>
+  <text data-svg-container="node-7" class="body" x="1070" y="660" text-anchor="middle">只召回一块 → 答半截</text>
+  <text data-svg-container="node-7" class="body" x="1070" y="720" text-anchor="middle">缺少适用条件或催办规则</text>
+
+  <text data-svg-label="" class="note" x="60" y="850">注：切片目标是让结论与决定其如何使用的条件尽量同块出现，而不是切得更整齐。</text>
+</svg>

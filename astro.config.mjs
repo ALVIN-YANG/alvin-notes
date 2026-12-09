@@ -175,6 +175,7 @@ export default defineConfig({
             { label: '状态持久化与恢复', link: '/ai/agent-context-persistence-recovery/' },
             { label: '上下文工程', link: '/ai/context-engineering-guide/' },
             { label: 'RAG 知识库工程', link: '/rag/' },
+            { label: 'RAG 切片策略', link: '/ai/rag-chunking-strategies/' },
             { label: 'Agent 记忆原理与选型', link: '/ai/agent-memory-principles/' },
             { label: '混合检索算法', link: '/ai/hybrid-retrieval-principles/' },
             { label: '环境感知与缓存', link: '/ai/agent-environment-awareness-llm-cache/' },

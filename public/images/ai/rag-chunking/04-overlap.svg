@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 940" role="img" aria-labelledby="svgTitle">
+  <title id="svgTitle">相邻片段重叠一个单元，只能补回落在重叠区的信息</title>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#d97745"/>
+    </marker>
+    <style>
+      text { font-family: system-ui, -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; fill: #24282f; }
+      .title { font-size: 38px; font-weight: 700; }
+      .sub { font-size: 24px; fill: #6b6f76; }
+      .head { font-size: 26px; font-weight: 600; }
+      .body { font-size: 24px; }
+      .note { font-size: 24px; fill: #6b6f76; }
+      .box { stroke-width: 2; rx: 12; }
+    </style>
+  </defs>
+  <rect width="1440" height="940" fill="#fbfaf6"/>
+
+  <text data-svg-label="" class="title" x="60" y="68">Overlap：相邻块共享边界，不能替代结构切分</text>
+  <text data-svg-label="" class="sub" x="60" y="112">每块最多 3 个单元，重叠 1 个单元</text>
+
+  <rect id="node-src" data-svg-box="" class="box" x="60" y="160" width="1320" height="120" fill="#e7edf3" stroke="#b9c6d4"/>
+  <text data-svg-container="node-src" class="body" x="720" y="230" text-anchor="middle">① 商城订单 · ② 退款审核 · ③ 时限 · ④ 催办 · ⑤ 银行卡 · ⑥ 到账</text>
+
+  <rect id="node-a" data-svg-box="" class="box" x="60" y="340" width="620" height="220" fill="#f9ecdf" stroke="#e0b48f"/>
+  <text data-svg-container="node-a" class="head" x="370" y="400" text-anchor="middle">块 1：①②③</text>
+  <text data-svg-container="node-a" class="body" x="370" y="460" text-anchor="middle">商城订单 + 退款审核 + 时限</text>
+  <text data-svg-container="node-a" class="body" x="370" y="510" text-anchor="middle">含适用条件与审核天数</text>
+
+  <rect id="node-b" data-svg-box="" class="box" x="760" y="340" width="620" height="220" fill="#efe9f4" stroke="#c3b4d6"/>
+  <text data-svg-container="node-b" class="head" x="1070" y="400" text-anchor="middle">块 2：③④⑤</text>
+  <text data-svg-container="node-b" class="body" x="1070" y="460" text-anchor="middle">时限 + 催办 + 银行卡</text>
+  <text data-svg-container="node-b" class="body" x="1070" y="510" text-anchor="middle">重叠单元③补回时限</text>
+
+  <line x1="680" y1="450" x2="750" y2="450" stroke="#d97745" stroke-width="3" marker-end="url(#arrow)"/>
+  <text data-svg-label="" class="note" x="715" y="320" text-anchor="middle">重叠③</text>
+
+  <rect id="node-c" data-svg-box="" class="box" x="60" y="590" width="1320" height="250" fill="#fffef9" stroke="#c9c2b2"/>
+  <text data-svg-container="node-c" class="head" x="720" y="655" text-anchor="middle">能补回与补不回</text>
+  <text data-svg-container="node-c" class="body" x="720" y="715" text-anchor="middle">块 2 能同时看到时限与催办</text>
+  <text data-svg-container="node-c" class="body" x="720" y="765" text-anchor="middle">「商城订单」仍可能只在块 1</text>
+  <text data-svg-container="node-c" class="body" x="720" y="815" text-anchor="middle">组装前先合并重复片段</text>
+
+  <text data-svg-label="" class="note" x="60" y="900">起点可试块长的 10%–20%；结构切分已经很少切断条件时，过大重叠往往只增加重复和费用。</text>
+</svg>
