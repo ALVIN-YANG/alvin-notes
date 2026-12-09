@@ -22,7 +22,8 @@ jobs:
       github.ref == 'refs/heads/main' &&
       (github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success')
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    # GitHub 托管 Runner → 国内 ECS 跨境带宽波动大；整包约 150MB，慢时会超过旧的 150s 上限。
+    timeout-minutes: 35
     steps:
       - uses: actions/checkout@v4
         with:
@@ -45,16 +46,21 @@ jobs:
           trap 'rm -rf "$ssh_dir"' EXIT
           printf '%s\n' "$BLOG_ECS_SSH_KEY" > "$ssh_dir/key"
           printf '%s\n' "$BLOG_ECS_KNOWN_HOST" > "$ssh_dir/known_hosts"
+          chmod 600 "$ssh_dir/key"
           revision="$(git rev-parse HEAD)"
-          for attempt in 1 2 3; do
-            if tar -C dist -czf - . | timeout 150s ssh -T -i "$ssh_dir/key" \
-              -o BatchMode=yes -o IdentitiesOnly=yes -o ConnectTimeout=15 \
-              -o ServerAliveInterval=15 -o ServerAliveCountMax=2 \
+          archive="$ssh_dir/site.tgz"
+          # 先落盘再上传：仍按远端 deploy 的 stdin 协议，但避免边压边传被短超时打断。
+          tar -C dist -cf - . | gzip -1 > "$archive"
+          ls -lh "$archive"
+          for attempt in 1 2 3 4; do
+            if timeout 600s ssh -T -i "$ssh_dir/key" \
+              -o BatchMode=yes -o IdentitiesOnly=yes -o ConnectTimeout=20 \
+              -o ServerAliveInterval=20 -o ServerAliveCountMax=6 \
               -o StrictHostKeyChecking=yes -o UserKnownHostsFile="$ssh_dir/known_hosts" \
-              blog-deploy@120.27.231.236 "deploy $revision"; then
+              blog-deploy@120.27.231.236 "deploy $revision" < "$archive"; then
               exit 0
             fi
             echo "阿里云上传失败（第 $attempt 次）" >&2
-            sleep "$((attempt * 5))"
+            sleep "$((attempt * 10))"
           done
           exit 1
