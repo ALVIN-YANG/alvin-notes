@@ -555,23 +555,23 @@
       "mode": "legacy"
     },
     "public/images/security/hpke/01-relay.svg": {
-      "sha256": "c1398546f76c54f40f0d31e58e6beddc4f94ce0a2c3b78131cd6e8dd5fc6befe",
+      "sha256": "d921b00ecfed1e05d3007447fc60bba684f9b4b9116f4ce589c9806e1678b947",
       "mode": "checked"
     },
     "public/images/security/hpke/02-agreement.svg": {
-      "sha256": "0e81ebd4a5024fe40465fc3066b1d9ba58c79a4203efa62d13f620a699ac2347",
+      "sha256": "a3335caf8a5e24f3c58841bcffde996fdf29a91428bed2ef56944109d5116c9d",
       "mode": "checked"
     },
     "public/images/security/hpke/03-packet.svg": {
-      "sha256": "5b89b6bb77cb8d3632b256c512b2a49d08647480eb152af0e2bc540980df80be",
+      "sha256": "3112b5ea553139faefd872fbfa5dfb23ae60afb7365bd7371f71ec2c289e8e90",
       "mode": "checked"
     },
     "public/images/security/hpke/04-dh.svg": {
-      "sha256": "6d44349e0be7c7f8fa9a0dd52dc9f625dfa138bbf797d3cd4aadb9004d0d7c54",
+      "sha256": "c276e52e364e756abc073f5873396c74cbd355cb349a6dd7de593e9eae3588c2",
       "mode": "checked"
     },
     "public/images/security/hpke/05-xor.svg": {
-      "sha256": "5eea0dccb570e2815ea04a17155e1bd7b14fbce7ef257fe1df136acb10587749",
+      "sha256": "b2be41cd06d6fbe98ba91c74eb7ea56244ced6b33b8561b3f7d30ac88ce87663",
       "mode": "checked"
     }
   }

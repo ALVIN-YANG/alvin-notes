@@ -1,26 +1,33 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 970" role="img" font-family="system-ui, -apple-system, PingFang SC, Microsoft YaHei, sans-serif">
 <title>只交换公钥，为什么两边都算出 6？</title>
+<style>
+@media (max-width: 640px) {
+  text[font-weight="450"] { font-size: 36px; }
+  text[font-weight="650"] { font-size: 39px; }
+  text[y="86"] { font-size: 45px; }
+}
+</style>
 <rect width="1440" height="970" fill="#fbfaf6"/>
-<text data-svg-label="" x="720" y="86" font-size="52" font-weight="650" text-anchor="middle" fill="#24282f">只交换公钥，为什么两边都算出 6？</text>
-<text data-svg-label="" x="720" y="165" font-size="40" font-weight="450" text-anchor="middle" fill="#24282f">约定底数为 3，每次计算都取除以 23 的余数</text>
+<text data-svg-label="" x="720" y="86" font-size="36" font-weight="650" text-anchor="middle" fill="#24282f">只交换公钥，为什么两边都算出 6？</text>
+<text data-svg-label="" x="720" y="165" font-size="26" font-weight="450" text-anchor="middle" fill="#24282f">约定底数为 3，每次计算都取除以 23 的余数</text>
 <rect id="node-1" data-svg-box="" x="46" y="228" width="526" height="184" rx="14" stroke-width="3" fill="#e7edf3" stroke="#b9c6d4"/>
-<text data-svg-container="node-1" x="309" y="310" font-size="44" font-weight="650" text-anchor="middle" fill="#24282f">手机保留私钥 2</text>
-<text data-svg-container="node-1" x="309" y="371" font-size="39" font-weight="450" text-anchor="middle" fill="#464d55">公钥  3² mod 23 = 9</text>
+<text data-svg-container="node-1" x="309" y="310" font-size="28" font-weight="650" text-anchor="middle" fill="#24282f">手机保留私钥 2</text>
+<text data-svg-container="node-1" x="309" y="371" font-size="25" font-weight="450" text-anchor="middle" fill="#464d55">公钥  3² mod 23 = 9</text>
 <rect id="node-2" data-svg-box="" x="868" y="228" width="526" height="184" rx="14" stroke-width="3" fill="#e4ecdf" stroke="#a9c0a4"/>
-<text data-svg-container="node-2" x="1131" y="310" font-size="44" font-weight="650" text-anchor="middle" fill="#24282f">设备保留私钥 4</text>
-<text data-svg-container="node-2" x="1131" y="371" font-size="39" font-weight="450" text-anchor="middle" fill="#464d55">公钥  3⁴ mod 23 = 12</text>
-<text data-svg-label="" x="720" y="262" font-size="38" font-weight="450" text-anchor="middle" fill="#24282f">发送 9</text>
+<text data-svg-container="node-2" x="1131" y="310" font-size="28" font-weight="650" text-anchor="middle" fill="#24282f">设备保留私钥 4</text>
+<text data-svg-container="node-2" x="1131" y="371" font-size="25" font-weight="450" text-anchor="middle" fill="#464d55">公钥  3⁴ mod 23 = 12</text>
+<text data-svg-label="" x="720" y="262" font-size="24" font-weight="450" text-anchor="middle" fill="#24282f">发送 9</text>
 <path fill="#d97745" transform="translate(593 292) scale(1 1)" d="M0 -4H224v-16l30 20 -30 20v-16H0Z"/>
 <path fill="#d97745" transform="translate(847 351) scale(-1 1)" d="M0 -4H224v-16l30 20 -30 20v-16H0Z"/>
-<text data-svg-label="" x="720" y="404" font-size="38" font-weight="450" text-anchor="middle" fill="#24282f">发回 12</text>
+<text data-svg-label="" x="720" y="404" font-size="24" font-weight="450" text-anchor="middle" fill="#24282f">发回 12</text>
 <rect id="node-3" data-svg-box="" x="46" y="485" width="526" height="184" rx="14" stroke-width="3" fill="#e7edf3" stroke="#b9c6d4"/>
-<text data-svg-container="node-3" x="309" y="567" font-size="44" font-weight="650" text-anchor="middle" fill="#24282f">收到设备公钥 12</text>
-<text data-svg-container="node-3" x="309" y="628" font-size="39" font-weight="450" text-anchor="middle" fill="#464d55">12² mod 23 = 6</text>
+<text data-svg-container="node-3" x="309" y="567" font-size="28" font-weight="650" text-anchor="middle" fill="#24282f">收到设备公钥 12</text>
+<text data-svg-container="node-3" x="309" y="628" font-size="25" font-weight="450" text-anchor="middle" fill="#464d55">12² mod 23 = 6</text>
 <rect id="node-4" data-svg-box="" x="868" y="485" width="526" height="184" rx="14" stroke-width="3" fill="#e4ecdf" stroke="#a9c0a4"/>
-<text data-svg-container="node-4" x="1131" y="567" font-size="44" font-weight="650" text-anchor="middle" fill="#24282f">收到手机公钥 9</text>
-<text data-svg-container="node-4" x="1131" y="628" font-size="39" font-weight="450" text-anchor="middle" fill="#464d55">9⁴ mod 23 = 6</text>
-<text data-svg-label="" x="720" y="599" font-size="62" font-weight="650" text-anchor="middle" fill="#b35c2e">＝</text>
+<text data-svg-container="node-4" x="1131" y="567" font-size="28" font-weight="650" text-anchor="middle" fill="#24282f">收到手机公钥 9</text>
+<text data-svg-container="node-4" x="1131" y="628" font-size="25" font-weight="450" text-anchor="middle" fill="#464d55">9⁴ mod 23 = 6</text>
+<text data-svg-label="" x="720" y="599" font-size="38" font-weight="650" text-anchor="middle" fill="#b35c2e">＝</text>
 <rect id="node-5" data-svg-box="" x="46" y="740" width="1348" height="178" rx="14" stroke-width="3" fill="#f9ecdf" stroke="#e0b48f"/>
-<text data-svg-container="node-5" x="720" y="819" font-size="44" font-weight="650" text-anchor="middle" fill="#24282f">两边都在计算 3 的 8 次方除以 23 的余数</text>
-<text data-svg-container="node-5" x="720" y="880" font-size="39" font-weight="450" text-anchor="middle" fill="#464d55">手机的指数是 4 × 2，设备的指数是 2 × 4</text>
+<text data-svg-container="node-5" x="720" y="819" font-size="28" font-weight="650" text-anchor="middle" fill="#24282f">两边都在计算 3 的 8 次方除以 23 的余数</text>
+<text data-svg-container="node-5" x="720" y="880" font-size="25" font-weight="450" text-anchor="middle" fill="#464d55">手机的指数是 4 × 2，设备的指数是 2 × 4</text>
 </svg>

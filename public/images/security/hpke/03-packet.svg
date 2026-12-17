@@ -1,19 +1,26 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 710" role="img" font-family="system-ui, -apple-system, PingFang SC, Microsoft YaHei, sans-serif">
 <title>80 字节的正文，加密后要传多少字节？</title>
+<style>
+@media (max-width: 640px) {
+  text[font-weight="450"] { font-size: 36px; }
+  text[font-weight="650"] { font-size: 39px; }
+  text[y="86"] { font-size: 45px; }
+}
+</style>
 <rect width="1440" height="710" fill="#fbfaf6"/>
-<text data-svg-label="" x="720" y="86" font-size="52" font-weight="650" text-anchor="middle" fill="#24282f">80 字节的正文，加密后要传多少字节？</text>
-<text data-svg-label="" x="720" y="180" font-size="38" font-weight="450" text-anchor="middle" fill="#24282f">以下只计算内层数据包，宽度按字节数绘制</text>
+<text data-svg-label="" x="720" y="86" font-size="36" font-weight="650" text-anchor="middle" fill="#24282f">80 字节的正文，加密后要传多少字节？</text>
+<text data-svg-label="" x="720" y="180" font-size="24" font-weight="450" text-anchor="middle" fill="#24282f">以下只计算内层数据包，宽度按字节数绘制</text>
 <path d="M80 241h320v90h-320Z" fill="#b9c6d4"/>
 <path d="M400 241h800v90h-800Z" fill="#a9c0a4"/>
 <path d="M1200 241h160v90h-160Z" fill="#e0b48f"/>
 <rect id="node-1" data-svg-box="" x="42" y="366" width="396" height="176" rx="14" stroke-width="3" fill="#e7edf3" stroke="#b9c6d4"/>
-<text data-svg-container="node-1" x="240" y="433" font-size="44" font-weight="650" text-anchor="middle" fill="#24282f">临时公钥</text>
-<text data-svg-container="node-1" x="240" y="494" font-size="39" font-weight="450" text-anchor="middle" fill="#464d55">32 字节</text>
+<text data-svg-container="node-1" x="240" y="433" font-size="28" font-weight="650" text-anchor="middle" fill="#24282f">临时公钥</text>
+<text data-svg-container="node-1" x="240" y="494" font-size="25" font-weight="450" text-anchor="middle" fill="#464d55">32 字节</text>
 <rect id="node-2" data-svg-box="" x="540" y="366" width="520" height="176" rx="14" stroke-width="3" fill="#e4ecdf" stroke="#a9c0a4"/>
-<text data-svg-container="node-2" x="800" y="433" font-size="44" font-weight="650" text-anchor="middle" fill="#24282f">加密后的正文</text>
-<text data-svg-container="node-2" x="800" y="494" font-size="39" font-weight="450" text-anchor="middle" fill="#464d55">80 字节</text>
+<text data-svg-container="node-2" x="800" y="433" font-size="28" font-weight="650" text-anchor="middle" fill="#24282f">加密后的正文</text>
+<text data-svg-container="node-2" x="800" y="494" font-size="25" font-weight="450" text-anchor="middle" fill="#464d55">80 字节</text>
 <rect id="node-3" data-svg-box="" x="1110" y="366" width="290" height="176" rx="14" stroke-width="3" fill="#f9ecdf" stroke="#e0b48f"/>
-<text data-svg-container="node-3" x="1255" y="433" font-size="44" font-weight="650" text-anchor="middle" fill="#24282f">认证标签</text>
-<text data-svg-container="node-3" x="1255" y="494" font-size="39" font-weight="450" text-anchor="middle" fill="#464d55">16 字节</text>
-<text data-svg-label="" x="720" y="628" font-size="54" font-weight="650" text-anchor="middle" fill="#b35c2e">32 + 80 + 16 = 128 字节</text>
+<text data-svg-container="node-3" x="1255" y="433" font-size="28" font-weight="650" text-anchor="middle" fill="#24282f">认证标签</text>
+<text data-svg-container="node-3" x="1255" y="494" font-size="25" font-weight="450" text-anchor="middle" fill="#464d55">16 字节</text>
+<text data-svg-label="" x="720" y="628" font-size="34" font-weight="650" text-anchor="middle" fill="#b35c2e">32 + 80 + 16 = 128 字节</text>
 </svg>
