@@ -553,6 +553,18 @@
     "public/images/rag/rag-tokenizer.svg": {
       "sha256": "61a1bc04615366bb173d0734b018f635f6bb4da43dec02d21202073a9493d77d",
       "mode": "legacy"
+    },
+    "public/images/security/hpke/01-relay.svg": {
+      "sha256": "c1398546f76c54f40f0d31e58e6beddc4f94ce0a2c3b78131cd6e8dd5fc6befe",
+      "mode": "checked"
+    },
+    "public/images/security/hpke/02-agreement.svg": {
+      "sha256": "0e81ebd4a5024fe40465fc3066b1d9ba58c79a4203efa62d13f620a699ac2347",
+      "mode": "checked"
+    },
+    "public/images/security/hpke/03-packet.svg": {
+      "sha256": "5b89b6bb77cb8d3632b256c512b2a49d08647480eb152af0e2bc540980df80be",
+      "mode": "checked"
     }
   }
 }
