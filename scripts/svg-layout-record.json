@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "checkerHash": "696764637f49b1d127766cbb401f9a4074c9bbd7b932f8ad364a7448569abb63",
+  "checkerHash": "d8245bc58f36b8e59e9bf8e527eb29596a62bc1518c72f48fc57dfb2c84d7203",
   "files": {
     "public/images/ai/agent-memory-landscape/02-claude-code.svg": {
       "sha256": "84015405faf04e2bbc59ef3824c3e9778ee14872b7ea150b85421545252e3239",
@@ -564,6 +564,14 @@
     },
     "public/images/security/hpke/03-packet.svg": {
       "sha256": "5b89b6bb77cb8d3632b256c512b2a49d08647480eb152af0e2bc540980df80be",
+      "mode": "checked"
+    },
+    "public/images/security/hpke/04-dh.svg": {
+      "sha256": "6d44349e0be7c7f8fa9a0dd52dc9f625dfa138bbf797d3cd4aadb9004d0d7c54",
+      "mode": "checked"
+    },
+    "public/images/security/hpke/05-xor.svg": {
+      "sha256": "5eea0dccb570e2815ea04a17155e1bd7b14fbce7ef257fe1df136acb10587749",
       "mode": "checked"
     }
   }
