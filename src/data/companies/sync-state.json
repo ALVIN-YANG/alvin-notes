@@ -39,21 +39,22 @@
         }
       ],
       "count": 4,
-      "error": null
+      "error": "fetch failed",
+      "attemptedAt": "2027-01-01"
     },
     "yc": {
-      "syncedAt": "2026-12-02",
+      "syncedAt": "2027-01-01",
       "count": 35,
       "error": null
     }
   },
   "lastRun": {
-    "attemptedAt": "2026-12-02",
-    "status": "ok",
+    "attemptedAt": "2027-01-01",
+    "status": "partial",
     "results": [
       {
         "id": "cac",
-        "ok": true
+        "ok": false
       },
       {
         "id": "yc",
